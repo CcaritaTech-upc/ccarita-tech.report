@@ -294,6 +294,9 @@ Panta Castro, Fabrizio Martin trabajó junto con Axel Ordoñez en el desarrollo 
 [6.3.1. Diseño de Entrevistas](#631-diseño-de-entrevistas)<br>
 [6.3.2. Registro de Entrevistas](#632-registro-de-entrevistas)<br>
 [6.3.3. Evaluaciones según heurísticas](#633-evaluaciones-según-heurísticas)<br>
+[6.4. Auditorías de Experiencia de Usuario](#64-auditorías-de-experiencia-de-usuario)<br>
+[6.4.2. Auditoría recibida](#642-auditoría-recibida)<br>
+[6.4.2.4. Resumen de modificaciones para subsanar hallazgos](#6424-resumen-de-modificaciones-para-subsanar-hallazgos)<br>
 
 [Capítulo VII: DevOps Practices](#capítulo-vii-devops-practices)<br>
 [7.1. Continuous Integration](#71-continuous-integration)<br>
@@ -3144,6 +3147,126 @@ Esta sección documenta la evaluación heurística de usabilidad de IoBuild, rea
 - Los problemas P9 y P12 afectan la conversión de constructores y deben resolverse antes de ejecutar el experimento EC-01.
 - La prioridad de corrección sugerida es: P2 → P5 → P3 → P9 → P1 → P11 → P12 → P4 → P7 → P6 → P8 → P13 → P14 → P10 → P15.
 
+**Estado de subsanación al 27/11/2026**
+
+La evaluación anterior describe la versión revisada inicialmente. Después se corrigieron parte de los problemas y se recorrió en producción el flujo completo del propietario (compra de un plan de prueba, creación de un proyecto, asignación de una unidad, registro del propietario y control de un dispositivo), que antes no había podido verificarse en vivo. El estado de cada problema se comprobó contra el código de la rama `main`.
+
+| N° | Severidad | Estado | Observación |
+|---|:---:|:---:|---|
+| P1 | 3 | Pendiente | El panel del propietario recorrido en producción mostró datos coherentes (1 unidad, 2 dispositivos), pero `device.assembler.js` todavía asigna un estado al azar cuando un dispositivo llega sin estado. |
+| P2 | 3 | Parcial | Traducidos el modal "Add Device" ([webapp #13](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/13)), la pantalla de dispositivos del propietario, "Live Energy", "Last Hour / Last 24h" y la lista de proyectos ([webapp #15](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/15)). Siguen pendientes el idioma por defecto en inglés, el atributo `lang` de la web, "No telemetry data yet", los nombres de los planes y la aplicación móvil. |
+| P3 | 3 | Parcial | El aviso y el modal ya se muestran en español. El botón todavía no se deshabilita cuando no hay unidades ni ofrece una acción para continuar. |
+| P4 | 2 | Pendiente | Los estados vacíos no cambiaron. |
+| P5 | 3 | Pendiente | No existe un flujo de recuperación de contraseña. |
+| P6 | 2 | Pendiente | Sin cambios. |
+| P7 | 2 | Pendiente | Sin cambios. |
+| P8 | 2 | Pendiente | Sin cambios. |
+| P9 | 3 | Pendiente | La aplicación sigue mostrando "$" sin indicar la moneda ni los impuestos. La landing page se alineó con los mismos montos y símbolo ([website #2](https://github.com/CcaritaTech-upc/ccarita-tech.website/pull/2)). |
+| P10 | 1 | Pendiente | El título y la meta descripción de la web aún escriben "IoBuilt". |
+| P11 | 2 | Pendiente | La regla de invitación sigue sin explicarse antes del registro. |
+| P12 | 2 | Pendiente | Sin cambios. |
+| P13 | 2 | Pendiente | Sin cambios. |
+| P14 | 2 | Pendiente | La página "page not found" no cambió. |
+| P15 | 1 | Pendiente | La advertencia de `iam.store` permanece en el código. |
+
+En el recorrido se detectaron además defectos que no figuraban en la evaluación y que quedaron corregidos en [webapp #15](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/15) y [webapp #17](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/17): la unidad se mostraba con su identificador interno, una unidad asignada aparecía como "Available", el estado "Standby" se contradecía con "En Línea" y abrir la configuración de estructura producía un error en la consola.
+
+**Resultado:** de los 15 problemas, 2 quedan corregidos parcialmente (P2 y P3) y 13 siguen pendientes. Se mantiene el orden de prioridad propuesto para los pendientes.
+
+<div style="page-break-after: always;"></div>
+
+## **6.4. Auditorías de Experiencia de Usuario**
+
+### **6.4.2. Auditoría recibida**
+
+#### **6.4.2.4. Resumen de modificaciones para subsanar hallazgos**
+
+El equipo auditor **Festora** (producto NextHappen) evaluó la landing page y las evidencias de las aplicaciones web y móvil de IoBuild el 26/11/2026 y reportó **9 hallazgos**. El 27/11/2026 se corrigieron los 6 hallazgos de la landing page y de la aplicación web. Los 3 hallazgos de la aplicación móvil quedan pendientes y no formaron parte de esta subsanación.
+
+| # | Hallazgo | Severidad | Producto | Modificación realizada | Evidencia | Estado |
+|:---:|---|:---:|---|---|---|:---:|
+| 1 | El modal "Add Device" aparece en inglés con ES seleccionado. | 2 | Web | Títulos, etiquetas, ayudas, errores y botones del modal, y el botón que lo abre, siguen el idioma seleccionado. Se agregaron una prueba unitaria y una prueba de extremo a extremo del recorrido del propietario en español. | [webapp #13](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/13), [webapp #14](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/14) | Subsanado |
+| 2 | El pie de página anuncia recursos y condiciones cuyos enlaces apuntan a `#`. | 3 | Landing | Se retiraron los enlaces sin contenido (redes sociales, Documentación, API, Carreras, Blog, Prensa, Centro de Ayuda, Estado del Sistema y la columna Legal). "Contacto" abre un correo a soporte. | [website #1](https://github.com/CcaritaTech-upc/ccarita-tech.website/pull/1) | Subsanado |
+| 3 | Soporte, demostración y contacto con el equipo comparten un destino genérico. | 3 | Landing | Cada llamado abre un correo a `soporte@iobuild.com` con un asunto propio (soporte, solicitud de demo y contacto con el equipo). | [website #1](https://github.com/CcaritaTech-upc/ccarita-tech.website/pull/1) | Subsanado |
+| 4 | El contenido se restaura en español, pero el documento declara inglés. | 2 | Landing | `document.documentElement.lang` se actualiza al cargar cada página con la preferencia guardada, además de al cambiar el idioma. | [website #1](https://github.com/CcaritaTech-upc/ccarita-tech.website/pull/1) | Subsanado |
+| 5 | El texto alternativo de una tarjeta del equipo identifica a otra persona. | 2 | Landing | Se corrigieron nombres, descripciones y textos alternativos. La versión en español del equipo estaba desactualizada respecto de la versión en inglés. | [website #1](https://github.com/CcaritaTech-upc/ccarita-tech.website/pull/1) | Subsanado |
+| 6 | Las tarjetas de planes no ofrecen una acción para continuar. | 2 | Landing | Cada plan tiene el botón "Continuar con…" hacia el registro de constructor y una nota indica que el plan se confirma dentro de la aplicación. Los precios se alinearon con la aplicación web ([website #2](https://github.com/CcaritaTech-upc/ccarita-tech.website/pull/2)). | [website #1](https://github.com/CcaritaTech-upc/ccarita-tech.website/pull/1) | Subsanado |
+| 7 | El dashboard móvil combina inglés y español. | 2 | Móvil | Sin modificaciones. | — | Pendiente |
+| 8 | El estado sin datos de consumo no explica la causa ni el siguiente paso. | 2 | Móvil | Sin modificaciones. | — | Pendiente |
+| 9 | El inicio de sesión móvil no ofrece recuperación de contraseña. | 2 | Móvil | Sin modificaciones. | — | Pendiente |
+
+**Resumen por severidad**
+
+| Severidad | Reportados | Subsanados | Pendientes |
+|:---:|:---:|:---:|:---:|
+| 3 (Mayor) | 2 | 2 | 0 |
+| 2 (Menor) | 7 | 4 | 3 |
+| **Total** | **9** | **6** | **3** |
+
+**Evidencia posterior a la corrección**
+
+Las capturas posteriores se tomaron el 27/11/2026 sobre los productos publicados: la [landing page](https://ccaritatech-upc.github.io/ccarita-tech.website/) y la [aplicación web](https://iobuild-remix.arroz.dev/iam/login), esta última con una cuenta de propietario de prueba.
+
+*Hallazgo 1 — Modal "Add Device" en español*
+
+| Antes (evidencia de la auditoría) | Después (27/11/2026) |
+|:---:|:---:|
+| <img src="assets/image-9.png" alt="Antes - modal Add Device" width="100%"> | <img src="assets/auditoria/h01-web-modal-es.jpg" alt="Después - modal Add Device" width="100%"> |
+
+*Hallazgo 2 — Pie de página sin enlaces vacíos*
+
+| Antes (evidencia de la auditoría) | Después (27/11/2026) |
+|:---:|:---:|
+| <img src="assets/auditoria/antes-h02-pie.jpg" alt="Antes - pie de página" width="100%"> | <img src="assets/auditoria/h02-landing-pie.png" alt="Después - pie de página" width="100%"> |
+
+*Hallazgo 3 — Llamados de soporte y demostración*
+
+<img src="assets/auditoria/h03-landing-contacto.png" alt="Después - llamados de contacto" width="70%">
+
+| Llamado | Destino verificado en la página publicada |
+|---|---|
+| Contactar Soporte | `mailto:soporte@iobuild.com?subject=Soporte IoBuild` |
+| Solicitar Demo | `mailto:soporte@iobuild.com?subject=Solicitud de demo IoBuild` |
+| Contactar Equipo | `mailto:soporte@iobuild.com?subject=Contacto con el equipo IoBuild` |
+
+*Hallazgo 4 — Idioma declarado del documento*
+
+Con la preferencia ES guardada se cargaron inicio, FAQ y Nosotros: en las tres páginas publicadas `document.documentElement.lang` devolvió `es`.
+
+<img src="assets/auditoria/antes-h04-idioma.jpg" alt="Antes - FAQ en español que declaraba idioma inglés (evidencia de la auditoría)" width="70%">
+
+*Hallazgo 5 — Tarjetas del equipo*
+
+| Antes (evidencia de la auditoría) | Después (27/11/2026) |
+|:---:|:---:|
+| <img src="assets/auditoria/antes-h05-equipo.jpg" alt="Antes - equipo" width="100%"> | <img src="assets/auditoria/h05-landing-equipo.png" alt="Después - equipo" width="100%"> |
+
+*Hallazgo 6 — Acción por plan*
+
+| Antes (evidencia de la auditoría) | Después (27/11/2026) |
+|:---:|:---:|
+| <img src="assets/auditoria/antes-h06-planes.jpg" alt="Antes - planes" width="100%"> | <img src="assets/auditoria/h06-landing-planes.png" alt="Después - planes" width="100%"> |
+
+**Verificación**
+
+- Aplicación web: las verificaciones de integración continua (compilación, pruebas, extremo a extremo, BDD y análisis de seguridad) pasaron antes de integrar los cambios a `main` ([webapp #14](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/14) y [webapp #16](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/16)).
+- Landing page: no cuenta con pruebas automatizadas; los cambios se verificaron en el navegador y sobre el sitio publicado.
+
+**Mejoras adicionales relacionadas**
+
+Al recorrer el flujo completo se corrigió también la mezcla de idiomas en el resto de la pantalla de dispositivos del propietario, que es el mismo tipo de problema del hallazgo 1 ([webapp #15](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/15)).
+
+<img src="assets/auditoria/h07-web-dispositivos-es.jpg" alt="Pantalla de dispositivos del propietario en español" width="70%">
+
+**Limitaciones y pendientes**
+
+| Pendiente | Detalle |
+|---|---|
+| Hallazgos 7, 8 y 9 | Corresponden a la aplicación móvil. |
+| Páginas legales y de ayuda | Al retirar los enlaces vacíos, la landing page quedó sin Términos de Uso ni Política de Privacidad. Deben publicarse con contenido real. |
+| Plan elegido | El botón envía el plan en la dirección (`?plan=`), pero la aplicación todavía no lo conserva. |
+| Textos de la API | Los nombres de los tipos de dispositivo provienen de la API y se muestran en inglés. |
+
 <div style="page-break-after: always;"></div>
 
 # **Capítulo VII: DevOps Practices**
@@ -4187,9 +4310,79 @@ Las historias se identifican a partir de US11 y TS06, continuando la numeración
     <tr><td colspan="4"><strong>Escenario 1: Aplica la escena</strong><br>Dado que se recibe una solicitud POST de activación de escena con un templateId válido,<br>Cuando la API aplica el estado predefinido a los dispositivos compatibles del propietario,<br>Entonces responde con 200 OK y el resultado por dispositivo (aplicado o fallido).<br><br><strong>Escenario 2: Plantilla inexistente</strong><br>Dado que se recibe una solicitud con un templateId que no existe,<br>Cuando la API valida la solicitud,<br>Entonces responde con 404 Not Found.</td></tr>
 </table>
 
+
+#### User Stories derivadas de la auditoría y la evaluación heurística
+
+Las siguientes historias no responden a un experimento: recogen los hallazgos de la auditoría recibida (sección 6.4.2.4) y de la evaluación heurística (sección 6.3.3) que siguen pendientes. No usan feature flags y se priorizan por la severidad del hallazgo.
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>US21</td><td>usuario</td><td>Alta</td><td>EP02</td></tr>
+    <tr><th>Title</th><td colspan="3">Recuperar la contraseña</td></tr>
+    <tr><th>Origin</th><td colspan="3">Auditoría, hallazgo 9 · Heurística P5</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como usuario que olvidó su contraseña, quiero restablecerla desde el inicio de sesión web y móvil, para recuperar el acceso a mi cuenta sin ayuda del equipo.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Solicita la recuperación</strong><br>Dado que el usuario está en el inicio de sesión,<br>Cuando presiona "¿Olvidaste tu contraseña?" e ingresa su correo,<br>Entonces recibe un mensaje de confirmación que no revela si el correo está registrado.<br><br><strong>Escenario 2: Restablece la contraseña</strong><br>Dado que el usuario abre un enlace de recuperación vigente,<br>Cuando ingresa una contraseña válida,<br>Entonces puede iniciar sesión con la nueva contraseña y el enlace deja de ser utilizable.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>US22</td><td>propietario</td><td>Media</td><td>EP03</td></tr>
+    <tr><th>Title</th><td colspan="3">Usar la aplicación móvil en un solo idioma</td></tr>
+    <tr><th>Origin</th><td colspan="3">Auditoría, hallazgo 7 · Heurística P2</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como propietario hispanohablante, quiero que la aplicación móvil muestre todos sus textos en el idioma de la sesión, para consultar mi información sin interpretar dos idiomas.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Dashboard en español</strong><br>Dado que el propietario tiene el idioma español,<br>Cuando abre el dashboard móvil,<br>Entonces todos los títulos, etiquetas y estados vacíos aparecen en español.<br><br><strong>Escenario 2: Cambio de idioma</strong><br>Dado que el propietario cambia el idioma a inglés,<br>Cuando vuelve al dashboard,<br>Entonces todos los textos aparecen en inglés.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>US23</td><td>propietario</td><td>Media</td><td>EP10</td></tr>
+    <tr><th>Title</th><td colspan="3">Entender por qué no hay datos de consumo</td></tr>
+    <tr><th>Origin</th><td colspan="3">Auditoría, hallazgo 8 · Heurística P4</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como propietario, quiero que un estado sin datos explique su causa y el siguiente paso, para saber qué hacer cuando no veo mi consumo.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Sin mediciones todavía</strong><br>Dado que el dispositivo está vinculado y aún no envía mediciones,<br>Cuando el propietario abre la tarjeta de consumo,<br>Entonces ve que se espera la primera medición.<br><br><strong>Escenario 2: Falla de carga</strong><br>Dado que la consulta de consumo falla,<br>Cuando el propietario abre la tarjeta,<br>Entonces ve un mensaje de error con la opción de reintentar.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>US24</td><td>visitante</td><td>Media</td><td>EP01</td></tr>
+    <tr><th>Title</th><td colspan="3">Consultar las condiciones y la ayuda del servicio</td></tr>
+    <tr><th>Origin</th><td colspan="3">Auditoría, hallazgo 2</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como visitante, quiero acceder a los Términos de Uso, la Política de Privacidad y la ayuda desde la landing page, para conocer las condiciones antes de registrarme.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Condiciones publicadas</strong><br>Dado que el visitante está en cualquier página,<br>Cuando selecciona un enlace legal del pie de página,<br>Entonces se abre el documento correspondiente.<br><br><strong>Escenario 2: Sin enlaces vacíos</strong><br>Dado que un recurso aún no está publicado,<br>Cuando se genera el pie de página,<br>Entonces el enlace no se muestra.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>US25</td><td>visitante</td><td>Baja</td><td>EP01</td></tr>
+    <tr><th>Title</th><td colspan="3">Conservar el plan elegido al registrarse</td></tr>
+    <tr><th>Origin</th><td colspan="3">Auditoría, hallazgo 6</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como visitante que eligió un plan en la landing page, quiero que la aplicación lo recuerde al registrarme, para contratarlo sin volver a buscarlo.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Plan preseleccionado</strong><br>Dado que el visitante presiona "Continuar con Professional",<br>Cuando completa su registro como constructor,<br>Entonces ve el plan Professional preseleccionado en Suscripciones.<br><br><strong>Escenario 2: Plan inválido</strong><br>Dado que la dirección contiene un plan que no existe,<br>Cuando completa su registro,<br>Entonces ve todos los planes sin preselección.</td></tr>
+</table>
+
+---
+
 ### **8.3.2. To-Be Product Backlog**
 
-El To-Be Product Backlog reúne las historias de la sección 8.3.1, ordenadas según las oleadas definidas en la sección 8.2.6. Primero se ubican las historias técnicas de infraestructura de experimentación (TS06 y TS07), sin las cuales ningún experimento puede asignar usuarios ni medir resultados. Luego siguen las historias de cada oleada, respetando el orden del Question Backlog (sección 8.1.4).
+El To-Be Product Backlog reúne las historias de la sección 8.3.1, ordenadas según las oleadas definidas en la sección 8.2.6. Primero se ubican las historias técnicas de infraestructura de experimentación (TS06 y TS07), sin las cuales ningún experimento puede asignar usuarios ni medir resultados. Luego siguen las historias de cada oleada, respetando el orden del Question Backlog (sección 8.1.4). Al final se agregan las historias derivadas de la auditoría y la evaluación heurística (US21–US25), que forman el Sprint 7 y no interfieren con las oleadas de experimentos.
 
 Se usa la misma escala de story points de la sección 3.3 (1/2/3/5/8). Los sprints continúan la numeración del proyecto a partir del Sprint 4.
 
@@ -4210,6 +4403,11 @@ Se usa la misma escala de story points de la sección 3.3 (1/2/3/5/8). Los sprin
 | 13 | TS10 | Ejecutar plantillas de escenas sobre los dispositivos | EC-05 | 3 | 6 | 5 |
 | 14 | US18 | Activar una plantilla de escena predefinida | EC-05 | 3 | 6 | 5 |
 | 15 | US19 | Responder una encuesta NPS dentro de la aplicación | EC-05 | 3 | 6 | 2 |
+| 16 | US21 | Recuperar la contraseña | Auditoría y heurística | Mejora | 7 | 5 |
+| 17 | US22 | Usar la aplicación móvil en un solo idioma | Auditoría y heurística | Mejora | 7 | 3 |
+| 18 | US23 | Entender por qué no hay datos de consumo | Auditoría y heurística | Mejora | 7 | 3 |
+| 19 | US24 | Consultar las condiciones y la ayuda del servicio | Auditoría | Mejora | 7 | 3 |
+| 20 | US25 | Conservar el plan elegido al registrarse | Auditoría | Mejora | 7 | 2 |
 
 **Resumen por sprint**
 
@@ -4218,7 +4416,8 @@ Se usa la misma escala de story points de la sección 3.3 (1/2/3/5/8). Los sprin
 | Sprint 4 | Base + Oleada 1 (EC-01, EC-02) | TS06, TS07, TS08, US11, US12, US13, US14, US20 | 36 |
 | Sprint 5 | Oleada 2 (EC-03) | TS09, US15, US16 | 16 |
 | Sprint 6 | Oleada 3 (EC-04, EC-05) | US17, TS10, US18, US19 | 15 |
-| **Total** | | **15 elementos** | **67** |
+| Sprint 7 | Mejoras de auditoría y heurística | US21, US22, US23, US24, US25 | 16 |
+| **Total** | | **20 elementos** | **83** |
 
 **Reglas de gestión del backlog**
 

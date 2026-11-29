@@ -139,6 +139,7 @@ U20231A810      Panta Castro, Fabrizio Martín
 | 3.8 | 05/07/2026 | Fabrizio Panta Castro | Se inició la revisión final del informe, aplicando las observaciones realizadas por el docente y corrigiendo aspectos de redacción, formato y organización del contenido para la entrega definitiva. |
 | 3.9 | 06/07/2026 | Fabrizio Panta Castro | Se completaron las correcciones finales del informe, verificando la consistencia entre capítulos, referencias, figuras, tablas y anexos, asegurando la calidad del documento antes de su presentación. |
 | 4.0 | 06/07/2026 | Equipo CcaritaTech | Se integraron todos los avances correspondientes al Sprint 3. El equipo consolidó la versión final de la aplicación móvil en Flutter, las correcciones del informe y la documentación del proyecto, verificando la coherencia entre los entregables funcionales, las evidencias técnicas y la documentación académica para la entrega final del Trabajo Final. |
+| 4.1 | 28/11/2026 | Axel Ordóñez Ricaldi | Se incorporaron las secciones 6.4.1 (Auditoría realizada al grupo Nurse Pulse conforme al Anexo D y al Enunciado del Trabajo Final) y 8.3.3.4 (Implemented To-Be Native-Mobile Application Evidence) junto con la estructura base de 8.3.3 en el Capítulo VIII. |
 
 <div style="page-break-before: always;"></div>
 
@@ -295,6 +296,10 @@ Panta Castro, Fabrizio Martin trabajó junto con Axel Ordoñez en el desarrollo 
 [6.3.2. Registro de Entrevistas](#632-registro-de-entrevistas)<br>
 [6.3.3. Evaluaciones según heurísticas](#633-evaluaciones-según-heurísticas)<br>
 [6.4. Auditorías de Experiencia de Usuario](#64-auditorías-de-experiencia-de-usuario)<br>
+[6.4.1. Auditoría realizada](#641-auditoría-realizada)<br>
+[6.4.1.1. Información del grupo auditado](#6411-información-del-grupo-auditado)<br>
+[6.4.1.2. Cronograma de auditoría realizada](#6412-cronograma-de-auditoría-realizada)<br>
+[6.4.1.3. Contenido de auditoría realizada](#6413-contenido-de-auditoría-realizada)<br>
 [6.4.2. Auditoría recibida](#642-auditoría-recibida)<br>
 [6.4.2.4. Resumen de modificaciones para subsanar hallazgos](#6424-resumen-de-modificaciones-para-subsanar-hallazgos)<br>
 
@@ -328,6 +333,13 @@ Panta Castro, Fabrizio Martin trabajó junto con Axel Ordoñez en el desarrollo 
 [8.3. Experimentation](#83-experimentation)
 [8.3.1. To-Be User Stories](#831-to-be-user-stories)
 [8.3.2. To-Be Product Backlog](#832-to-be-product-backlog)
+[8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle](#833-pipeline-supported-experiment-driven-to-be-software-platform-lifecycle)
+[8.3.3.1. To-Be Sprint Backlogs](#8331-to-be-sprint-backlogs)
+[8.3.3.2. Implemented To-Be Landing Page Evidence](#8332-implemented-to-be-landing-page-evidence)
+[8.3.3.3. Implemented To-Be Frontend-Web Application Evidence](#8333-implemented-to-be-frontend-web-application-evidence)
+[8.3.3.4. Implemented To-Be Native-Mobile Application Evidence](#8334-implemented-to-be-native-mobile-application-evidence)
+[8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence](#8335-implemented-to-be-restful-api-andor-serverless-backend-evidence)
+[8.3.3.6. Team Collaboration Insights](#8336-team-collaboration-insights)
 
 <div style="page-break-before: always;"></div>
 
@@ -3177,6 +3189,267 @@ En el recorrido se detectaron además defectos que no figuraban en la evaluació
 
 ## **6.4. Auditorías de Experiencia de Usuario**
 
+### **6.4.1. Auditoría realizada**
+
+La presente auditoría de experiencia de usuario (UX), funcionalidad y cumplimiento documental tiene como propósito evaluar de forma objetiva e independiente el producto digital **Nurse Pulse**, desarrollado por el equipo homónimo en el curso *Diseño de Experimentos de Ingeniería de Software* (1ASI0732, NRC 9095, UPC). El alcance comprende el recorrido en vivo de la Landing Page desplegada en GitHub Pages, la aplicación web desplegada en Vercel —en vistas públicas y autenticadas con los roles de Enfermería (`enfermero`) y Médico (`FernandoPro`) contra su backend en Render—, la aplicación móvil en Flutter mediante las evidencias oficiales del informe AV2 y la inspección de su repositorio fuente, así como la verificación del informe AV2 (`upc-pre-202620-1asi0732-9095-hatunsolutions-report-AV2.md`) frente al Enunciado del Trabajo Final (Ciclo 2026-20). Los hallazgos UX se clasifican según las 10 heurísticas de usabilidad de Nielsen, los principios de diseño inclusivo y accesibilidad (a11y) y los criterios de arquitectura de información e internacionalización (`en_US` y `es_419`).
+
+#### **6.4.1.1. Información del grupo auditado**
+
+- **Nombre de la startup:** Nurse Pulse *(nota: en la Landing Page y la aplicación web también figuran de forma inconsistente los nombres HatunSolutions, Care-Labs y BrainSpark).*
+- **Nombre del producto:** Nurse Pulse
+- **NRC:** 9095
+- **Docente:** Noriega Melendez, Julio Manuel
+- **Integrantes del grupo auditado:**
+
+| Código UPC | Apellidos y nombres |
+| :--- | :--- |
+| u202414510 | Mansilla Rivero, Carlos Marcelo |
+| u202313458 | Taipe Sangama, Jorge Francisco |
+| u202216163 | Paredes Davila, Jose Adrian |
+| u20211A574 | Navarro Flores, Renzo Jesus |
+| u20221c275 | Luque Minaya, Renzo Andres |
+
+#### **6.4.1.2. Cronograma de auditoría realizada**
+
+- **Fecha:** 26/11/2026
+- **Horario:** `[Completar: hora inicio – hora fin]`
+- **Lugar / Medio:** Sesión remota (Microsoft Teams / Zoom) y revisión sobre entornos desplegados
+- **Participantes del grupo auditor (Ccarita Tech — IoBuild):** Argomedo Camacho, Jhosep Jamil; Ccarita Cruz, Brayan Roberto; Loechle Arias, Mateo Italo; Ordóñez Ricaldi, Axel Randall; Panta Castro, Fabrizio Martín.
+- **Participantes del grupo auditado (Nurse Pulse):** Mansilla Rivero, Carlos Marcelo; Taipe Sangama, Jorge Francisco; Paredes Davila, Jose Adrian; Navarro Flores, Renzo Jesus; Luque Minaya, Renzo Andres.
+- **Actividades realizadas en la sesión:**
+  1. Revisión del informe AV2 (`Entrega/AV2-ParaAuditoria`) y contraste exhaustivo contra el Enunciado del Trabajo Final (`1ASI0732`, Ciclo 2026-20).
+  2. Inspección en vivo de la Landing Page y de `download.html` en escritorio y vista móvil (`375×812`), verificando enlaces, cambio de idioma, formulario de contacto y accesibilidad.
+  3. Recorrido de los flujos públicos de la aplicación web (`/sign-in`, `/sign-up`, `/forgot-password`), validaciones, manejo de errores y navegación por teclado.
+  4. Recorrido autenticado en la aplicación web con rol **Enfermería** (`enfermero`) y rol **Médico** (`FernandoPro`) en español e inglés sobre Dashboard, Pacientes, Monitoreo, Signos vitales, Eventos clínicos, SBAR, Alertas, Reportes, Auditoría y Suscripciones.
+  5. Revisión funcional y de navegación de la aplicación móvil en Flutter mediante las capturas del informe AV2 (`mobile-sign-in.png`, `mobile-patients.png`, `mobile-vitals.png`), el repositorio `MultiPlatform-App-NursePulse` y el release `app-release.apk` (`v1.0.0+1-40`).
+  6. Consolidación de hallazgos por severidad y formulación de recomendaciones accionables.
+
+#### **6.4.1.3. Contenido de auditoría realizada**
+
+**UX Heuristics & Principles Evaluation – Usability, Inclusive Design, Information Architecture**
+
+**a) Encabezado**
+
+- **CARRERA:** Ingeniería de Software
+- **CURSO:** Diseño de Experimentos de Ingeniería de Software
+- **NRC:** 9095
+- **PROFESORES:** Noriega Melendez, Julio Manuel
+- **AUDITOR:** Ccarita Tech (IoBuild)
+- **CLIENTE(S):** Mansilla Rivero, Carlos Marcelo; Taipe Sangama, Jorge Francisco; Paredes Davila, Jose Adrian; Navarro Flores, Renzo Jesus; Luque Minaya, Renzo Andres
+
+**b) SITE o APP A EVALUAR**
+
+**Nurse Pulse**, compuesto por las siguientes plataformas evaluadas:
+- **Landing Page:** https://nursepulse.github.io/Landing-NursePulse/ (y vista `download.html`)
+- **Aplicación Web:** https://application-web-nurse-pulse.vercel.app (conectada a https://backend-nursepulse-qfct.onrender.com)
+- **Aplicación Móvil (Flutter):** https://github.com/NursePulse/MultiPlatform-App-NursePulse/releases/latest/download/app-release.apk (evaluada mediante las capturas oficiales del informe AV2 y la inspección del código fuente público)
+
+**c) TAREAS A EVALUAR**
+
+*Tareas incluidas en esta evaluación:*
+1. Exploración de la propuesta de valor, planes, equipo, términos y condiciones, formulario de contacto y página de descarga en la Landing Page.
+2. Registro de un usuario nuevo (`/sign-up`), inicio de sesión (`/sign-in`) y recuperación de contraseña (`/forgot-password`) en la aplicación web.
+3. Consulta del panel principal (`/dashboard`) y monitoreo clínico del paciente (`/patients/:id/monitoring`) para los roles de Enfermería y Médico.
+4. Gestión de pacientes (`/patients`: listado, búsqueda, formulario de creación y menú contextual de acciones).
+5. Registro y consulta de signos vitales (`/vital-signs`), eventos clínicos (`/clinical-events`) y traspasos de turno SBAR (`/sbar`).
+6. Visualización, filtrado y atención de alertas clínicas (`/alerts` y popover de notificaciones en el toolbar).
+7. Generación de reportes clínicos (`/reports`), revisión de la bitácora de auditoría (`/audit`) y consulta de planes de suscripción (`/subscriptions`).
+8. Cambio de idioma (`es_419` / `en_US`), consulta de ayuda contextual `(?)` y revisión de accesibilidad (ARIA, `alt`, contraste, teclado y diseño responsivo).
+9. Revisión de flujos equivalentes de inicio de sesión, registro, pacientes y signos vitales en la aplicación móvil (mediante capturas AV2 e inspección de navegación/i18n).
+
+*Tareas NO incluidas en esta evaluación:*
+1. Gestión de usuarios en el panel de Administrador (`/users`), al no disponerse de credenciales con rol `ADMIN` para esta sesión.
+2. Procesamiento real de pagos en el módulo de Suscripciones (declarado como simulación sin pasarela en el informe AV2).
+3. Ejecución interactiva del archivo APK en un dispositivo físico Android (la evaluación móvil se basó en las capturas oficiales del informe AV2 y el código fuente del repositorio Flutter).
+4. Configuración de infraestructura DevOps, CI/CD y monitoreo externo (Grafana Cloud, UptimeRobot).
+
+**d) ESCALA DE SEVERIDAD**
+
+| Nivel | Descripción |
+| :---: | :--- |
+| **1** | **Problema superficial:** el usuario lo supera fácilmente o pasa muy pocas veces. No hace falta arreglarlo, salvo que sobre tiempo. |
+| **2** | **Problema menor:** pasa un poco más seguido o cuesta un poco más superarlo. Prioridad baja para el siguiente release. |
+| **3** | **Problema mayor:** pasa seguido o el usuario no logra resolverlo. Prioridad alta. |
+| **4** | **Problema muy grave:** impide al usuario seguir usando la herramienta. Hay que corregirlo obligatoriamente antes del lanzamiento. |
+
+**e) TABLA RESUMEN**
+
+| # | Problema | Escala de severidad | Heurística/Principio violada(o) |
+| :---: | :--- | :---: | :--- |
+| 1 | Recuperación de contraseña inoperativa con error HTTP 500 en web y ausente en aplicación móvil | 4 | Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores |
+| 2 | Enlaces de navegación sin etiqueta accesible en vista móvil web, campo Email sin asociación de etiqueta y secciones vacías antes del scroll en la Landing Page | 4 | Inclusive Design: Proporciona experiencias comparables |
+| 3 | Mensajes de error engañosos al validar el registro de cuenta y ausencia de validación visible en formularios clínicos | 3 | Usability: Ayudar a reconocer, diagnosticar y recuperarse de errores |
+| 4 | Internacionalización (i18n) incompleta e idioma por defecto en español (el Enunciado exige inglés por defecto): mezcla de idiomas y enumeraciones crudas en web, `download.html` solo en inglés y sin selector en login móvil | 3 | Information Architecture: Is it understandable? |
+| 5 | Inconsistencia grave entre indicadores KPI del dashboard, tablas en vivo y estado vacío permanente en Reportes | 3 | Usability: Visibilidad del estado del sistema |
+| 6 | Flujos clínicos frecuentes ocultos en el menú "Más" de la aplicación móvil y ausencia de búsqueda, filtros o paginación en Auditoría web | 3 | Information Architecture: Is it findable? |
+| 7 | Contradicciones de marca, correos de contacto, URLs de destino, precios y disponibilidad iOS/App Store entre la Landing Page y la aplicación web | 3 | Information Architecture: Is it understandable? |
+| 8 | Bajo contraste en el hero de la Landing Page y overlay bloqueante sin cierre por teclado (`Escape`) ni `role="dialog"` en el toolbar web | 3 | Inclusive Design: Da control |
+| 9 | Exposición de jerga técnica de desarrollo ("FrontNursePulse", "backend", "transacción", enums) en la interfaz clínica | 2 | Usability: Relación entre el sistema y el mundo real |
+| 10 | Filtro de alertas incompleto (sin severidad "Baja"), acción "Nueva alerta" sin apariencia de botón y acciones de edición/alta visibles para rol Médico | 2 | Information Architecture: Is it usable? |
+| 11 | Inconsistencias visuales y de diseño responsivo (mitad derecha vacía en auth de escritorio, mezcla de temas púrpura/verde y botón "Registrarme" recortado en móvil) | 2 | Usability: Consistencia y estándares |
+| 12 | Guía de ayuda contextual del rol Médico hace referencia al módulo SBAR inexistente para ese perfil | 2 | Usability: Ayuda y documentación |
+| 13 | Encabezados `<h1>` duplicados por vista, atributos ARIA en inglés dentro de modo español y botones sin estado `aria-pressed` | 2 | Inclusive Design: Sé consistente |
+| 14 | Defectos estéticos y de contenido: asterisco en encabezado de tabla `Habitación *`, etiquetas pegadas (`StatusActiva`), datos de prueba visibles en producción y errores menores en Landing Page | 1 | Usability: Estética y diseño minimalista |
+
+**f) DESCRIPCIÓN DE PROBLEMAS**
+
+---
+
+**PROBLEMA #1:** Recuperación de contraseña inoperativa con error HTTP 500 en web y ausente en aplicación móvil  
+**Severidad:** 4  
+**Heurística violada:** Usability – Ayudar a reconocer, diagnosticar y recuperarse de errores  
+**Plataforma / vista:** Aplicación Web – vista `/forgot-password`; Aplicación Móvil – vista `SignInView`  
+**Problema:** Al ingresar un correo electrónico válido en `/forgot-password` y enviar el formulario, la aplicación web ejecuta `POST /api/v1/authentication/forgot-password` y recibe **HTTP 500**, mostrando un error genérico porque el endpoint no está implementado en el backend (limitación confirmada en el informe AV2). En paralelo, `SignInView` en la aplicación móvil omite por completo el enlace de recuperación. Un profesional que olvide su contraseña queda bloqueado sin vía de recuperación.  
+*(Incluir captura de pantalla ilustrando el problema: vista `/forgot-password` con el error tras envío y `SignInView` móvil sin enlace de recuperación).*  
+**Recomendación:** Implementar el endpoint de recuperación en el backend con envío de código o enlace temporal por correo y habilitar el flujo equivalente en la aplicación móvil. Mientras no esté operativo, reemplazar el enlace por un canal de soporte institucional claro.
+
+---
+
+**PROBLEMA #2:** Enlaces de navegación sin etiqueta accesible en vista móvil web, campo Email sin asociación de etiqueta y secciones vacías antes del scroll en la Landing Page  
+**Severidad:** 4  
+**Heurística violada:** Inclusive Design – Proporciona experiencias comparables (accesibilidad: ARIA, etiquetas de formulario y estructura DOM)  
+**Plataforma / vista:** Aplicación Web – barra de navegación responsiva y vista `/sign-up`; Landing Page – `index.html`  
+**Problema:** En vistas móviles de la aplicación web, los 7 enlaces de navegación colapsados en íconos (`Dashboard`, `Patients`, `Vital signs`, `Clinical events`, `SBAR`, `Alerts`, `Subscriptions`) se renderizan como `<a>` sin texto ni `aria-label`. En `/sign-up`, `<input type="email" name="email">` carece de asociación programática con `<label>`, apareciendo sin nombre en el árbol de accesibilidad. En la Landing Page, antes de hacer scroll, 14 etiquetas `<section>`, 60 de 62 encabezados y 8 de 9 imágenes permanecen vacíos en el DOM, impidiendo la navegación por *landmarks* a lectores de pantalla.  
+*(Incluir captura de pantalla ilustrando el problema: barra de navegación móvil sin `aria-label` en DevTools, campo `Email` de `/sign-up` en árbol de accesibilidad y DOM inicial de la Landing Page).*  
+**Recomendación:** Añadir `aria-label` traducidos a cada enlace icónico de navegación, asociar todos los campos de `/sign-up` con `<label for="...">` y renderizar el contenido semántico y atributos `alt` de la Landing Page desde la carga inicial.
+
+---
+
+**PROBLEMA #3:** Mensajes de error engañosos al validar el registro de cuenta y ausencia de validación visible en formularios clínicos  
+**Severidad:** 3  
+**Heurística violada:** Usability – Ayudar a reconocer, diagnosticar y recuperarse de errores  
+**Plataforma / vista:** Aplicación Web – vistas `/sign-up`, `/patients` (`Nuevo paciente`) y `/vital-signs` (`Registrar signos vitales`)  
+**Problema:** Al enviar un correo inválido en `/sign-up`, el backend responde HTTP 400 (`"debe ser un correo valido"`), pero la interfaz muestra un error sobre la política de contraseñas, desorientando al usuario. Adicionalmente, los formularios `Nuevo paciente` y `Registrar signos vitales` no muestran mensajes de validación claros por campo al enviarse vacíos, y `Edad` en `/sign-up` permite `min="1"`.  
+*(Incluir captura de pantalla ilustrando el problema: `/sign-up` mostrando alerta de contraseña ante correo inválido y formulario `Registrar signos vitales` sin mensajes de error).*  
+**Recomendación:** Mapear los errores de validación por campo devueltos por el backend, agregar validación en línea con indicadores `*` consistentes en todos los formularios clínicos y restringir `Edad` a un rango realista (`min="18"`).
+
+---
+
+**PROBLEMA #4:** Internacionalización (i18n) incompleta e idioma por defecto en español (el Enunciado exige inglés por defecto)  
+**Severidad:** 3  
+**Heurística violada:** Information Architecture – Is it understandable? (Internacionalización `en_US` / `es_419`)  
+**Plataforma / vista:** Aplicación Web – todas las vistas autenticadas; Landing Page – `index.html` y `download.html`; Aplicación Móvil – `SignInView` y `SignUpView`  
+**Problema:** Contrario a lo exigido en el Enunciado del Trabajo Final (pág. 35: el idioma por defecto en todos los productos debe ser inglés), tanto la web (`app.config.ts`), la aplicación móvil (`locale_notifier.dart`) como la Landing Page inician en español (`es`). Al conmutar a inglés (`EN`) en la web, permanecen en español encabezados (`Cama`, `Diagnóstico`), acciones (`Editar perfil`), desplegables `<select>` en Pacientes, Eventos Clínicos y Reportes, estados (`Activa`, `Crítico`, `Pendiente`, `Atendido`), abreviaturas (`FC`, `FR`, `TA`) y acciones de auditoría, además de filtrarse enumeraciones crudas (`CRITICAL`, `OBSERVATION`, `ALERT_TRIGGERED`). Por su parte, `download.html` está fija en inglés sin selector de idioma y las vistas de autenticación móvil carecen de selector `ES`/`EN`.  
+*(Incluir captura de pantalla ilustrando el problema: `/patients` o `/audit` en modo `EN` con etiquetas en español, `download.html` sin selector y `SignInView` móvil).*  
+**Recomendación:** Establecer inglés (`en_US`) como idioma inicial por defecto, trasladar el 100 % de textos, opciones `<select>`, abreviaturas clínicas y mapeos de enumeraciones a `en.json`/`es.json`, y habilitar el selector de idioma en `download.html` y en el login móvil.
+
+---
+
+**PROBLEMA #5:** Inconsistencia grave entre indicadores KPI del dashboard, tablas en vivo y estado vacío permanente en Reportes  
+**Severidad:** 3  
+**Heurística violada:** Usability – Visibilidad del estado del sistema  
+**Plataforma / vista:** Aplicación Web – vistas `/dashboard` (Enfermería y Médico) y `/reports`  
+**Problema:** En `/dashboard`, las tarjetas KPI contradicen los datos visibles en la misma vista: `"3 Pacientes monitoreados"` frente a 5 filas en tabla; `"4 Alertas activas: 2 Críticas | 2 Moderadas"` frente a 2 Críticas, 1 Moderada y 1 Baja en el panel; `"6 Módulos conectados"` listando 5 (Enfermería) y `"5 Módulos conectados"` listando 4 (Médico). En `/reports`, pese a figurar reportes generados en `/audit` (`AL-28`, `AL-15`, `AL-7`), la vista no consulta al backend y muestra siempre `"Todavía no hay reportes generados."`.  
+*(Incluir captura de pantalla ilustrando el problema: `/dashboard` comparando KPIs con la tabla y alertas activas, y `/reports` vacío).*  
+**Recomendación:** Calcular los KPIs directamente desde la misma fuente de datos que alimenta las tablas y listas visibles (desglosando severidad `Baja`) y persistir/recuperar desde el backend el historial de reportes generados en `/reports`.
+
+---
+
+**PROBLEMA #6:** Flujos clínicos frecuentes ocultos en el menú "Más" de la aplicación móvil y ausencia de búsqueda, filtros o paginación en Auditoría web  
+**Severidad:** 3  
+**Heurística violada:** Information Architecture – Is it findable? (Sistemas de navegación y búsqueda)  
+**Plataforma / vista:** Aplicación Móvil – `NavigationBar` y `AppShell`; Aplicación Web – vista `/audit`  
+**Problema:** En la aplicación móvil, tareas de alta frecuencia en enfermería (`Signos vitales`, `Eventos clínicos`, `Traspasos SBAR`) quedan ocultas dentro de `"Más"` (que duplica la apertura del `Drawer` lateral del ícono hamburguesa). En la vista `/audit` web (rol Médico), los 53+ registros de trazabilidad se muestran en una tabla plana sin búsqueda, filtros ni paginación.  
+*(Incluir captura de pantalla ilustrando el problema: `mobile-vitals.png` mostrando "Más" activo en la barra inferior y `/audit` sin controles de búsqueda ni filtros).*  
+**Recomendación:** Promover `Signos vitales` como acceso directo en la barra inferior móvil o en las tarjetas de paciente, y agregar búsqueda por texto, filtros por usuario/acción/fecha y paginación en `/audit`.
+
+---
+
+**PROBLEMA #7:** Contradicciones de marca, correos de contacto, URLs de destino, precios y disponibilidad iOS/App Store entre la Landing Page y la aplicación web  
+**Severidad:** 3  
+**Heurística violada:** Information Architecture – Is it understandable? (Sistemas de etiquetado y consistencia de información)  
+**Plataforma / vista:** Landing Page (`index.html`, `#team`, `#pricing`, `#contact`, `#terms-modal`, `download.html`) y Aplicación Web (`sidebar`, `/subscriptions`)  
+**Problema:** Coexisten cuatro nombres de marca (`Nurse Pulse`, `HatunSolutions`, `Care-Labs` y **`BrainSpark`** en el modal de Términos y Condiciones) y tres correos distintos. El hero apunta a `application-web-nurse-pulse.vercel.app`, mientras que `#pricing` y el CTA final apuntan a `front-nursepulse.vercel.app/sign-in`. Los planes de la Landing Page (**Basic \$9.99 / Standard \$19.99 / Premium \$49.99**) contradicen los de `/subscriptions` (**Essential \$0 / Professional \$49 / Enterprise \$129**). Finalmente, `download.html` promete *"iOS and Android / App Store / Google Play Store"* y *"4.8 · 2,400+ reviews"*, pero solo descarga un `.apk` de GitHub; además, ni la web ni la app móvil incluyen enlace a Términos y Condiciones en su footer (exigido en el Statement, pág. 35).  
+*(Incluir captura de pantalla ilustrando el problema: modal de Términos con "BrainSpark", `#pricing` frente a `/subscriptions` y `download.html`).*  
+**Recomendación:** Unificar marca, correo, URL oficial de la aplicación web y catálogo de precios en todas las plataformas, añadir enlace a Términos y Condiciones en Web y AppMob, y reflejar en `download.html` que la distribución actual es únicamente Android (`.apk`).
+
+---
+
+**PROBLEMA #8:** Bajo contraste en el hero de la Landing Page y overlay bloqueante sin cierre por teclado (`Escape`) ni `role="dialog"` en el toolbar web  
+**Severidad:** 3  
+**Heurística violada:** Inclusive Design – Da control (accesibilidad: contraste, diálogos y teclado)  
+**Plataforma / vista:** Landing Page – sección `#hero`; Aplicación Web – toolbar superior  
+**Problema:** El subtítulo del `#hero` en la Landing Page utiliza texto gris oscuro sobre fotografía oscura con contraste insuficiente. En el toolbar web, abrir Notificaciones, Ayuda `(?)` o Perfil inserta un `div.floating-overlay` que bloquea clics directos sobre otros controles del encabezado, y el panel de ayuda carece de `role="dialog"`, `aria-modal` y cierre con la tecla `Escape`.  
+*(Incluir captura de pantalla ilustrando el problema: subtítulo del `#hero` y panel de ayuda `(?)` con overlay bloqueante).*  
+**Recomendación:** Aplicar un velo oscuro o texto claro con contraste mínimo `4.5:1` en el `#hero` e implementar los paneles del toolbar con `role="dialog"`, gestión de foco y cierre mediante `Escape`.
+
+---
+
+**PROBLEMA #9:** Exposición de jerga técnica de desarrollo ("FrontNursePulse", "backend", "transacción", enums) en la interfaz clínica  
+**Severidad:** 2  
+**Heurística violada:** Usability – Relación entre el sistema y el mundo real  
+**Plataforma / vista:** Aplicación Web – `<title>`, `/dashboard`, `/reports`, `/alerts` y `/audit`  
+**Problema:** La interfaz clínica expone términos técnicos internos: pestaña `"FrontNursePulse"`, `"Conectado al backend"`, `"Genera reportes usando datos reales del backend"`, botón `"Generar transacción"`, `"eventos del negocio"` y códigos como `UPDATE` o `ALERT_TRIGGERED` en `/audit`.  
+*(Incluir captura de pantalla ilustrando el problema: pestaña `"FrontNursePulse"` y vista `/reports` con el botón `"Generar transacción"`).*  
+**Recomendación:** Cambiar `<title>` a `"Nurse Pulse"` (con título por vista) y reemplazar la jerga técnica por terminología clínica natural (*"Sincronizado"*, *"Generar reporte clínico"*, *"eventos clínicos"*).
+
+---
+
+**PROBLEMA #10:** Filtro de alertas incompleto (sin severidad "Baja"), acción "Nueva alerta" sin apariencia de botón y acciones de edición/alta visibles para rol Médico  
+**Severidad:** 2  
+**Heurística violada:** Information Architecture – Is it usable?  
+**Plataforma / vista:** Aplicación Web – vistas `/alerts` y `/patients` (rol Médico)  
+**Problema:** `/alerts` solo ofrece filtros `Todas`, `Críticas` y `Moderadas`, omitiendo `Baja` pese a existir alertas activas de esa severidad, y `"Nueva alerta"` aparece como texto plano sin estilo de botón. En `/patients` (rol Médico), `+ Nuevo paciente` se oculta, pero el menú `⋮` conserva `Editar perfil` y `Dar de alta`.  
+*(Incluir captura de pantalla ilustrando el problema: filtros y texto `"Nueva alerta"` en `/alerts`, y menú `⋮` de `/patients` como Médico).*  
+**Recomendación:** Agregar el chip de filtro `Baja`, estilizar `"Nueva alerta"` como botón con ícono `+` y alinear las acciones del menú `⋮` en `/patients` con la matriz de permisos de cada rol.
+
+---
+
+**PROBLEMA #11:** Inconsistencias visuales y de diseño responsivo (mitad derecha vacía en auth de escritorio, mezcla de temas púrpura/verde y botón "Registrarme" recortado en móvil)  
+**Severidad:** 2  
+**Heurística violada:** Usability – Consistencia y estándares  
+**Plataforma / vista:** Aplicación Web – `/sign-in`, `/sign-up`, `/forgot-password`, `/reports`; Aplicación Móvil – `SignUpView` y `Nuevo paciente`  
+**Problema:** En escritorio (`1280×800`), las vistas públicas de autenticación dejan vacía la mitad derecha (`<aside>` sin contenido); al cerrar sesión en `/sign-in` quedan caracteres enmascarados en el campo contraseña; el selector `ES`/`EN` mantiene color púrpura en vistas verdes y `/reports` (Médico) mezcla sidebar púrpura con banner y botón verde azulado. En la aplicación móvil, el botón `"Registrarme"` y `"Fecha de ingreso"` en `Nuevo paciente` quedan recortados en el borde inferior.  
+*(Incluir captura de pantalla ilustrando el problema: `/sign-in` en escritorio, `/reports` en rol Médico y `mobile-sign-in.png`).*  
+**Recomendación:** Centrar o poblar el `<aside>` de autenticación, limpiar los campos al cerrar sesión, unificar variables de tema por rol y añadir `SafeArea` y relleno inferior en los formularios móviles.
+
+---
+
+**PROBLEMA #12:** Guía de ayuda contextual del rol Médico hace referencia al módulo SBAR inexistente para ese perfil  
+**Severidad:** 2  
+**Heurística violada:** Usability – Ayuda y documentación  
+**Plataforma / vista:** Aplicación Web – dialog de ayuda `(?)` en rol Médico  
+**Problema:** El paso 4 de la guía rápida `(?)` en la sesión de Médico indica consolidar datos de **SBAR**, módulo que no existe en el `sidebar` del perfil Médico.  
+*(Incluir captura de pantalla ilustrando el problema: guía `(?)` abierta en sesión de Médico junto al `sidebar` sin SBAR).*  
+**Recomendación:** Adaptar la guía contextual `(?)` al conjunto real de módulos habilitados para cada rol autenticado.
+
+---
+
+**PROBLEMA #13:** Encabezados `<h1>` duplicados por vista, atributos ARIA en inglés dentro de modo español y botones sin estado `aria-pressed`  
+**Severidad:** 2  
+**Heurística violada:** Inclusive Design – Sé consistente (accesibilidad: jerarquía semántica y ARIA)  
+**Plataforma / vista:** Aplicación Web – vistas autenticadas; Landing Page – `index.html`  
+**Problema:** Las vistas autenticadas declaran dos `<h1>` simultáneos (`<header>` y `<main>`), la campana de notificaciones expone solo el número `"4"` como nombre accesible, los botones de idioma carecen de `aria-pressed` y la Landing Page en español conserva `aria-label` en inglés (`"Site footer"`, `"Close terms and conditions"`) junto a controles ocultos sin etiqueta.  
+*(Incluir captura de pantalla ilustrando el problema: inspección DOM de `<h1>` duplicados y `aria-label` en inglés).*  
+**Recomendación:** Mantener un único `<h1>` por vista, traducir y completar todos los `aria-label` y añadir `aria-pressed` en el selector de idioma.
+
+---
+
+**PROBLEMA #14:** Defectos estéticos y de contenido: asterisco en encabezado de tabla `Habitación *`, etiquetas pegadas (`StatusActiva`), datos de prueba visibles en producción y errores menores en Landing Page  
+**Severidad:** 1  
+**Heurística violada:** Usability – Estética y diseño minimalista  
+**Plataforma / vista:** Aplicación Web (`/dashboard`, `/patients`, `/alerts`, `/audit`), Landing Page (`#contact`, `#faq`, `#team`) y Aplicación Móvil (`Pacientes`)  
+**Problema:** Se observaron asteriscos en encabezados de tabla no editables (`Habitación *`), etiquetas sin espacio (`StatusActiva`, `CríticaActiva`), badges `AL-53` partidos en dos líneas y orden invertido (`AL-17` antes que `AL-18`) en `/audit`, omisión de tildes, datos informales de prueba en producción (`"Cuy"`, `"DIce tonterias"`, `"0 años"`), doble flecha en el `<select>` de contacto de la Landing Page, falta de `?` en FAQ #4, fotos inconsistentes en `#team` y placeholder truncado en el buscador móvil.  
+*(Incluir captura de pantalla ilustrando el problema: columna `"Habitación *"`, badge `"StatusActiva"`, `<select>` de contacto y buscador móvil).*  
+**Recomendación:** Depurar los datos de prueba del entorno productivo, corregir encabezados, espaciado de badges, tildes, estilos del `<select>`, ficha de `#team` y longitud del placeholder móvil.
+
+---
+
+**Verificación complementaria del informe AV2 y cumplimiento funcional frente al Statement (`1ASI0732`)**
+
+De manera adicional a la evaluación heurística, se verificó el cumplimiento documental del informe AV2 (`upc-pre-202620-1asi0732-9095-hatunsolutions-report-AV2.md`) y la paridad funcional del software:
+
+- **Incumplimientos documentales críticos frente al Statement:** `Registro de Versiones` vacío en TB1/AV2; `Project Report Collaboration Insights` y `5.2.8` sin capturas de GitHub Insights ni actualización AV2; `Student Outcome` solo con entradas de AV1; fecha de carátula desactualizada (`Septiembre de 2026`); enlaces vacíos en `5.3 Video About-the-Product` y `Video About-the-Team` (que además cita a `BrainSpark`); ausencia del Anexo obligatorio `Videos de Exposiciones`; 5 imágenes rotas en el repositorio (`User Journey Map As-Is`, `diseño.png` y `heuristic-problem-2/4/5.png`); enlace de backend obsoleto en Anexos (`Railway` en lugar de `Render`) y omisión del repositorio/APK móvil; 0 **Spike Stories** en Capítulo III (exigidas en pág. 17); solo 1 entrevista del Segmento 2 en `2.2.2` y `6.3.2` (mínimo 3 por segmento); `6.3.3` limitada solo a Usabilidad; ausencia de potencia estadística (`80 %`–`95 %`) y nivel de significancia (`5 %`) en `8.2.5`; y **22 infracciones al Anexo E** (`requerimiento`: 10, `metodología`: 7, `apartado`: 3, `aplicativo`: 1, `deployar`: 1).
+- **Brechas funcionales respecto al Capítulo VIII:** Los repositorios Web y AppMob no presentan aún instrumentación del *Web and Mobile Tracking Plan* (`8.2.8`) ni implementación de las historias `TB-US-01` a `TB-US-12` (últimos commits de código: `04/10/2026` y `05/10/2026`).
+
+**Conclusión: 3 mejoras más prioritarias para el grupo auditado**
+
+1. **Resolver bloqueos críticos de acceso y accesibilidad (Problemas #1 y #2):** Implementar el flujo funcional de recuperación de contraseña en backend, web y móvil, y corregir las barreras críticas de accesibilidad (`aria-label` en navegación móvil, asociación de `<label>` en `/sign-up` y renderizado accesible inicial de la Landing Page).
+2. **Garantizar la integridad de datos mostrados y el manejo correcto de errores (Problemas #3 y #5):** Alinear los KPIs del dashboard con los registros reales en vivo, corregir el mapeo de errores en `/sign-up` y formularios clínicos, y persistir/recuperar el historial de reportes en `/reports`.
+3. **Completar la internacionalización (`en_US` por defecto), unificar marca/enlaces y subsanar brechas del Statement (Problemas #4, #6, #7 y auditoría documental):** Configurar inglés como idioma inicial por defecto y completar las traducciones faltantes; unificar marca, precios y URLs entre Landing Page y aplicación web; instrumentar el Tracking Plan (`8.2.8`); y completar las secciones vacías, enlaces de video, imágenes rotas y correcciones del Anexo E en el informe AV2.
+
+---
+
 ### **6.4.2. Auditoría recibida**
 
 #### **6.4.2.4. Resumen de modificaciones para subsanar hallazgos**
@@ -4426,3 +4699,54 @@ Se usa la misma escala de story points de la sección 3.3 (1/2/3/5/8). Los sprin
 3. **Las métricas guardrail pueden reordenar el backlog.** Si alguna muestra un deterioro (por ejemplo, más errores de vinculación en Sentry o un aumento en la desactivación de notificaciones), la corrección correspondiente pasa al primer lugar del sprint en curso.
 4. **Construir no es lanzar.** Que una historia se complete en un sprint no significa que su experimento comience: el feature flag permanece apagado hasta que inicie su oleada. Por ejemplo, US17 se construye en el Sprint 6, pero EC-04 se lanza solo cuando EC-01 haya terminado.
 5. **El resultado de Q-06 y Q-07 alimenta el backlog.** Los puntos de abandono y los módulos poco usados que se identifiquen se convierten en nuevas preguntas para el Question Backlog o en historias de mejora.
+
+---
+
+### **8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle**
+
+#### **8.3.3.1. To-Be Sprint Backlogs**
+
+#### **8.3.3.2. Implemented To-Be Landing Page Evidence**
+
+#### **8.3.3.3. Implemented To-Be Frontend-Web Application Evidence**
+
+#### **8.3.3.4. Implemented To-Be Native-Mobile Application Evidence**
+
+Esta sección documenta la evidencia de implementación y evolución *To-Be* de la aplicación móvil nativa de **IoBuild**, alojada en el repositorio oficial [CcaritaTech-upc/ccarita-tech.mobileapp](https://github.com/CcaritaTech-upc/ccarita-tech.mobileapp) (desarrollada en **Kotlin** con **Jetpack Compose**, Retrofit, `SessionManager`, `LocaleHelper`, Cloudinary y Stripe), alineada con el *To-Be Product Backlog* (sección 8.3.2), el *Mobile Tracking Plan* (sección 8.2.8) y las mejoras móviles derivadas de la auditoría recibida (sección 6.4.2.4).
+
+**1. Repositorio, rama y línea base verificada**
+
+- **Repositorio GitHub:** https://github.com/CcaritaTech-upc/ccarita-tech.mobileapp
+- **Rama principal:** `main`
+- **Último commit de línea base verificado:** `7207e22` (*"fix(mobile): connect emulator to backend via port 8080 and resolve ActivityResultRegistryOwner"*)
+- **Arquitectura implementada en `app/src/main/java/com/iobuild_mobileapp/`:**
+  - **Capa de datos y red:** `ApiClient.kt`, `IoBuildApiService.kt`, `NetworkModels.kt`, `IoBuildRepository.kt`, `SessionManager.kt`, `CloudinaryUploader.kt` y `StripeConfig.kt`.
+  - **Pantallas por rol:** `LoginScreen.kt`, `RegisterBuilderScreen.kt`, `RegisterOwnerScreen.kt`, `MainContainerScreen.kt`, `DashboardScreen.kt`, `ProjectsScreen.kt`, `ClientsScreen.kt`, `DevicesScreen.kt`, `SubscriptionsScreen.kt` y `ProfileScreen.kt`.
+  - **Tema e internacionalización:** `Color.kt`, `Theme.kt`, `Type.kt` y `LocaleHelper.kt`.
+
+**2. Matriz de trazabilidad *To-Be* en la aplicación móvil (Sprints 4–7)**
+
+| Historia | Experimento / Origen | Sprint | Componente móvil afectado (`ccarita-tech.mobileapp`) | Estado y evidencia |
+| :---: | :--- | :---: | :--- | :--- |
+| **TS06** | Base (Feature Flags) | 4 | `IoBuildRepository.kt`, `SessionManager.kt` | Evaluación de variantes por usuario antes de renderizar flujos experimentales *(adjuntar captura / commit de integración)* |
+| **TS07** | Base (Mobile Tracking Plan 8.2.8) | 4 | `IoBuildApiService.kt`, pantallas principales | Registro de eventos mínimos de experimentación desde móvil *(adjuntar captura de eventos emitidos)* |
+| **US13 / US14** | EC-02 (Asistente guiado de vinculación) | 4 | `DevicesScreen.kt`, `DashboardScreen.kt` | Flujo paso a paso para vincular el primer dispositivo con opción de omitir y retomar *(adjuntar captura del asistente)* |
+| **TS09 / US15 / US16** | EC-03 (Alertas y notificaciones push) | 5 | `DevicesScreen.kt`, servicio de notificaciones Android | Configuración de alertas predefinidas y recepción de notificaciones push *(adjuntar captura de alerta y push)* |
+| **US17** | EC-04 (Ayuda contextual) | 6 | `DevicesScreen.kt`, `ProjectsScreen.kt`, `CommonComponents.kt` | Ayuda contextual integrada en pantallas complejas *(adjuntar captura de tooltip/dialog de ayuda)* |
+| **TS10 / US18 / US19** | EC-05 (Plantillas de escenas y NPS) | 6 | `DashboardScreen.kt`, `DevicesScreen.kt` | Activación de plantillas de escenas predefinidas y encuesta NPS in-app *(adjuntar captura de escena y NPS)* |
+| **US21** | Auditoría recibida (Hallazgo 9) | 7 | `LoginScreen.kt`, `IoBuildApiService.kt` | Enlace y flujo de recuperación de contraseña desde el inicio de sesión móvil *(adjuntar captura del flujo)* |
+| **US22** | Auditoría recibida (Hallazgo 7) | 7 | `DashboardScreen.kt`, `LocaleHelper.kt` | Unificación del idioma en todo el dashboard móvil sin mezcla español/inglés *(adjuntar captura en ES y EN)* |
+| **US23** | Auditoría recibida (Hallazgo 8) | 7 | `DashboardScreen.kt`, `DevicesScreen.kt` | Estado vacío explicativo de consumo (causa y siguiente paso / reintentar ante error) *(adjuntar captura del estado vacío)* |
+
+**3. Evidencias de ejecución y distribución de la versión *To-Be* móvil**
+
+- **Distribución para pruebas (Firebase App Distribution / APK):** `[Insertar enlace o captura de Firebase App Distribution / artefacto APK generado por el pipeline]`
+- **Evidencia visual de pantallas *To-Be*:**
+  - *Asistente de vinculación de dispositivo (US13 / US14):* `[Insertar captura de pantalla]`
+  - *Configuración de alertas y notificación push (US15 / US16):* `[Insertar captura de pantalla]`
+  - *Plantillas de escenas y encuesta NPS (US18 / US19):* `[Insertar captura de pantalla]`
+  - *Subsanación móvil de auditoría (US21 recuperación de clave, US22 dashboard monolingüe, US23 estado vacío explicativo):* `[Insertar capturas de pantalla]`
+
+#### **8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence**
+
+#### **8.3.3.6. Team Collaboration Insights**

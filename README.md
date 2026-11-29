@@ -4731,7 +4731,15 @@ La versión compilada **IoBuild Mobile `1.0 (1)`** fue publicada el **5 de octub
 
 <img src="assets/to-be-mobile/firebase-app-distribution-v1.jpg" alt="Firebase App Distribution - IoBuild Mobile v1.0 (1)" width="90%">
 
-**3. Estado respecto al *To-Be Product Backlog* (sección 8.3.2)**
+**3. Evidencia de ejecución en emulador Android (`com.iobuild_mobileapp`, `Medium_Phone`)**
+
+Se validó la ejecución en vivo de la compilación instalada en el emulador Android (`com.iobuild_mobileapp`, versión `1.0`), comprobando la sesión autenticada con rol `BUILDER` (`company@iobuild.com`), la vista de **Planes y Suscripción** y el cambio de idioma en tiempo real (**English / Español**) desde la vista de **Perfil**:
+
+| Planes y Suscripción (ES) | Perfil (EN) | Perfil (ES) |
+| :---: | :---: | :---: |
+| <img src="assets/to-be-mobile/mobile-plans-es.png" alt="IoBuild Mobile - Planes y Suscripción (ES)" width="100%"> | <img src="assets/to-be-mobile/mobile-profile-en.png" alt="IoBuild Mobile - Profile (EN)" width="100%"> | <img src="assets/to-be-mobile/mobile-profile-es.png" alt="IoBuild Mobile - Perfil (ES)" width="100%"> |
+
+**4. Estado respecto al *To-Be Product Backlog* (sección 8.3.2)**
 
 Con el objetivo de mantener trazabilidad honesta entre la planificación del Capítulo VIII y el software efectivamente desplegado, se deja constancia de que la versión distribuida actualmente (`1.0 (1)`) corresponde a la línea base funcional de **IoBuild Mobile**. Las historias *To-Be* con impacto en la aplicación móvil definidas en la sección 8.3.2 —tanto las historias experimentales (`TS06`, `TS07`, `US13`, `US14`, `TS09`, `US15`, `US16`, `US17`, `TS10`, `US18`, `US19`) como las mejoras derivadas de la auditoría recibida (`US21`, `US22`, `US23`, ya registradas como pendientes en la sección 6.4.2.4)— **aún no se encuentran implementadas en el repositorio móvil** y quedan programadas para su desarrollo y posterior distribución como nueva versión en Firebase App Distribution.
 

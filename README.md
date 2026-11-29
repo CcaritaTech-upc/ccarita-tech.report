@@ -4712,40 +4712,28 @@ Se usa la misma escala de story points de la sección 3.3 (1/2/3/5/8). Los sprin
 
 #### **8.3.3.4. Implemented To-Be Native-Mobile Application Evidence**
 
-Esta sección documenta la evidencia de implementación y evolución *To-Be* de la aplicación móvil nativa de **IoBuild**, alojada en el repositorio oficial [CcaritaTech-upc/ccarita-tech.mobileapp](https://github.com/CcaritaTech-upc/ccarita-tech.mobileapp) (desarrollada en **Kotlin** con **Jetpack Compose**, Retrofit, `SessionManager`, `LocaleHelper`, Cloudinary y Stripe), alineada con el *To-Be Product Backlog* (sección 8.3.2), el *Mobile Tracking Plan* (sección 8.2.8) y las mejoras móviles derivadas de la auditoría recibida (sección 6.4.2.4).
+Esta sección documenta el estado real de implementación y distribución de la aplicación móvil nativa de **IoBuild** (*IoBuild Mobile*), alojada en el repositorio oficial [CcaritaTech-upc/ccarita-tech.mobileapp](https://github.com/CcaritaTech-upc/ccarita-tech.mobileapp) y distribuida para validación mediante **Firebase App Distribution**.
 
-**1. Repositorio, rama y línea base verificada**
+**1. Repositorio, arquitectura y versión base implementada**
 
 - **Repositorio GitHub:** https://github.com/CcaritaTech-upc/ccarita-tech.mobileapp
 - **Rama principal:** `main`
-- **Último commit de línea base verificado:** `7207e22` (*"fix(mobile): connect emulator to backend via port 8080 and resolve ActivityResultRegistryOwner"*)
-- **Arquitectura implementada en `app/src/main/java/com/iobuild_mobileapp/`:**
-  - **Capa de datos y red:** `ApiClient.kt`, `IoBuildApiService.kt`, `NetworkModels.kt`, `IoBuildRepository.kt`, `SessionManager.kt`, `CloudinaryUploader.kt` y `StripeConfig.kt`.
-  - **Pantallas por rol:** `LoginScreen.kt`, `RegisterBuilderScreen.kt`, `RegisterOwnerScreen.kt`, `MainContainerScreen.kt`, `DashboardScreen.kt`, `ProjectsScreen.kt`, `ClientsScreen.kt`, `DevicesScreen.kt`, `SubscriptionsScreen.kt` y `ProfileScreen.kt`.
-  - **Tema e internacionalización:** `Color.kt`, `Theme.kt`, `Type.kt` y `LocaleHelper.kt`.
+- **Último commit verificado:** `7207e22` (*"fix(mobile): connect emulator to backend via port 8080 and resolve ActivityResultRegistryOwner"*)
+- **Tecnologías implementadas:** Kotlin, Jetpack Compose, Retrofit (`ApiClient.kt`, `IoBuildApiService.kt`), gestión de sesión local (`SessionManager.kt`), carga de imágenes con Cloudinary (`CloudinaryUploader.kt`), integración con Stripe (`StripeConfig.kt`) y soporte bilingüe (`LocaleHelper.kt`).
+- **Módulos operativos incluidos en la compilación actual:**
+  - Autenticación y registro diferenciado por rol (`LoginScreen.kt`, `RegisterBuilderScreen.kt`, `RegisterOwnerScreen.kt`).
+  - Navegación principal y panel filtrado por rol (`MainContainerScreen.kt`, `DashboardScreen.kt`).
+  - Gestión de proyectos, clientes, dispositivos, suscripciones y perfil (`ProjectsScreen.kt`, `ClientsScreen.kt`, `DevicesScreen.kt`, `SubscriptionsScreen.kt`, `ProfileScreen.kt`).
 
-**2. Matriz de trazabilidad *To-Be* en la aplicación móvil (Sprints 4–7)**
+**2. Evidencia de distribución en Firebase App Distribution**
 
-| Historia | Experimento / Origen | Sprint | Componente móvil afectado (`ccarita-tech.mobileapp`) | Estado y evidencia |
-| :---: | :--- | :---: | :--- | :--- |
-| **TS06** | Base (Feature Flags) | 4 | `IoBuildRepository.kt`, `SessionManager.kt` | Evaluación de variantes por usuario antes de renderizar flujos experimentales *(adjuntar captura / commit de integración)* |
-| **TS07** | Base (Mobile Tracking Plan 8.2.8) | 4 | `IoBuildApiService.kt`, pantallas principales | Registro de eventos mínimos de experimentación desde móvil *(adjuntar captura de eventos emitidos)* |
-| **US13 / US14** | EC-02 (Asistente guiado de vinculación) | 4 | `DevicesScreen.kt`, `DashboardScreen.kt` | Flujo paso a paso para vincular el primer dispositivo con opción de omitir y retomar *(adjuntar captura del asistente)* |
-| **TS09 / US15 / US16** | EC-03 (Alertas y notificaciones push) | 5 | `DevicesScreen.kt`, servicio de notificaciones Android | Configuración de alertas predefinidas y recepción de notificaciones push *(adjuntar captura de alerta y push)* |
-| **US17** | EC-04 (Ayuda contextual) | 6 | `DevicesScreen.kt`, `ProjectsScreen.kt`, `CommonComponents.kt` | Ayuda contextual integrada en pantallas complejas *(adjuntar captura de tooltip/dialog de ayuda)* |
-| **TS10 / US18 / US19** | EC-05 (Plantillas de escenas y NPS) | 6 | `DashboardScreen.kt`, `DevicesScreen.kt` | Activación de plantillas de escenas predefinidas y encuesta NPS in-app *(adjuntar captura de escena y NPS)* |
-| **US21** | Auditoría recibida (Hallazgo 9) | 7 | `LoginScreen.kt`, `IoBuildApiService.kt` | Enlace y flujo de recuperación de contraseña desde el inicio de sesión móvil *(adjuntar captura del flujo)* |
-| **US22** | Auditoría recibida (Hallazgo 7) | 7 | `DashboardScreen.kt`, `LocaleHelper.kt` | Unificación del idioma en todo el dashboard móvil sin mezcla español/inglés *(adjuntar captura en ES y EN)* |
-| **US23** | Auditoría recibida (Hallazgo 8) | 7 | `DashboardScreen.kt`, `DevicesScreen.kt` | Estado vacío explicativo de consumo (causa y siguiente paso / reintentar ante error) *(adjuntar captura del estado vacío)* |
+La versión compilada **IoBuild Mobile `1.0 (1)`** fue publicada el **5 de octubre de 2026** en el proyecto de Firebase **`IoBuild-App`** (*App Distribution*, Android), con 2 versiones registradas, 2 verificadores invitados (`Fabrizio Panta Castro` y `Axel Ordoñez Ricaldi`), 2 invitaciones aceptadas y 1 descarga verificada en dispositivo.
 
-**3. Evidencias de ejecución y distribución de la versión *To-Be* móvil**
+<img src="assets/to-be-mobile/firebase-app-distribution-v1.jpg" alt="Firebase App Distribution - IoBuild Mobile v1.0 (1)" width="90%">
 
-- **Distribución para pruebas (Firebase App Distribution / APK):** `[Insertar enlace o captura de Firebase App Distribution / artefacto APK generado por el pipeline]`
-- **Evidencia visual de pantallas *To-Be*:**
-  - *Asistente de vinculación de dispositivo (US13 / US14):* `[Insertar captura de pantalla]`
-  - *Configuración de alertas y notificación push (US15 / US16):* `[Insertar captura de pantalla]`
-  - *Plantillas de escenas y encuesta NPS (US18 / US19):* `[Insertar captura de pantalla]`
-  - *Subsanación móvil de auditoría (US21 recuperación de clave, US22 dashboard monolingüe, US23 estado vacío explicativo):* `[Insertar capturas de pantalla]`
+**3. Estado respecto al *To-Be Product Backlog* (sección 8.3.2)**
+
+Con el objetivo de mantener trazabilidad honesta entre la planificación del Capítulo VIII y el software efectivamente desplegado, se deja constancia de que la versión distribuida actualmente (`1.0 (1)`) corresponde a la línea base funcional de **IoBuild Mobile**. Las historias *To-Be* con impacto en la aplicación móvil definidas en la sección 8.3.2 —tanto las historias experimentales (`TS06`, `TS07`, `US13`, `US14`, `TS09`, `US15`, `US16`, `US17`, `TS10`, `US18`, `US19`) como las mejoras derivadas de la auditoría recibida (`US21`, `US22`, `US23`, ya registradas como pendientes en la sección 6.4.2.4)— **aún no se encuentran implementadas en el repositorio móvil** y quedan programadas para su desarrollo y posterior distribución como nueva versión en Firebase App Distribution.
 
 #### **8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence**
 

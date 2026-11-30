@@ -4052,7 +4052,7 @@ Actualmente el equipo no dispone de datos de uso recolectados de forma sistemát
 
 ### 8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims
 
-A continuación se recopila la materia prima que inspira las preguntas de experimentación. Esta proviene de los Lean UX Assumptions y Hypothesis Statements (sección 1.2.2), del análisis de entrevistas (sección 2.2.3) y de la experiencia del equipo durante la implementación.
+A continuación se recopila la materia prima que inspira las preguntas de experimentación. Esta proviene de los Lean UX Assumptions y Hypothesis Statements (sección 1.2.2), del análisis de entrevistas (sección 2.2.3), de la evaluación heurística de la web desplegada (sección 6.3.3) y de la experiencia del equipo durante la implementación.
 
 **Assumptions (Suposiciones)**
 
@@ -4063,6 +4063,8 @@ A continuación se recopila la materia prima que inspira las preguntas de experi
 | A-03 | Ofrecer una prueba gratuita a constructoras y arquitectos permitirá convertir al menos al 25 % de ellos en clientes de pago. | Business Assumption (prueba de concepto gratuita) |
 | A-04 | Los propietarios están dispuestos a configurar alertas sobre el consumo y la seguridad de su vivienda, y estas los harán volver a la plataforma. | Feature Assumption (50 % configurará al menos 3 alertas en 30 días) |
 | A-05 | Una interfaz de autogestión clara reducirá la dependencia del soporte técnico. | Business Outcome Assumption (reducción del 30 % en costos de soporte) |
+| A-06 | Los propietarios a quienes un constructor asigna una unidad crearán su cuenta por iniciativa propia, sin necesidad de explicaciones ni recordatorios adicionales. | Regla de registro por invitación (sección 8.2.4) y hallazgo P11 de la evaluación heurística (sección 6.3.3) |
+| A-07 | Los reportes de consumo energético llevarán a los propietarios a reducir su consumo. | Feature Assumption (disminución del 20 % en el consumo energético reportado en el primer año) |
 
 **Knowledge Gaps (Brechas de conocimiento)**
 
@@ -4073,16 +4075,21 @@ A continuación se recopila la materia prima que inspira las preguntas de experi
 | G-03 | Se desconoce qué módulos del panel (energía, temperatura, agua, Live Energy, estado del sistema) son los más consultados y cuáles no aportan valor percibido. |
 | G-04 | Se desconoce la tasa actual de conversión de constructores registrados a una suscripción de pago y qué plan eligen al convertirse. |
 | G-05 | Se desconoce el impacto real de las notificaciones y alertas sobre la frecuencia con la que los propietarios regresan a la plataforma. |
+| G-06 | Se desconoce qué porcentaje de propietarios con una unidad asignada llega a crear su cuenta y cuánto tiempo tarda en hacerlo. |
+| G-07 | Se desconoce si ver la información de su consumo cambia el comportamiento de consumo energético del propietario. |
+| G-08 | Se desconoce en qué etapa del embudo B2B (visita a la landing page → registro → consulta del catálogo de planes → contratación) se pierde la mayor proporción de constructores. |
 
 **Ideas**
 
 | ID | Idea |
 |---|---|
-| I-01 | Incorporar un asistente guiado (wizard) que acompañe al propietario en la vinculación de su primer dispositivo inmediatamente después del registro. |
-| I-02 | Habilitar alertas personalizables de consumo energético y de estado de dispositivos, enviadas como notificación push mediante Firebase Cloud Messaging. |
+| I-01 | Acompañar al propietario en la vinculación de su primer dispositivo inmediatamente después del registro, con una guía paso a paso. |
+| I-02 | Avisar al propietario cuando su consumo energético supera un umbral que él mismo elige o cuando un dispositivo se desconecta. |
 | I-03 | Ofrecer una prueba gratuita de 14 días del plan Professional a los constructores recién registrados. |
-| I-04 | Añadir ayuda contextual (tooltips, guías paso a paso y acceso directo al centro de ayuda) en las pantallas con mayor complejidad. |
-| I-05 | Ofrecer plantillas de escenas predefinidas (por ejemplo, "Modo noche" o "Modo ahorro") que el propietario pueda activar con un solo toque. |
+| I-04 | Explicar de antemano a los usuarios nuevos cómo realizar las tareas de mayor complejidad (vincular un dispositivo y cambiar de plan), con acceso directo al centro de ayuda. |
+| I-05 | Ofrecer plantillas de escenas predefinidas (por ejemplo, "Modo noche" o "Modo ahorro") que el propietario pueda solicitar sin tener que diseñarlas. |
+| I-06 | Enviar al propietario, cuando el constructor le asigna una unidad, un correo de invitación que explique el proceso en tres pasos, con enlace directo al registro y un recordatorio automático a las 72 horas. |
+| I-07 | Enviar al propietario un resumen semanal de consumo energético que compare la semana con la anterior y sugiera una acción concreta de ahorro. |
 
 **Claims (Afirmaciones)**
 
@@ -4092,23 +4099,27 @@ A continuación se recopila la materia prima que inspira las preguntas de experi
 | C-02 | "Una interfaz de autogestión intuitiva y un centro de ayuda integrado reducen las solicitudes de soporte técnico en un 30 %" (Hypothesis Statement 2). |
 | C-03 | "La creación de escenas y rutinas personalizadas sin código aumenta la satisfacción del usuario en un 25 % en NPS" (Hypothesis Statement 3). |
 | C-04 | "Una prueba de concepto digital reduce el riesgo percibido y logra que el 25 % de los proyectos piloto se conviertan en contratos" (Hypothesis Statement B2B). |
+| C-05 | "Los reportes analíticos de consumo en tiempo real logran una disminución promedio del 20 % en el consumo energético reportado por los usuarios" (Hypothesis Statement 4). |
 
 ### 8.1.3. Experiment-Ready Questions
 
-A partir de la materia prima se redactan preguntas listas para experimentar, distinguiendo entre preguntas impulsadas por creencias (Belief-led), que ponen a prueba una premisa concreta, y preguntas exploratorias, que recopilan conocimiento donde aún no existe una creencia previa.
+A partir de la materia prima se redactan diez preguntas listas para experimentar, distinguiendo entre preguntas impulsadas por creencias (Belief-led), que ponen a prueba una premisa concreta, y preguntas exploratorias, que recopilan conocimiento donde aún no existe una creencia previa.
 
 **Preguntas Belief-led (prueban una creencia o premisa)**
 
-- **Q-01:** ¿Un asistente guiado de vinculación del primer dispositivo, mostrado tras el registro, incrementa el porcentaje de propietarios nuevos que vinculan al menos un dispositivo durante su primera semana? *(deriva de A-01, G-01, I-01)*
-- **Q-02:** ¿Las alertas personalizables de consumo y estado de dispositivos incrementan la tasa de retorno semanal de los propietarios a la plataforma? *(deriva de A-02, A-04, G-05, I-02, C-01)*
+- **Q-01:** ¿Una guía paso a paso para vincular el primer dispositivo, enviada por el equipo justo después del registro, incrementa el porcentaje de propietarios nuevos que vinculan al menos un dispositivo durante su primera semana? *(deriva de A-01, G-01, I-01)*
+- **Q-02:** ¿Los avisos personalizados sobre el consumo y el estado de los dispositivos, enviados por el equipo, incrementan la tasa de retorno semanal de los propietarios a la plataforma? *(deriva de A-02, A-04, G-05, I-02, C-01)*
 - **Q-03:** ¿Ofrecer una prueba gratuita de 14 días del plan Professional incrementa el porcentaje de constructores registrados que contratan una suscripción de pago dentro de sus primeros 30 días? *(deriva de A-03, G-04, I-03, C-04)*
-- **Q-04:** ¿Ofrecer plantillas de escenas predefinidas incrementa el porcentaje de propietarios que activan al menos una escena durante su primer mes de uso? *(deriva de I-05, C-03)*
-- **Q-05:** ¿La ayuda contextual en las pantallas de vinculación de dispositivos y suscripciones reduce el porcentaje de usuarios que abren una solicitud de soporte durante sus primeros 14 días? *(deriva de A-05, I-04, C-02)*
+- **Q-04:** ¿Ofrecer plantillas de escenas predefinidas, que el equipo configura a pedido del propietario, incrementa el porcentaje de propietarios que solicitan al menos una escena durante su primer mes de uso? *(deriva de I-05, C-03)*
+- **Q-05:** ¿Una guía de ayuda sobre la vinculación de dispositivos y la gestión de suscripciones, enviada a los usuarios nuevos, reduce el porcentaje de usuarios que abren una solicitud de soporte durante sus primeros 14 días? *(deriva de A-05, I-04, C-02)*
+- **Q-08:** ¿Un correo de invitación que explica el proceso de registro, junto con un recordatorio automático a las 72 horas, incrementa el porcentaje de propietarios con unidad asignada que crean su cuenta dentro de los 14 días siguientes a la asignación? *(deriva de A-06, G-06, I-06)*
+- **Q-09:** ¿Un resumen semanal de consumo energético, que compara la semana con la anterior y sugiere una acción de ahorro, incrementa el porcentaje de propietarios que reducen su consumo energético en al menos 10 % entre su primera y su cuarta semana de uso? *(deriva de A-07, G-07, I-07, C-05)*
 
 **Preguntas exploratorias (recopilan conocimiento donde no hay creencia previa)**
 
 - **Q-06:** ¿En qué paso concreto del flujo registro → creación de perfil → vinculación de dispositivo → primer uso del panel se produce el mayor abandono de los propietarios? *(deriva de G-02)*
 - **Q-07:** ¿Qué módulos del panel de control (energía, temperatura, agua, Live Energy, estado del sistema) son los más consultados por cada segmento y con qué frecuencia? *(deriva de G-03)*
+- **Q-10:** ¿En qué etapa del embudo B2B (visita a la landing page → registro → consulta del catálogo de planes → contratación) se pierde la mayor proporción de constructores? *(deriva de G-04, G-08)*
 
 **Técnica de apoyo (5 W + 1 H)**
 
@@ -4118,14 +4129,14 @@ Para descubrir premisas ocultas y asegurar que cada pregunta sea concreta y medi
 |---|---|---|
 | **Who** (¿qué segmento?) | Propietarios recién registrados. | Constructores, arquitectos e ingenieros recién registrados. |
 | **What** (¿qué comportamiento?) | Vincular al menos un dispositivo IoT. | Contratar una suscripción de pago. |
-| **Where** (¿en qué pantalla o flujo?) | Al finalizar el paso 2 del registro de propietario y en el modal "Add Device". | Módulo de Gestión de Suscripciones. |
+| **Where** (¿en qué pantalla o flujo?) | Correo con la guía enviado al día siguiente del registro; la vinculación se realiza en el modal "Add Device" existente. | Correo con la oferta de prueba; el plan se usa en los módulos de Proyectos y Clientes existentes. |
 | **When** (¿en qué momento del ciclo de uso?) | Durante los primeros 7 días desde el registro. | Durante los primeros 30 días desde el registro. |
 | **Why** (¿por qué importa al negocio?) | Sin un dispositivo vinculado el propietario no recibe valor del panel y es probable que abandone. | La conversión B2B es la principal fuente de ingresos esperada (70 % según los Business Assumptions). |
-| **How** (¿cómo lo mediremos?) | Evento `device_linked` registrado en Firebase/Google Analytics y en el bounded context Devices. | Evento `subscription_purchased` registrado en el bounded context Subscriptions, Plans & Payments. |
+| **How** (¿cómo lo mediremos?) | Registros de dispositivos vinculados que el backend ya guarda (bounded context Devices). | Registros de suscripciones que el backend ya guarda (bounded context Subscriptions, Plans & Payments). |
 
 ### 8.1.4. Question Backlog
 
-El Question Backlog es una lista priorizada de preguntas, no de funcionalidades. Cada pregunta se evalúa con cuatro criterios en una escala de 1 a 5:
+El Question Backlog es una lista priorizada de preguntas, no de funcionalidades. Reúne las diez preguntas de la sección 8.1.3 (siete Belief-led y tres exploratorias), y cada una se evalúa con cuatro criterios en una escala de 1 a 5:
 
 - **Confianza:** qué tan seguros estamos hoy de la respuesta. Una menor confianza eleva la prioridad.
 - **Riesgo:** cuánto perdemos si estamos equivocados.
@@ -4136,113 +4147,264 @@ El Question Backlog es una lista priorizada de preguntas, no de funcionalidades.
 >
 > **Prioridad = (5 − Confianza) + Riesgo + Impacto + Interés.** En caso de empate, se prioriza la pregunta con mayor Riesgo.
 
-| Orden | Pregunta | Tipo | Por qué (motivación) | Confianza | Riesgo | Impacto | Interés | Prioridad |
-|---|---|---|---|:---:|:---:|:---:|:---:|:---:|
-| 1 | Q-03 — Prueba gratuita y conversión B2B | Belief-led | La venta de licencias a constructoras sostiene el modelo de negocio; si la prueba no convierte, la estrategia de adquisición debe replantearse. | 2 | 5 | 5 | 5 | **18** |
-| 2 | Q-01 — Vinculación del primer dispositivo | Belief-led | La vinculación de un dispositivo es el evento de activación del propietario; sin ella el panel no entrega valor. | 2 | 5 | 5 | 4 | **17** |
-| 3 | Q-02 — Alertas y retorno semanal | Belief-led | El retorno recurrente es la base de la meta de retención B2C del 75 %; valida el motor de engagement antes de invertir en más funcionalidades. | 2 | 4 | 5 | 4 | **16** |
-| 4 | Q-06 — Punto de abandono en el onboarding | Exploratoria | Identificar la fricción del flujo de registro y vinculación tiene retorno inmediato y bajo costo de ejecución. | 2 | 3 | 4 | 3 | **13** |
-| 5 | Q-05 — Ayuda contextual y soporte | Belief-led | Reducir las solicitudes de soporte impacta directamente en los costos operativos y en la autonomía del usuario. | 3 | 3 | 4 | 3 | **12** |
-| 6 | Q-04 — Plantillas de escenas | Belief-led | Las escenas son un diferenciador de confort frente a soluciones fragmentadas, pero aún no forman parte del producto implementado. | 3 | 2 | 3 | 4 | **11** |
-| 7 | Q-07 — Módulos del panel más consultados | Exploratoria | Orienta el roadmap del dashboard y de la analítica, pero no es urgente para la viabilidad del producto. | 3 | 2 | 3 | 3 | **10** |
+| Orden | Pregunta | Tipo | Por qué (motivación) | Confianza | Riesgo | Impacto | Interés | Prioridad | Experiment Card |
+|---|---|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | Q-03 — Prueba gratuita y conversión B2B | Belief-led | La venta de licencias a constructoras sostiene el modelo de negocio; si la prueba no convierte, la estrategia de adquisición debe replantearse. | 2 | 5 | 5 | 5 | **18** | EC-01 |
+| 2 | Q-01 — Vinculación del primer dispositivo | Belief-led | La vinculación de un dispositivo es el evento de activación del propietario; sin ella el panel no entrega valor. | 2 | 5 | 5 | 4 | **17** | EC-02 |
+| 3 | Q-02 — Avisos y retorno semanal | Belief-led | El retorno recurrente es la base de la meta de retención B2C del 75 %; valida el motor de engagement antes de invertir en más funcionalidades. | 2 | 4 | 5 | 4 | **16** | EC-03 |
+| 4 | Q-08 — Invitación y registro de propietarios | Belief-led | El registro por invitación es la puerta de entrada de todo el segmento B2C: si los propietarios invitados no crean su cuenta, no hay activación, retención ni ingresos B2C. | 2 | 4 | 5 | 3 | **15** | EC-06 |
+| 5 | Q-09 — Resumen semanal y reducción del consumo | Belief-led | El ahorro energético es una promesa central de la propuesta de valor; si la información de consumo no cambia el comportamiento, el argumento de venta pierde sustento. | 3 | 4 | 4 | 3 | **13** | EC-07 |
+| 6 | Q-06 — Punto de abandono en el onboarding | Exploratoria | Identificar la fricción del flujo de registro y vinculación tiene retorno inmediato y bajo costo de ejecución. | 2 | 3 | 4 | 3 | **13** | EC-08 |
+| 7 | Q-05 — Guía de ayuda y soporte | Belief-led | Reducir las solicitudes de soporte impacta directamente en los costos operativos y en la autonomía del usuario. | 3 | 3 | 4 | 3 | **12** | EC-04 |
+| 8 | Q-10 — Punto de abandono en el embudo B2B | Exploratoria | Saber dónde se pierden los constructores orienta los esfuerzos comerciales y complementa la evidencia de Q-03. | 2 | 3 | 3 | 2 | **11** | EC-09 |
+| 9 | Q-04 — Plantillas de escenas | Belief-led | Las escenas son un diferenciador de confort frente a soluciones fragmentadas, pero aún no forman parte del producto implementado. | 3 | 2 | 3 | 4 | **11** | EC-05 |
+| 10 | Q-07 — Módulos del panel más consultados | Exploratoria | Orienta el roadmap del dashboard y de la analítica, pero no es urgente para la viabilidad del producto. | 3 | 2 | 3 | 3 | **10** | EC-10 |
 
-El backlog combina preguntas amplias (*broad*: Q-06 y Q-07), que abren el espacio de conocimiento sobre el comportamiento de los usuarios, con preguntas profundas (*deep*: Q-01, Q-02, Q-03, Q-04 y Q-05), que profundizan en una creencia concreta del negocio. Las tres primeras preguntas se abordan en el siguiente ciclo de experimentación por estar directamente ligadas a la activación, la retención y la generación de ingresos de IoBuild.
+> **Desempates aplicados:** Q-09 y Q-06 suman 13, y Q-09 va primero por tener mayor Riesgo (4 frente a 3). Q-10 y Q-04 suman 11, y Q-10 va primero por la misma razón (3 frente a 2).
+
+El backlog combina preguntas amplias (*broad*: Q-06, Q-07 y Q-10), que abren el espacio de conocimiento sobre el comportamiento de los usuarios, con preguntas profundas (*deep*: Q-01, Q-02, Q-03, Q-04, Q-05, Q-08 y Q-09), que profundizan en una creencia concreta del negocio. Las tres primeras preguntas se abordan en el siguiente ciclo de experimentación por estar directamente ligadas a la activación, la retención y la generación de ingresos de IoBuild.
 
 ### 8.1.5. Experiment Cards
 
-Cada Experiment Card captura la información esencial de un experimento antes de su ejecución. El **lado frontal** registra la Pregunta, el Por qué, la Hipótesis y el Qué (*Simplest Useful Thing*, la versión más simple de la solución que permite responder la pregunta); el **lado posterior** detalla las Medidas, las Condiciones y la Escala. Se elaboró una tarjeta por cada pregunta Belief-led del Question Backlog, siguiendo su orden de prioridad.
+Se elaboró una Experiment Card por cada una de las diez preguntas del Question Backlog, de modo que el número de tarjetas coincide con el de preguntas. Cada tarjeta captura la información esencial de un experimento antes de su ejecución y sigue la estructura del material del curso *Hypothesis Engineering en XDPD*:
 
-Para todos los experimentos la escala se calculó para una prueba de diferencia de dos proporciones con nivel de significancia α = 5 %, potencia estadística de 80 % y el efecto mínimo detectable (MDE) indicado en cada tarjeta. Las líneas base son estimaciones iniciales del equipo y serán recalibradas con los primeros datos de Google Analytics y Firebase Analytics.
+- **Lado frontal:** el **Contexto** (situación del producto que origina la pregunta), la **Pregunta**, el **Por qué**, el **Statement of Belief** (Declaración de Creencia), la **Hipótesis** (H1), la **Hipótesis Nula** (H0) y el **Qué** (*Simplest Useful Thing*, la versión más simple de la solución que permite responder la pregunta).
+- **Lado posterior:** las **Medidas**, las **Condiciones** y la **Escala**.
+
+El **Statement of Belief** se redacta con la fórmula declarativa del curso, que reduce la ambigüedad al unir la creencia con la forma de comprobarla:
+
+> **Creemos que la respuesta es** [nuestra creencia] **+ cuya evidencia se reflejará en** [nuestras medidas] **+ bajo las circunstancias de** [nuestras condiciones].
+
+Inmediatamente después de la creencia se formula la Hipótesis Nula, que asume que el cambio no produce efecto o que la diferencia observada se debe al azar, para no sesgar el experimento a favor de la creencia. Las preguntas exploratorias también llevan una creencia y una hipótesis nula, porque en lugar de comparar una variante con un control comparan grupos o etapas observadas.
+
+Todas las tarjetas se diseñaron para ejecutarse **sin modificar la aplicación web ni la móvil**. Las tarjetas Belief-led (EC-01 a EC-07) usan versiones *concierge* o *Wizard of Oz*, en las que el equipo realiza a mano lo que haría una funcionalidad, y miden sus resultados con los datos que el backend ya registra; las tarjetas exploratorias (EC-08 a EC-10) usan los datos que el backend, Google Analytics y Firebase Analytics ya registran. Solo si un experimento rechaza H0 se evaluaría construir la funcionalidad completa.
+
+Las tarjetas EC-01 a EC-05 conservan su numeración para mantener la trazabilidad con las secciones 8.2 y 8.3; las nuevas tarjetas EC-06 a EC-10 se numeraron según su orden de prioridad en el backlog. La relación es la siguiente:
+
+| Tarjeta | Pregunta | Tipo | Orden en el backlog |
+|:---:|:---:|---|:---:|
+| EC-01 | Q-03 | Belief-led | 1 |
+| EC-02 | Q-01 | Belief-led | 2 |
+| EC-03 | Q-02 | Belief-led | 3 |
+| EC-04 | Q-05 | Belief-led | 7 |
+| EC-05 | Q-04 | Belief-led | 9 |
+| EC-06 | Q-08 | Belief-led | 4 |
+| EC-07 | Q-09 | Belief-led | 5 |
+| EC-08 | Q-06 | Exploratoria | 6 |
+| EC-09 | Q-10 | Exploratoria | 8 |
+| EC-10 | Q-07 | Exploratoria | 10 |
+
+**Escala.** Para las tarjetas Belief-led se calculó el tamaño de muestra para una prueba de diferencia de dos proporciones con nivel de significancia α = 5 %, potencia estadística de 80 % y el efecto mínimo detectable (MDE) indicado en cada tarjeta. Para las tarjetas exploratorias, que no tienen grupo de control, se calculó la muestra necesaria para estimar una proporción con un nivel de confianza de 95 % y el margen de error indicado: *n = Z² · p · (1 − p) / e²*, con p = 0.5 (el caso más conservador). Las líneas base son estimaciones iniciales del equipo y serán recalibradas con los primeros datos de Google Analytics y Firebase Analytics.
 
 #### Experiment Card EC-01 — Prueba gratuita del plan Professional (Q-03)
 
 | Lado Frontal | Contenido |
 |---|---|
+| **Contexto** | Conversión B2B. Un constructor sin suscripción activa no puede usar Proyectos ni Clientes, y hoy no existe ninguna forma de probar el producto antes de pagar. |
 | **Pregunta** | ¿Ofrecer una prueba gratuita de 14 días del plan Professional incrementa el porcentaje de constructores registrados que contratan una suscripción de pago dentro de sus primeros 30 días? |
 | **Por qué** | El 70 % de los ingresos esperados proviene de licencias B2B. Si los constructores no convierten tras conocer el producto, el modelo de adquisición y la viabilidad financiera de IoBuild quedan en riesgo. |
-| **Hipótesis** | Los constructores que reciben una prueba gratuita de 14 días del plan Professional contratan una suscripción de pago en mayor proporción que quienes acceden directamente al catálogo de planes. Objetivo cuantificable: elevar la conversión a pago en 30 días del 10 % al 18 % (+8 pp). |
-| **Qué (Simplest Useful Thing)** | Activar, mediante un feature flag, un banner en el módulo de Gestión de Suscripciones que habilita el plan Professional durante 14 días sin cobro para el grupo de tratamiento, sin construir aún un flujo completo de pruebas de concepto. |
+| **Statement of Belief** | **Creemos que la respuesta es** sí: probar el plan Professional sin costo durante 14 días reduce el riesgo percibido y lleva a más constructores a pagar una suscripción, **cuya evidencia se reflejará en** la tasa de conversión a pago dentro de los primeros 30 días desde el registro, **bajo las circunstancias de** constructores recién registrados asignados aleatoriamente 50/50 entre recibir la prueba gratuita y seguir el flujo actual de suscripción. |
+| **Hipótesis (H1)** | Los constructores que reciben una prueba gratuita de 14 días del plan Professional contratan una suscripción de pago en mayor proporción que quienes acceden directamente al catálogo de planes. Objetivo cuantificable: elevar la conversión a pago en 30 días del 10 % al 18 % (+8 pp). |
+| **Hipótesis Nula (H0)** | Ofrecer la prueba gratuita no cambia la conversión a pago: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
+| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Cada día, el equipo revisa en la base de datos del backend los constructores registrados el día anterior. A los del grupo de tratamiento les envía un correo que ofrece 14 días gratis del plan Professional y, si aceptan, les asigna manualmente ese plan con la API de suscripciones existente (documentada en Swagger) o directamente en la base de datos. Al día 14 les retira el plan y les envía un correo con el catálogo de planes para contratar. |
 
 | Lado Posterior | Contenido |
 |---|---|
-| **Medidas** | Tasa de conversión a pago = % de constructores que contratan un plan de pago en sus primeros 30 días. Como medidas secundarias: plan contratado (Starter, Professional o Enterprise) y número de proyectos creados durante la prueba. |
-| **Condiciones** | Experimental: constructores con acceso a la prueba gratuita de 14 días. Control: constructores con el flujo actual de suscripción. Asignación aleatoria 50/50 al momento del registro. |
+| **Medidas** | Tasa de conversión a pago = % de constructores que contratan un plan de pago en sus primeros 30 días, obtenida de los registros de suscripciones que el backend ya guarda. Como medidas secundarias: plan contratado (Starter, Professional o Enterprise) y número de proyectos creados durante la prueba, también tomados del backend. |
+| **Condiciones** | Experimental: constructores a quienes el equipo ofrece y activa la prueba gratuita de 14 días, que les desbloquea Proyectos y Clientes. Control: constructores con el flujo actual de suscripción. El equipo asigna aleatoriamente 50/50 a cada constructor nuevo de la lista diaria y mantiene esa asignación durante todo el experimento. |
 | **Escala** | α = 5 %, potencia = 80 %, MDE = +8 pp sobre una línea base estimada de 10 %. Tamaño ≈ 295 constructores por grupo. Dado que el segmento B2B es reducido, se prevé una duración extendida del experimento hasta alcanzar la muestra. |
 
-#### Experiment Card EC-02 — Asistente guiado de vinculación del primer dispositivo (Q-01)
+#### Experiment Card EC-02 — Guía de vinculación del primer dispositivo (Q-01)
 
 | Lado Frontal | Contenido |
 |---|---|
-| **Pregunta** | ¿Un asistente guiado de vinculación del primer dispositivo, mostrado tras el registro, incrementa el porcentaje de propietarios nuevos que vinculan al menos un dispositivo durante su primera semana? |
+| **Contexto** | Activación de propietarios. Al terminar el registro, el propietario llega a un panel vacío ("Mis Dispositivos: 0") sin ninguna indicación de que debe vincular su primer dispositivo. |
+| **Pregunta** | ¿Una guía paso a paso para vincular el primer dispositivo, enviada por el equipo justo después del registro, incrementa el porcentaje de propietarios nuevos que vinculan al menos un dispositivo durante su primera semana? |
 | **Por qué** | Vincular un dispositivo es el evento de activación del propietario: sin él, el panel de control, la telemetría y las gráficas de consumo no muestran información útil y el usuario no percibe la propuesta de valor. |
-| **Hipótesis** | Los propietarios nuevos que pasan por el asistente guiado vinculan al menos un dispositivo en su primera semana en mayor proporción que quienes siguen el flujo estándar. Objetivo cuantificable: elevar la tasa de activación del 45 % al 57 % (+12 pp) en 7 días. |
-| **Qué (Simplest Useful Thing)** | Al finalizar el paso 2 del registro, mostrar al grupo de tratamiento una pantalla de tres pasos (elegir tipo de dispositivo, asignar nombre y unidad, confirmar conexión) que reutiliza el modal "Add Device" existente. |
+| **Statement of Belief** | **Creemos que la respuesta es** sí: guiar al propietario paso a paso justo después del registro elimina la duda sobre qué hacer y hace que más propietarios vinculen su primer dispositivo, **cuya evidencia se reflejará en** la tasa de activación (vinculación de al menos un dispositivo en 7 días), **bajo las circunstancias de** propietarios nuevos asignados aleatoriamente 50/50 entre recibir la guía y seguir el flujo actual sin guía. |
+| **Hipótesis (H1)** | Los propietarios nuevos que reciben la guía de vinculación vinculan al menos un dispositivo en su primera semana en mayor proporción que quienes no la reciben. Objetivo cuantificable: elevar la tasa de activación del 45 % al 57 % (+12 pp) en 7 días. |
+| **Hipótesis Nula (H0)** | La guía de vinculación no cambia la tasa de activación: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
+| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Cada día, el equipo revisa en la base de datos del backend los propietarios registrados el día anterior y envía a los del grupo de tratamiento un correo con una guía de tres pasos, con capturas de pantalla del modal "Add Device" existente (elegir tipo de dispositivo, asignar nombre y unidad, confirmar conexión), y la opción de agendar una videollamada de 15 minutos con el equipo si se traban. |
 
 | Lado Posterior | Contenido |
 |---|---|
-| **Medidas** | Tasa de activación = % de propietarios nuevos que vinculan ≥ 1 dispositivo en 7 días. Como medida secundaria: tiempo transcurrido entre el registro y la primera vinculación. |
-| **Condiciones** | Experimental: propietarios que ven el asistente guiado. Control: propietarios con el flujo actual (acceso directo al panel). Asignación aleatoria 50/50 a usuarios nuevos con rol Propietario. |
+| **Medidas** | Tasa de activación = % de propietarios nuevos que vinculan ≥ 1 dispositivo en 7 días, obtenida de los registros de dispositivos que el backend ya guarda. Como medida secundaria: tiempo transcurrido entre el registro y la primera vinculación, calculado con las fechas de esos registros. |
+| **Condiciones** | Experimental: propietarios nuevos que reciben la guía. Control: propietarios con el flujo actual (acceso directo al panel, sin guía). El equipo asigna aleatoriamente 50/50 a cada propietario nuevo de la lista diaria y mantiene esa asignación durante todo el experimento. |
 | **Escala** | α = 5 %, potencia = 80 %, MDE = +12 pp sobre una línea base estimada de 45 %. Tamaño ≈ 272 propietarios por grupo. |
 
-#### Experiment Card EC-03 — Alertas personalizables y retorno semanal (Q-02)
+#### Experiment Card EC-03 — Avisos personalizados y retorno semanal (Q-02)
 
 | Lado Frontal | Contenido |
 |---|---|
-| **Pregunta** | ¿Las alertas personalizables de consumo y estado de dispositivos incrementan la tasa de retorno semanal de los propietarios a la plataforma? |
-| **Por qué** | La meta de retención B2C del 75 % en el primer año depende de que los propietarios regresen con frecuencia. Si las alertas no influyen en el retorno, el riesgo de abandono compromete los ingresos recurrentes. |
-| **Hipótesis** | Los propietarios que pueden configurar alertas y reciben notificaciones push presentan una tasa de retorno semanal mayor que quienes no las reciben. Objetivo cuantificable: elevar el retorno a 7 días del 40 % al 48 % (+8 pp). |
-| **Qué (Simplest Useful Thing)** | Habilitar, mediante feature flag, una sección de alertas con dos tipos predefinidos (consumo energético por encima de un umbral y dispositivo desconectado), enviadas mediante Firebase Cloud Messaging, sin construir aún un motor de reglas completo. |
+| **Contexto** | Retención de propietarios. La plataforma solo entrega información cuando el propietario entra por iniciativa propia; no existe ningún aviso que lo haga volver. |
+| **Pregunta** | ¿Los avisos personalizados sobre el consumo y el estado de los dispositivos, enviados por el equipo, incrementan la tasa de retorno semanal de los propietarios a la plataforma? |
+| **Por qué** | La meta de retención B2C del 75 % en el primer año depende de que los propietarios regresen con frecuencia. Si los avisos no influyen en el retorno, el riesgo de abandono compromete los ingresos recurrentes. |
+| **Statement of Belief** | **Creemos que la respuesta es** sí: recibir avisos relevantes sobre el consumo y el estado de los dispositivos da al propietario un motivo para volver a la plataforma, **cuya evidencia se reflejará en** la tasa de retorno a 7 días (al menos un inicio de sesión entre los días 1 y 7 posteriores a la activación), **bajo las circunstancias de** propietarios con al menos un dispositivo vinculado asignados aleatoriamente 50/50 entre recibir avisos y no recibirlos. |
+| **Hipótesis (H1)** | Los propietarios que reciben avisos personalizados presentan una tasa de retorno semanal mayor que quienes no los reciben. Objetivo cuantificable: elevar el retorno a 7 días del 40 % al 48 % (+8 pp). |
+| **Hipótesis Nula (H0)** | Los avisos no cambian la tasa de retorno: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
+| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Cada propietario del grupo de tratamiento elige, mediante un formulario de Google Forms, su umbral de consumo energético diario. Una vez al día, el equipo revisa la telemetría que la plataforma ya registra y le envía un aviso por correo o WhatsApp cuando su consumo supera el umbral o cuando un dispositivo lleva más de un día sin señal, invitándolo a revisar el detalle en la plataforma. |
 
 | Lado Posterior | Contenido |
 |---|---|
-| **Medidas** | Tasa de retorno a 7 días (W1 return rate) = % de propietarios que inician al menos una sesión entre los días 1 y 7 posteriores a la activación. Como medidas secundarias: número de sesiones por usuario a la semana y número de alertas configuradas. |
-| **Condiciones** | Experimental: propietarios con la funcionalidad de alertas activada. Control: propietarios sin alertas. Asignación aleatoria 50/50 entre propietarios con al menos un dispositivo vinculado. |
+| **Medidas** | Tasa de retorno a 7 días (W1 return rate) = % de propietarios que inician al menos una sesión entre los días 1 y 7 posteriores a la activación, obtenida de los inicios de sesión que el módulo IAM del backend ya registra. Como medidas secundarias: número de inicios de sesión por usuario a la semana y número de propietarios que configuran su umbral en el formulario. |
+| **Condiciones** | Experimental: propietarios que reciben los avisos del equipo. Control: propietarios sin avisos. El equipo asigna aleatoriamente 50/50 a los propietarios con al menos un dispositivo vinculado y mantiene esa asignación durante todo el experimento. Cualquier propietario puede pedir dejar de recibir los avisos en cualquier momento. |
 | **Escala** | α = 5 %, potencia = 80 %, MDE = +8 pp sobre una línea base estimada de 40 %. Tamaño ≈ 604 propietarios por grupo. |
 
-#### Experiment Card EC-04 — Ayuda contextual y solicitudes de soporte (Q-05)
+#### Experiment Card EC-04 — Guía de ayuda y solicitudes de soporte (Q-05)
 
 | Lado Frontal | Contenido |
 |---|---|
-| **Pregunta** | ¿La ayuda contextual en las pantallas de vinculación de dispositivos y suscripciones reduce el porcentaje de usuarios que abren una solicitud de soporte durante sus primeros 14 días? |
+| **Contexto** | Autonomía del usuario. Las pantallas "Add Device" y "Gestión de Suscripciones" son las de mayor complejidad, y no ofrecen ninguna explicación en el momento en que el usuario la necesita. |
+| **Pregunta** | ¿Una guía de ayuda sobre la vinculación de dispositivos y la gestión de suscripciones, enviada a los usuarios nuevos, reduce el porcentaje de usuarios que abren una solicitud de soporte durante sus primeros 14 días? |
 | **Por qué** | Los costos de soporte impactan directamente en la rentabilidad operativa, y la dependencia del soporte contradice la promesa de una plataforma sin barreras técnicas. |
-| **Hipótesis** | Los usuarios que ven ayuda contextual abren solicitudes de soporte en sus primeros 14 días en menor proporción que quienes no la ven. Objetivo cuantificable: reducir la tasa de solicitudes de soporte del 20 % al 14 % (−6 pp, equivalente a una reducción relativa del 30 %). |
-| **Qué (Simplest Useful Thing)** | Mostrar al grupo de tratamiento tooltips y una guía breve de tres pasos en las pantallas "Add Device" y "Gestión de Suscripciones", junto con un acceso directo a la sección de Ayuda y Soporte ya implementada. |
+| **Statement of Belief** | **Creemos que la respuesta es** sí: explicar de antemano cómo se realizan las tareas más complejas resuelve las dudas antes de que se conviertan en una solicitud de soporte, **cuya evidencia se reflejará en** la tasa de usuarios que abren al menos una solicitud de soporte en sus primeros 14 días, **bajo las circunstancias de** usuarios nuevos de ambos segmentos asignados aleatoriamente 50/50 entre recibir la guía de ayuda y no recibirla. |
+| **Hipótesis (H1)** | Los usuarios que reciben la guía de ayuda abren solicitudes de soporte en sus primeros 14 días en menor proporción que quienes no la reciben. Objetivo cuantificable: reducir la tasa de solicitudes de soporte del 20 % al 14 % (−6 pp, equivalente a una reducción relativa del 30 %). |
+| **Hipótesis Nula (H0)** | La guía de ayuda no cambia la tasa de solicitudes de soporte: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
+| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Al día siguiente de su registro, el equipo envía a los usuarios nuevos del grupo de tratamiento un correo con una guía breve en PDF (tres pasos con capturas de pantalla para vincular un dispositivo y para cambiar de plan) y el enlace a la sección de Ayuda y Soporte ya implementada. |
 
 | Lado Posterior | Contenido |
 |---|---|
-| **Medidas** | Tasa de solicitudes de soporte = % de usuarios que abren ≥ 1 solicitud de soporte en sus primeros 14 días. Como medida secundaria: tasa de finalización de las tareas de vinculación y cambio de plan. |
-| **Condiciones** | Experimental: usuarios con ayuda contextual activada. Control: usuarios con la interfaz actual. Asignación aleatoria 50/50 a usuarios nuevos de ambos segmentos. |
+| **Medidas** | Tasa de solicitudes de soporte = % de usuarios que abren ≥ 1 solicitud de soporte en sus primeros 14 días, contadas en la sección de Ayuda y Soporte existente y en el correo de soporte del equipo. Como medida secundaria: % de usuarios que vinculan un dispositivo o cambian de plan en sus primeros 14 días, tomado de los registros del backend. |
+| **Condiciones** | Experimental: usuarios nuevos que reciben la guía de ayuda. Control: usuarios nuevos sin guía. El equipo asigna aleatoriamente 50/50 a los usuarios nuevos de ambos segmentos de la lista diaria y mantiene esa asignación durante todo el experimento. |
 | **Escala** | α = 5 %, potencia = 80 %, MDE = −6 pp sobre una línea base estimada de 20 %. Tamaño ≈ 615 usuarios por grupo. |
 
 #### Experiment Card EC-05 — Plantillas de escenas predefinidas (Q-04)
 
 | Lado Frontal | Contenido |
 |---|---|
-| **Pregunta** | ¿Ofrecer plantillas de escenas predefinidas incrementa el porcentaje de propietarios que activan al menos una escena durante su primer mes de uso? |
-| **Por qué** | Las escenas representan el valor de confort y personalización que diferencia a IoBuild de los dispositivos aislados del mercado; validar su adopción antes de construir un editor completo evita invertir en una funcionalidad que los usuarios no utilicen. |
-| **Hipótesis** | Los propietarios a quienes se ofrecen plantillas de escenas predefinidas activan al menos una escena en su primer mes en mayor proporción que quienes deben crearlas desde cero. Objetivo cuantificable: elevar la tasa de adopción de escenas del 25 % al 37 % (+12 pp) en 30 días. |
-| **Qué (Simplest Useful Thing)** | Añadir en el panel del propietario una sección "Escenas" con tres plantillas ("Modo noche", "Modo ahorro" y "Salir de casa") que se activan con un solo toque sobre los dispositivos ya vinculados. El grupo de control ve la sección con un formulario básico de creación manual. |
+| **Contexto** | Interés en una funcionalidad aún no construida. Las escenas o ambientes forman parte de los Feature Assumptions, pero todavía no existen en el producto, y el equipo necesita saber si vale la pena construirlas. |
+| **Pregunta** | ¿Ofrecer plantillas de escenas predefinidas, que el equipo configura a pedido del propietario, incrementa el porcentaje de propietarios que solicitan al menos una escena durante su primer mes de uso? |
+| **Por qué** | Las escenas representan el valor de confort y personalización que diferencia a IoBuild de los dispositivos aislados del mercado; comprobar el interés real antes de construirlas evita invertir en una funcionalidad que los usuarios no utilicen. |
+| **Statement of Belief** | **Creemos que la respuesta es** sí: partir de escenas ya armadas elimina el esfuerzo de imaginarlas y describirlas desde cero y hace que más propietarios las pidan, **cuya evidencia se reflejará en** la tasa de propietarios que solicitan al menos una escena en sus primeros 30 días, **bajo las circunstancias de** propietarios con al menos dos dispositivos vinculados asignados aleatoriamente 50/50 entre recibir plantillas predefinidas y recibir un formulario para describir su propia escena. |
+| **Hipótesis (H1)** | Los propietarios a quienes se ofrecen plantillas de escenas predefinidas solicitan al menos una escena en su primer mes en mayor proporción que quienes deben describirla desde cero. Objetivo cuantificable: elevar la tasa de solicitud de escenas del 25 % al 37 % (+12 pp) en 30 días. |
+| **Hipótesis Nula (H0)** | Las plantillas no cambian la solicitud de escenas: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
+| **Qué (Simplest Useful Thing)** | Versión *Wizard of Oz*, sin modificar la aplicación web ni la móvil. El grupo de tratamiento recibe un correo con tres plantillas ("Modo noche", "Modo ahorro" y "Salir de casa"), cada una con un enlace a un formulario de Google Forms para solicitarla; el grupo de control recibe un formulario en blanco para describir su propia escena. Cuando un propietario solicita una escena, el equipo ajusta sus dispositivos con los endpoints de control de dispositivos que la API ya ofrece y le confirma el cambio por correo. |
 
 | Lado Posterior | Contenido |
 |---|---|
-| **Medidas** | Tasa de adopción de escenas = % de propietarios que activan ≥ 1 escena en 30 días. Como medida secundaria: puntuación NPS obtenida mediante una encuesta in-app al día 30. |
-| **Condiciones** | Experimental: propietarios con plantillas de escenas predefinidas. Control: propietarios con creación manual de escenas. Asignación aleatoria 50/50 entre propietarios con al menos dos dispositivos vinculados. |
+| **Medidas** | Tasa de solicitud de escenas = % de propietarios que solicitan ≥ 1 escena en 30 días, contada con las respuestas de los formularios. Como medida secundaria: puntuación NPS obtenida mediante una encuesta de Google Forms enviada por correo al día 30. |
+| **Condiciones** | Experimental: propietarios que reciben las plantillas de escenas predefinidas. Control: propietarios que reciben el formulario para describir su propia escena. El equipo asigna aleatoriamente 50/50 a los propietarios con al menos dos dispositivos vinculados y mantiene esa asignación durante todo el experimento. |
 | **Escala** | α = 5 %, potencia = 80 %, MDE = +12 pp sobre una línea base estimada de 25 %. Tamaño ≈ 232 propietarios por grupo. |
+
+#### Experiment Card EC-06 — Correo de invitación y recordatorio para propietarios (Q-08)
+
+| Lado Frontal | Contenido |
+|---|---|
+| **Contexto** | Registro de propietarios por invitación. Un propietario solo puede crear su cuenta si un constructor le asignó antes una unidad a su correo, y la evaluación heurística (hallazgo P11, sección 6.3.3) mostró que esta regla no se explica en ningún momento. |
+| **Pregunta** | ¿Un correo de invitación que explica el proceso de registro, junto con un recordatorio automático a las 72 horas, incrementa el porcentaje de propietarios con unidad asignada que crean su cuenta dentro de los 14 días siguientes a la asignación? |
+| **Por qué** | La invitación es la puerta de entrada de todo el segmento B2C. Si los propietarios invitados no crean su cuenta, no hay activación, retención ni ingresos B2C, y la población de los experimentos EC-02, EC-03 y EC-05 se reduce. |
+| **Statement of Belief** | **Creemos que la respuesta es** sí: cuando el propietario entiende por qué recibió la invitación y qué debe hacer, y recibe un recordatorio si no actúa, crea su cuenta en mayor proporción, **cuya evidencia se reflejará en** la tasa de registro de propietarios invitados dentro de los 14 días siguientes a la asignación de su unidad, **bajo las circunstancias de** propietarios con una unidad asignada por un constructor, asignados aleatoriamente 50/50 entre el correo explicativo con recordatorio y el flujo actual de asignación. |
+| **Hipótesis (H1)** | Los propietarios que reciben el correo explicativo y el recordatorio crean su cuenta en los 14 días siguientes a la asignación en mayor proporción que quienes siguen el flujo actual. Objetivo cuantificable: elevar la tasa de registro de propietarios invitados del 55 % al 67 % (+12 pp) en 14 días. |
+| **Hipótesis Nula (H0)** | El correo explicativo y el recordatorio no cambian la tasa de registro: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
+| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Cada día, el equipo revisa en la base de datos del backend las unidades asignadas a un correo durante el día anterior y envía manualmente, desde una cuenta de correo del equipo, una plantilla que explica el proceso en tres pasos (qué es IoBuild, por qué el constructor lo invitó y cómo registrarse) con el enlace a la página de registro existente. A las 72 horas vuelve a revisar la base de datos y envía un único recordatorio a quienes aún no crearon su cuenta. Si el experimento muestra un efecto, recién entonces se evaluaría automatizar el envío. |
+
+| Lado Posterior | Contenido |
+|---|---|
+| **Medidas** | Tasa de registro de propietarios invitados = % de propietarios con unidad asignada que crean su cuenta en los 14 días siguientes a la asignación. Se obtiene de los registros que el backend ya guarda (unidades asignadas y cuentas creadas), por lo que no requiere nuevos eventos. Como medidas secundarias: tiempo transcurrido entre la asignación de la unidad y la creación de la cuenta, y número de propietarios que responden al correo con una consulta. |
+| **Condiciones** | Experimental: propietarios que reciben el correo explicativo y el recordatorio enviados por el equipo. Control: propietarios con el flujo actual de asignación, sin correo ni recordatorio. El equipo asigna aleatoriamente 50/50 a cada propietario nuevo de la lista diaria (por ejemplo, con una hoja de cálculo y una función de número aleatorio) y mantiene esa asignación durante todo el experimento. |
+| **Escala** | α = 5 %, potencia = 80 %, MDE = +12 pp sobre una línea base estimada de 55 %. Tamaño ≈ 259 propietarios invitados por grupo (518 en total). |
+
+#### Experiment Card EC-07 — Resumen semanal de consumo energético (Q-09)
+
+| Lado Frontal | Contenido |
+|---|---|
+| **Contexto** | Desarrollo de nuevo feature sobre un módulo existente. El panel del propietario ya muestra gráficas de consumo de energía, temperatura y agua, pero el propietario solo las ve si entra a consultarlas y no recibe ninguna comparación ni recomendación. |
+| **Pregunta** | ¿Un resumen semanal de consumo energético, que compara la semana con la anterior y sugiere una acción de ahorro, incrementa el porcentaje de propietarios que reducen su consumo energético en al menos 10 % entre su primera y su cuarta semana de uso? |
+| **Por qué** | El ahorro energético es una de las promesas centrales de IoBuild (meta Lean UX: disminución del 20 % en el consumo reportado). Si la información de consumo no cambia el comportamiento, el argumento de venta frente a constructoras y propietarios pierde sustento. |
+| **Statement of Belief** | **Creemos que la respuesta es** sí: ver cada semana cuánto consumió frente a la semana anterior, junto con una acción concreta, lleva al propietario a reducir su consumo, **cuya evidencia se reflejará en** el porcentaje de propietarios cuyo consumo energético de la semana 4 es al menos 10 % menor que el de la semana 1, **bajo las circunstancias de** propietarios con al menos un dispositivo de medición energética vinculado, asignados aleatoriamente 50/50 entre recibir el resumen semanal y no recibirlo. |
+| **Hipótesis (H1)** | Los propietarios que reciben el resumen semanal reducen su consumo energético en al menos 10 % entre la semana 1 y la semana 4 en mayor proporción que quienes no lo reciben. Objetivo cuantificable: elevar el porcentaje de propietarios que reducen su consumo del 30 % al 40 % (+10 pp). |
+| **Hipótesis Nula (H0)** | El resumen semanal no cambia el comportamiento de consumo: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar o a factores externos (por ejemplo, la estación del año). |
+| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Cada lunes, el equipo toma los datos de consumo energético que la plataforma ya registra para cada propietario del grupo de tratamiento, calcula en una hoja de cálculo el consumo de la semana y su variación frente a la semana anterior, y envía manualmente por correo un resumen con esos dos datos y una recomendación de ahorro elegida de una lista fija de cinco mensajes. No se construye ningún módulo de reportes ni notificaciones. |
+
+| Lado Posterior | Contenido |
+|---|---|
+| **Medidas** | Tasa de reducción del consumo = % de propietarios cuyo consumo energético de la semana 4 es ≥ 10 % menor que el de la semana 1. Se calcula con la telemetría de consumo que la plataforma ya almacena, por lo que no requiere nuevos eventos. Como medidas secundarias: variación promedio del consumo energético por unidad y número de propietarios que piden dejar de recibir el resumen. |
+| **Condiciones** | Experimental: propietarios que reciben el resumen semanal por correo. Control: propietarios que solo tienen acceso a las gráficas actuales del panel. El equipo asigna aleatoriamente 50/50 a los propietarios con al menos un dispositivo de medición energética vinculado y mantiene esa asignación durante las cuatro semanas. Para no mezclar el efecto de dos tipos de avisos, no se ejecuta en paralelo con EC-03. |
+| **Escala** | α = 5 %, potencia = 80 %, MDE = +10 pp sobre una línea base estimada de 30 %. Tamaño ≈ 356 propietarios por grupo (712 en total). |
+
+#### Experiment Card EC-08 — Punto de abandono en el onboarding de propietarios (Q-06, exploratoria)
+
+| Lado Frontal | Contenido |
+|---|---|
+| **Contexto** | Análisis exploratorio de datos. El onboarding del propietario tiene cuatro etapas (registro → creación de perfil → vinculación de dispositivo → primer uso del panel) y hoy no se mide cuántos usuarios avanzan de una a otra. |
+| **Pregunta** | ¿En qué paso concreto del flujo registro → creación de perfil → vinculación de dispositivo → primer uso del panel se produce el mayor abandono de los propietarios? |
+| **Por qué** | Identificar la etapa con más fricción permite concentrar las mejoras de diseño donde tienen mayor retorno, con un costo de ejecución bajo porque solo requiere instrumentar eventos. |
+| **Statement of Belief** | **Creemos que la respuesta es** que el mayor abandono se produce entre la creación del perfil y la vinculación del primer dispositivo, **cuya evidencia se reflejará en** la tasa de paso entre etapas consecutivas del onboarding y en el tiempo que transcurre entre ellas, **bajo las circunstancias de** propietarios nuevos que inician el registro, observados durante sus primeros 14 días y sin ninguna modificación de la interfaz. |
+| **Hipótesis (H1)** | La tasa de paso de la etapa "creación de perfil → vinculación de dispositivo" es menor que la de las demás etapas del onboarding. |
+| **Hipótesis Nula (H0)** | La tasa de paso es igual en todas las etapas del onboarding; cualquier diferencia observada entre ellas se debe al azar. |
+| **Qué (Simplest Useful Thing)** | Reconstruir el embudo con datos que ya existen, sin modificar la aplicación: las fechas de creación de cuenta, de perfil y de vinculación de dispositivos que guarda la base de datos del backend, y las vistas de la página del panel que Google Analytics ya registra de forma automática (`page_view`). El cruce se hace en una hoja de cálculo o en el panel de Google Analytics. |
+
+| Lado Posterior | Contenido |
+|---|---|
+| **Medidas** | Tasa de paso entre etapas del onboarding (M-22) = % de usuarios que completan la etapa *n+1* respecto de los que completan la etapa *n*, calculada con los registros del backend y las vistas del panel en Google Analytics. Como medida secundaria: tiempo mediano entre etapas consecutivas (M-25), calculado con las fechas de esos registros. |
+| **Condiciones** | Sin condición experimental ni de control, porque no se manipula ninguna variable. Grupo observado: propietarios nuevos que inician el registro. Las tasas de paso de las etapas se comparan entre sí mediante una prueba chi-cuadrado. |
+| **Escala** | Confianza = 95 %, margen de error = ±5 pp, p = 0.5. Tamaño ≈ 385 propietarios que inician el registro. |
+
+#### Experiment Card EC-09 — Punto de abandono en el embudo B2B (Q-10, exploratoria)
+
+| Lado Frontal | Contenido |
+|---|---|
+| **Contexto** | Análisis exploratorio de datos del segmento constructor. El embudo B2B pasa por la landing page, el registro, el catálogo de planes y la contratación, pero la conversión solo se mide al final, con el evento `subscription_purchased`. |
+| **Pregunta** | ¿En qué etapa del embudo B2B (visita a la landing page → registro → consulta del catálogo de planes → contratación) se pierde la mayor proporción de constructores? |
+| **Por qué** | Saber dónde se pierden los constructores orienta el esfuerzo comercial y de diseño hacia la etapa correcta, y complementa la evidencia de EC-01: si el abandono ocurre antes de llegar al catálogo de planes, una prueba gratuita no resolvería el problema. |
+| **Statement of Belief** | **Creemos que la respuesta es** que la mayor pérdida se produce entre la consulta del catálogo de planes y la contratación, porque el constructor debe pagar antes de poder usar Proyectos y Clientes, **cuya evidencia se reflejará en** la tasa de paso entre etapas consecutivas del embudo B2B, **bajo las circunstancias de** constructores, arquitectos e ingenieros que visitan la landing page o se registran, observados durante 30 días desde su primera visita y sin ninguna modificación del producto. |
+| **Hipótesis (H1)** | La tasa de paso de la etapa "consulta del catálogo de planes → contratación" es menor que la de las demás etapas del embudo B2B. |
+| **Hipótesis Nula (H0)** | La tasa de paso es igual en todas las etapas del embudo B2B; cualquier diferencia observada entre ellas se debe al azar. |
+| **Qué (Simplest Useful Thing)** | Reconstruir el embudo con datos que ya existen, sin modificar la landing page ni las aplicaciones: los clics hacia la aplicación web que Google Analytics registra automáticamente como enlaces salientes en la landing page, las cuentas de constructor y las suscripciones que guarda la base de datos del backend, y las vistas de la página de Gestión de Suscripciones (`page_view`) que Google Analytics ya registra. Como no existe un identificador común entre la landing page y la aplicación, cada etapa se cuenta de forma agregada dentro del mismo período. |
+
+| Lado Posterior | Contenido |
+|---|---|
+| **Medidas** | Tasa de paso entre etapas del embudo B2B = cantidad de constructores en la etapa *n+1* respecto de la cantidad en la etapa *n*, dentro del mismo período de 30 días, calculada con los datos de Google Analytics y del backend. Como medida secundaria: tiempo mediano entre el registro y la contratación, calculado con las fechas guardadas en el backend. |
+| **Condiciones** | Sin condición experimental ni de control. Grupo observado: visitantes de la landing page que hacen clic en el CTA y constructores que se registran. Las tasas de paso de las etapas se comparan entre sí mediante una prueba chi-cuadrado. Para no confundir el efecto, el análisis se realiza con constructores que no participan en EC-01. |
+| **Escala** | Confianza = 95 %, margen de error = ±10 pp, p = 0.5. Tamaño ≈ 97 constructores registrados. Se acepta un margen mayor que en EC-08 y EC-10 porque el segmento B2B es reducido. |
+
+#### Experiment Card EC-10 — Módulos del panel más consultados (Q-07, exploratoria)
+
+| Lado Frontal | Contenido |
+|---|---|
+| **Contexto** | Análisis exploratorio de datos para orientar el roadmap del dashboard. El panel ofrece cinco módulos (energía, temperatura, agua, Live Energy y estado del sistema) y se desconoce cuáles aportan valor percibido. |
+| **Pregunta** | ¿Qué módulos del panel de control (energía, temperatura, agua, Live Energy, estado del sistema) son los más consultados por cada segmento y con qué frecuencia? |
+| **Por qué** | Saber qué módulos se usan permite priorizar las mejoras del dashboard y la analítica, y decidir qué módulos simplificar o retirar (poda de producto) en lugar de seguir invirtiendo en todos por igual. |
+| **Statement of Belief** | **Creemos que la respuesta es** que los módulos de energía (incluido Live Energy) son los más consultados por los propietarios, porque el ahorro energético es su principal motivación, **cuya evidencia se reflejará en** la frecuencia de uso por módulo y en la duración media de interacción con cada módulo, **bajo las circunstancias de** propietarios con al menos un dispositivo vinculado, observados durante 30 días de uso y sin ninguna modificación del panel. |
+| **Hipótesis (H1)** | Los módulos de energía y Live Energy registran una frecuencia de uso por usuario activo mayor que la de los módulos de temperatura, agua y estado del sistema. |
+| **Hipótesis Nula (H0)** | La frecuencia de uso no difiere entre los módulos del panel; cualquier diferencia observada se debe al azar. |
+| **Qué (Simplest Useful Thing)** | Usar los datos que Google Analytics y Firebase Analytics ya registran de forma automática (`page_view` en la web y `screen_view` en la app móvil), sin modificar el panel. Si dos módulos comparten la misma página o pantalla y no se pueden distinguir con estos datos, se complementa con una sesión de observación de cinco propietarios usando su propio panel. |
+
+| Lado Posterior | Contenido |
+|---|---|
+| **Medidas** | Frecuencia de uso por módulo (M-23) = vistas del módulo ÷ usuarios activos, por segmento y por semana, a partir de los eventos automáticos `page_view` y `screen_view`. Como medida secundaria: duración media de interacción por módulo (M-26), tomada del tiempo de interacción que reportan Google Analytics y Firebase Analytics. |
+| **Condiciones** | Sin condición experimental ni de control. Grupo observado: propietarios con al menos un dispositivo vinculado, analizados por segmento. La frecuencia de uso de los módulos se compara mediante una prueba chi-cuadrado de bondad de ajuste. |
+| **Escala** | Confianza = 95 %, margen de error = ±5 pp, p = 0.5. Tamaño ≈ 385 propietarios activos. |
 
 ## 8.2. Experiment Design
 ### 8.2.1. Hypotheses
 
-Para cada pregunta Belief-led se redacta una hipótesis falsificable, testeable y medible. Cada hipótesis alternativa (H1) se acompaña de su Hipótesis Nula (H0), que afirma que el cambio introducido no produce efecto o que cualquier diferencia observada se debe al azar, y de un objetivo cuantificable (valor de línea base → valor meta) que la hace medible. El propósito es poner a prueba la hipótesis con evidencia y decidir si se rechaza H0, no "validarla" como una verdad absoluta. En todos los casos, *p_tratamiento* y *p_control* representan la proporción observada de la métrica principal en cada grupo.
+Para cada una de las diez preguntas del Question Backlog se redacta una hipótesis falsificable, testeable y medible, que parte del Statement of Belief de su Experiment Card (sección 8.1.5). Cada hipótesis alternativa (H1) se acompaña de su Hipótesis Nula (H0), que afirma que el cambio introducido no produce efecto o que cualquier diferencia observada se debe al azar, y de un objetivo cuantificable que la hace medible. El propósito es poner a prueba la hipótesis con evidencia y decidir si se rechaza H0, no "validarla" como una verdad absoluta.
+
+- En las hipótesis **Belief-led** (experimentos 1 a 7), *p_tratamiento* y *p_control* representan la proporción observada de la métrica principal en cada grupo, y el objetivo cuantificable se expresa como línea base → meta.
+- En las hipótesis **exploratorias** (experimentos 8 a 10) no hay grupo de control: se comparan las etapas de un embudo o los módulos del panel entre sí, y el objetivo es identificar la etapa o el módulo que se diferencia de los demás.
+
+**Hipótesis Belief-led**
 
 | Experimento | Hipótesis alternativa (H1) | Hipótesis nula (H0) | Objetivo cuantificable | Meta Lean UX relacionada |
 |---|---|---|---|---|
 | **Experimento 1 (EC-01 / Q-03) — Prueba gratuita del plan Professional** | La tasa de conversión a pago en 30 días de los constructores con prueba gratuita es mayor que la del grupo de control (p_tratamiento > p_control). | No existe diferencia en la tasa de conversión a pago entre ambos grupos (p_tratamiento = p_control). | Elevar la conversión a pago del 10 % al 18 % (+8 pp) en los primeros 30 días. | 25 % de los proyectos piloto convertidos en contratos anuales. |
-| **Experimento 2 (EC-02 / Q-01) — Asistente guiado de vinculación** | La tasa de activación (vinculación de ≥ 1 dispositivo en 7 días) del grupo con asistente guiado es mayor que la del grupo de control (p_tratamiento > p_control). | No existe diferencia en la tasa de activación entre ambos grupos (p_tratamiento = p_control). | Elevar la tasa de activación del 45 % al 57 % (+12 pp) en los primeros 7 días. | 70 % de los clientes B2C conectando sus dispositivos en su primera semana de activación. |
-| **Experimento 3 (EC-03 / Q-02) — Alertas personalizables** | La tasa de retorno a 7 días del grupo con alertas es mayor que la del grupo sin alertas (p_tratamiento > p_control). | No existe diferencia en la tasa de retorno a 7 días entre ambos grupos (p_tratamiento = p_control). | Elevar el retorno a 7 días del 40 % al 48 % (+8 pp). | Retención de licencias B2C del 75 % en el primer año y 50 % de usuarios con al menos 3 alertas en 30 días. |
-| **Experimento 4 (EC-04 / Q-05) — Ayuda contextual** | La tasa de solicitudes de soporte en 14 días del grupo con ayuda contextual es menor que la del grupo de control (p_tratamiento < p_control). | No existe diferencia en la tasa de solicitudes de soporte entre ambos grupos (p_tratamiento = p_control). | Reducir la tasa de solicitudes de soporte del 20 % al 14 % (−6 pp; −30 % relativo) en los primeros 14 días. | Disminución del 30 % en las solicitudes de soporte técnico. |
-| **Experimento 5 (EC-05 / Q-04) — Plantillas de escenas** | La tasa de adopción de escenas en 30 días del grupo con plantillas predefinidas es mayor que la del grupo de control (p_tratamiento > p_control). | No existe diferencia en la tasa de adopción de escenas entre ambos grupos (p_tratamiento = p_control). | Elevar la adopción de escenas del 25 % al 37 % (+12 pp) en los primeros 30 días. | 60 % de propietarios con al menos una escena en el primer mes y aumento del 25 % en NPS. |
+| **Experimento 2 (EC-02 / Q-01) — Guía de vinculación del primer dispositivo** | La tasa de activación (vinculación de ≥ 1 dispositivo en 7 días) del grupo que recibe la guía es mayor que la del grupo de control (p_tratamiento > p_control). | No existe diferencia en la tasa de activación entre ambos grupos (p_tratamiento = p_control). | Elevar la tasa de activación del 45 % al 57 % (+12 pp) en los primeros 7 días. | 70 % de los clientes B2C conectando sus dispositivos en su primera semana de activación. |
+| **Experimento 3 (EC-03 / Q-02) — Avisos personalizados** | La tasa de retorno a 7 días del grupo que recibe avisos es mayor que la del grupo sin avisos (p_tratamiento > p_control). | No existe diferencia en la tasa de retorno a 7 días entre ambos grupos (p_tratamiento = p_control). | Elevar el retorno a 7 días del 40 % al 48 % (+8 pp). | Retención de licencias B2C del 75 % en el primer año. |
+| **Experimento 4 (EC-04 / Q-05) — Guía de ayuda** | La tasa de solicitudes de soporte en 14 días del grupo que recibe la guía de ayuda es menor que la del grupo de control (p_tratamiento < p_control). | No existe diferencia en la tasa de solicitudes de soporte entre ambos grupos (p_tratamiento = p_control). | Reducir la tasa de solicitudes de soporte del 20 % al 14 % (−6 pp; −30 % relativo) en los primeros 14 días. | Disminución del 30 % en las solicitudes de soporte técnico. |
+| **Experimento 5 (EC-05 / Q-04) — Plantillas de escenas** | La tasa de solicitud de escenas en 30 días del grupo con plantillas predefinidas es mayor que la del grupo de control (p_tratamiento > p_control). | No existe diferencia en la tasa de solicitud de escenas entre ambos grupos (p_tratamiento = p_control). | Elevar la solicitud de escenas del 25 % al 37 % (+12 pp) en los primeros 30 días. | 60 % de propietarios con al menos una escena en el primer mes y aumento del 25 % en NPS. |
+| **Experimento 6 (EC-06 / Q-08) — Correo de invitación y recordatorio** | La tasa de registro en 14 días de los propietarios invitados que reciben el correo explicativo y el recordatorio es mayor que la del grupo de control (p_tratamiento > p_control). | No existe diferencia en la tasa de registro de propietarios invitados entre ambos grupos (p_tratamiento = p_control). | Elevar la tasa de registro de propietarios invitados del 55 % al 67 % (+12 pp) en los 14 días siguientes a la asignación. | 70 % de los clientes B2C conectando sus dispositivos en su primera semana de activación (el registro es el paso previo a la activación). |
+| **Experimento 7 (EC-07 / Q-09) — Resumen semanal de consumo** | El porcentaje de propietarios que reducen su consumo energético en ≥ 10 % entre la semana 1 y la semana 4 es mayor en el grupo que recibe el resumen semanal que en el grupo de control (p_tratamiento > p_control). | No existe diferencia en el porcentaje de propietarios que reducen su consumo entre ambos grupos (p_tratamiento = p_control). | Elevar el porcentaje de propietarios que reducen su consumo en ≥ 10 % del 30 % al 40 % (+10 pp) entre la semana 1 y la semana 4. | Disminución promedio del 20 % en el consumo energético reportado por los usuarios en el primer año. |
 
-Si al finalizar cada experimento el valor p de la prueba resulta menor que α = 0.05, se rechazará la hipótesis nula y se considerará que existe evidencia estadística a favor de H1. En caso contrario, no se rechazará H0 y el resultado se documentará igualmente como aprendizaje, ya que permite descartar o replantear la solución antes de invertir en su desarrollo completo.
+**Hipótesis exploratorias**
+
+| Experimento | Hipótesis alternativa (H1) | Hipótesis nula (H0) | Objetivo cuantificable | Meta Lean UX relacionada |
+|---|---|---|---|---|
+| **Experimento 8 (EC-08 / Q-06) — Abandono en el onboarding** | La tasa de paso de la etapa "creación de perfil → vinculación de dispositivo" es menor que la de las demás etapas del onboarding. | La tasa de paso es igual en todas las etapas del onboarding; las diferencias observadas se deben al azar. | Identificar la etapa con la menor tasa de paso del onboarding, con un margen de error de ±5 pp, para priorizar las mejoras de diseño. | 70 % de los clientes B2C conectando sus dispositivos en su primera semana de activación. |
+| **Experimento 9 (EC-09 / Q-10) — Abandono en el embudo B2B** | La tasa de paso de la etapa "consulta del catálogo de planes → contratación" es menor que la de las demás etapas del embudo B2B. | La tasa de paso es igual en todas las etapas del embudo B2B; las diferencias observadas se deben al azar. | Identificar la etapa con la menor tasa de paso del embudo B2B, con un margen de error de ±10 pp, para orientar la estrategia de adquisición. | 25 % de los proyectos piloto convertidos en contratos anuales. |
+| **Experimento 10 (EC-10 / Q-07) — Módulos más consultados** | Los módulos de energía y Live Energy registran una frecuencia de uso por usuario activo mayor que la de los módulos de temperatura, agua y estado del sistema. | La frecuencia de uso no difiere entre los módulos del panel; las diferencias observadas se deben al azar. | Ordenar los cinco módulos del panel por frecuencia de uso, con un margen de error de ±5 pp, para priorizar el roadmap del dashboard. | 80 % de los propietarios usando el panel de control unificado como su herramienta principal de control diario. |
+
+En los experimentos Belief-led, si al finalizar cada experimento el valor p de la prueba de diferencia de proporciones resulta menor que α = 0.05, se rechazará la hipótesis nula y se considerará que existe evidencia estadística a favor de H1. En los experimentos exploratorios se aplica una prueba chi-cuadrado con el mismo nivel de significancia para determinar si las etapas o los módulos se diferencian entre sí. En ambos casos, si no se rechaza H0, el resultado se documenta igualmente como aprendizaje, ya que permite descartar o replantear la solución antes de invertir en su desarrollo completo.
 
 <br>
 

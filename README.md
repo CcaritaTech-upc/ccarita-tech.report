@@ -6189,9 +6189,20 @@ Estas lecciones se incorporan al siguiente ciclo de experimentación a través d
 
 ## 8.6. To-Be Software Platform Pre-launch
 
+Esta sección presenta los artefactos de pre-lanzamiento de IoBuild: el video introductorio del producto y el resumen de la plataforma desde la perspectiva de sus usuarios.
+
 ### 8.6.1. About-the–Product Intro Video
 
+El video About the Product de IoBuild es una demostración de la aplicación web en funcionamiento. En él se recorre la plataforma desplegada y se muestra que sus funcionalidades operan correctamente, de modo que cualquier persona pueda ver cómo es IoBuild y cómo se usa sin necesidad de instalarla ni de recorrer el informe completo.
 
+El video está dirigido a los usuarios potenciales de los dos segmentos del producto (constructoras, arquitectos e ingenieros civiles, por un lado, y propietarios de departamentos, por otro) y a los stakeholders del curso, y cumple dos objetivos:
+
+- **Mostrar el producto real:** presentar la aplicación web tal como la usarán los usuarios, con sus pantallas y flujos principales.
+- **Evidenciar su funcionamiento:** comprobar, antes del lanzamiento, que la plataforma funciona de extremo a extremo y que está lista para que los usuarios la utilicen.
+
+**Enlace al video:** [About the Product - IoBuild](https://www.youtube.com/watch?v=_oo3YFQXbHc)
+
+[![Video About the Product de IoBuild](https://img.youtube.com/vi/_oo3YFQXbHc/hqdefault.jpg)](https://www.youtube.com/watch?v=_oo3YFQXbHc)
 
 ### 8.6.2. Resumen usando Gees FrameWork
 

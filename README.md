@@ -4805,7 +4805,7 @@ Se validó la ejecución en vivo de la compilación instalada en el emulador And
 
 Con el objetivo de mantener trazabilidad honesta entre la planificación del Capítulo VIII y el software efectivamente desplegado, se deja constancia de que la versión distribuida actualmente (`1.0 (1)`) corresponde a la línea base funcional de **IoBuild Mobile**. Las historias *To-Be* con impacto en la aplicación móvil definidas en la sección 8.3.2 —tanto las historias experimentales (`TS06`, `TS07`, `US13`, `US14`, `TS09`, `US15`, `US16`, `US17`, `TS10`, `US18`, `US19`) como las mejoras derivadas de la auditoría recibida (`US21`, `US22`, `US23`, ya registradas como pendientes en la sección 6.4.2.4)— **aún no se encuentran implementadas en el repositorio móvil** y quedan programadas para su desarrollo y posterior distribución como nueva versión en Firebase App Distribution.
 
-#### **8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence**
+#### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
 Esta sección documenta los servicios de backend que dan soporte a los experimentos del Capítulo VIII. Se implementaron sobre el backend monolítico de IoBuild (ASP.NET Core 9, Entity Framework Core y MySQL), en los bounded contexts existentes: la prueba gratuita en **Subscriptions, Plans & Payments** y las alertas y escenas en **Devices**. Así, los experimentos reutilizan la autenticación JWT, los permisos por rol y el control de dispositivos ya implementados, en lugar de crear servicios nuevos.
 
@@ -4887,7 +4887,7 @@ Las siguientes capturas muestran la documentación interactiva local con los gru
 - **Evaluación periódica:** las alertas se evalúan a demanda mediante `POST /api/v1/alerts/evaluate`. La ejecución programada queda como TK05 del Sprint 5.
 - **Despliegue:** los endpoints se validaron en el entorno local. Falta integrarlos a `main` y desplegarlos en producción.
 
-#### **8.3.3.6. Team Collaboration Insights**
+#### 8.3.3.6. Team Collaboration Insights
 
 Durante la etapa To-Be, el equipo organizó el trabajo a partir de los To-Be Sprint Backlogs (sección 8.3.3.1). Cada integrante tomó tareas de un componente (backend, aplicación web, aplicación móvil o informe) y trabajó en ramas por funcionalidad sobre los repositorios de la organización CcaritaTech-upc. Los cambios se integraron mediante pull requests hacia las ramas develop y main, acompañados de pruebas automatizadas. Las tareas que dependen de otros componentes, como las pantallas de alertas que consumen los endpoints de TS09, se coordinaron acordando primero el contrato publicado en Swagger.
 
@@ -4930,9 +4930,8 @@ Repositorio de la landing page: https://github.com/CcaritaTech-upc/ccarita-tech.
 
 <img src="assets/to-be-insights/website-contributors.png" alt="Insights - Landing Page" width="90%">
 
-### **8.3.4. To-Be Validation Interviews**
-
-#### **8.3.4.1. Diseño de Entrevistas**
+### 8.3.4. To-Be Validation Interviews
+#### 8.3.4.1. Diseño de Entrevistas
 
 Las entrevistas de validación To-Be buscan comprobar, antes de lanzar los experimentos, que las variantes de tratamiento se entienden, se pueden completar sin ayuda y generan la intención de uso que suponen las hipótesis de la sección 8.2.1. No reemplazan a los experimentos: un participante no puede confirmar una diferencia entre proporciones, pero sí revelar fricciones que contaminarían la medición, como un banner que no se entiende o una alerta que genera rechazo.
 
@@ -5016,7 +5015,7 @@ Las entrevistas de validación To-Be buscan comprobar, antes de lanzar los exper
 28. ¿Qué agregarías o cambiarías antes de usar IoBuild en tu proyecto o departamento?
 29. Del 0 al 10, ¿qué tan probable es que recomiendes IoBuild a un colega o familiar?
 
-#### **8.3.4.2. Registro de Entrevistas**
+#### 8.3.4.2. Registro de Entrevistas
 
 Se realizaron cinco entrevistas de validación To-Be (ENT-07 a ENT-11): dos con arquitectos o ingenieros civiles del segmento de constructores y tres con propietarios de departamentos. Cada participante recorrió la aplicación en el entorno local mientras el moderador describía las variantes de tratamiento de los experimentos que corresponden a su segmento, siguiendo el guion de la sección 8.3.4.1.
 
@@ -5081,7 +5080,7 @@ Se realizaron cinco entrevistas de validación To-Be (ENT-07 a ENT-11): dos con 
 <img src="assets/to-be-interviews/ent-09.png" alt="ENT-09 - Entrevista de validación To-Be" width="60%">
 
 [Link de entrevista 9](https://upcedupe-my.sharepoint.com/personal/u202215004_upc_edu_pe/_layouts/15/stream.aspx?sw=bypass&bypassReason=abandoned&id=%2Fpersonal%2Fu2022loaiddhoiwhja987231%20Propietafdgbdfgdf3324cHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVfp%C3%B1aioshjdopijdaw9iIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp.Web&referrerScenario=AddressBarCopied.view.d1c0b703-dafd-4fa1-bcbc-e40e4f79f2e4&startedResponseCatch=true
-) <!-- PENDIENTE: link de video verificado -->
+)
 
 **Transcripción completa de ENT-09**
 

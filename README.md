@@ -5032,8 +5032,49 @@ El estado refleja el avance real al cierre de esta entrega: las tareas de backen
 | US25 | TK06 | Conservar el plan elegido al registrarse | Como visitante, quiero que el plan elegido en la landing page quede preseleccionado al registrarme como constructor. | 3 | Jhosep Jamil Argomedo Camacho | To Do |
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
+Aquí tienes la propuesta redactada siguiendo exactamente la estructura, nivel de detalle y trazabilidad de la sección **8.3.3.4**, adaptada al repositorio y despliegue de la *Landing Page* de **IoBuild** para integrarla directamente en `ccarita-tech.report` (solo debes reemplazar los campos entre corchetes `[...]` con el hash de tu último commit, los archivos reales de tu repo, las capturas y los IDs exactos de tus historias *To-Be* de *Landing Page*):
+
+---
+
+#### 8.3.3.5. Implemented To-Be Landing Page Evidence
+Esta sección documenta el estado real de implementación y despliegue de la *Landing Page* oficial de IoBuild, alojada en el repositorio [CcaritaTech-upc/ccarita-tech.website](https://github.com/CcaritaTech-upc/ccarita-tech.website) y publicada de forma continua mediante GitHub Pages en [https://ccaritatech-upc.github.io/ccarita-tech.website/](https://ccaritatech-upc.github.io/ccarita-tech.website/).
+
+**1. Repositorio, arquitectura y versión base implementada**
+
+* **Repositorio GitHub:** [https://github.com/CcaritaTech-upc/ccarita-tech.website](https://github.com/CcaritaTech-upc/ccarita-tech.website)
+* **URL de despliegue público (GitHub Pages):** [https://ccaritatech-upc.github.io/ccarita-tech.website/](https://ccaritatech-upc.github.io/ccarita-tech.website/)
+* **Rama principal:** `main`
+* **Último commit verificado:** `2afc5d0`
+* **Tecnologías implementadas:** HTML5 semántico, CSS3 moderno (diseño responsivo con Flexbox/Grid y variables de estilo), JavaScript vanilla (`[script.js / main.js]`), soporte bilingüe en tiempo real (English / Español) y despliegue estático automatizado mediante GitHub Pages.
+* **Secciones y módulos operativos incluidos en el despliegue actual:**
+* **Hero & Propuesta de Valor (`index.html`):** Presentación principal de **IoBuild**, llamados a la acción (*CTA*) hacia la aplicación web y navegación responsiva.
+* **Segmentación de Usuarios y Beneficios:** Secciones diferenciadas para empresas constructoras (*Builders*) y propietarios de viviendas (*Homeowners*).
+* **Características Principales y Arquitectura IoT:** Exposición del monitoreo estructural en tiempo real, alertas tempranas y trazabilidad del proyecto.
+* **Planes y Suscripciones:** Comparativa de planes comerciales alineados con el modelo de negocio de **IoBuild**.
+* **Equipo (*CcaritaTech*) y Contacto:** Presentación del equipo de desarrollo y canales de contacto/soporte.
+
+**2. Evidencia de despliegue en GitHub Pages**
+
+La *Landing Page* se encuentra publicada y accesible públicamente desde la rama `main` del repositorio `ccarita-tech.website` a través del entorno GitHub Pages (`github-pages`), con estado de compilación y despliegue activo (*Active*):
+
+**3. Evidencia de ejecución en producción (`ccaritatech-upc.github.io/ccarita-tech.website`)**
+
+Se validó el funcionamiento en vivo del sitio desplegado en entorno de producción, comprobando la correcta carga de recursos estáticos, diseño responsivo (*Desktop / Mobile*), navegación entre secciones y el selector de idioma (**English / Español**):
+
+1. Vista Principal (Hero)
+![Vista principal - Hero](assets/landing-page/hero.png)
+
+2. Vista de Beneficios
+![Vista de Beneficios](assets/landing-page/benefits.png)
+
+3. Vista de Planes
+![Vista de Planes](assets/landing-page/plans.png)
+
+4. Vista de Integrantes 
+![Vista de Integrantes](assets/landing-page//team.png)
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
+
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 

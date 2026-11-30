@@ -6039,7 +6039,165 @@ Las tres preguntas de mayor prioridad (Q-03, Q-01 y Q-02) se mantienen en los pr
 El cambio más relevante del backlog es la entrada de la nueva pregunta exploratoria Q-13 en el quinto puesto. Su respuesta determina si la ventana de 30 días con la que se mide la conversión B2B es adecuada, por lo que conviene obtenerla en paralelo con el experimento EC-01 y no después. Los resultados mixtos de Q-05 explican además la entrada de Q-14, mientras que las preguntas exploratorias Q-06, Q-07 y Q-10 bajan de prioridad porque las entrevistas ya ofrecieron señales sobre sus respuestas.
 
 ## 8.5. Continuous Learning
+
 ### 8.5.1. Shareback Session Artifacts: Learning Workflow
+
+El aprendizaje continuo de IoBuild se organiza mediante sesiones de *shareback*: reuniones al cierre de cada ciclo de experimentación en las que el equipo comparte la evidencia obtenida, la interpreta en conjunto y decide qué cambia en el producto y en el Question Backlog. Su propósito es que lo aprendido en un experimento no quede en manos de quien lo ejecutó, sino que se convierta en decisiones documentadas que orienten el siguiente ciclo. Esta sección describe el flujo de trabajo de aprendizaje y los artefactos que produce, aplicados a los resultados del primer ciclo (secciones 8.4.1 y 8.4.2).
+
+#### **Flujo de trabajo de aprendizaje**
+
+Cada sesión de shareback sigue cuatro fases. Participan los cinco integrantes del equipo CcaritaTech, y en cada ciclo uno de ellos asume el rol de facilitador y otro el de responsable de documentar.
+
+**Fase 1: Recopilación de evidencia**
+
+- Consolidar, por cada Experiment Card, el valor esperado de la métrica principal frente al valor obtenido. En experimentos aún no ejecutados se registra que la métrica está pendiente.
+- Reunir la evidencia cualitativa: puntuaciones, citas y fricciones de las entrevistas de validación To-Be (sección 8.3.4).
+- Extraer de las fuentes existentes los datos que alimentan las métricas: la base de datos del backend (cuentas, dispositivos vinculados, suscripciones e inicios de sesión), Google Analytics y Firebase Analytics.
+- Registrar las observaciones del equipo durante la ejecución de las versiones *concierge* (correos enviados, respuestas recibidas, incidencias).
+
+**Fase 2: Análisis y síntesis**
+
+- Comparar el resultado obtenido con la hipótesis de cada Experiment Card y decidir si se rechaza H0 o si la evidencia solo indica una dirección.
+- Identificar patrones que se repiten entre participantes y entre experimentos (por ejemplo, la petición de ver el consumo en soles, que apareció en tres hipótesis distintas).
+- Documentar las limitaciones de la evidencia: tamaño de la muestra, intención declarada frente a comportamiento observado y diferencias entre lo evaluado y la versión que se ejecutará.
+
+**Fase 3: Documentación de artefactos**
+
+- Actualizar el Reporte de Resultados y la Matriz de Aprendizajes.
+- Re-puntuar el Question Backlog e incorporar las nuevas preguntas.
+- Registrar los ajustes a las Experiment Cards antes de su ejecución.
+- Actualizar la Guía de Buenas Prácticas de experimentación.
+
+**Fase 4: Difusión y aplicación**
+
+- Acordar qué experimentos se ejecutan en el siguiente ciclo, según el Question Backlog re-priorizado.
+- Aplicar los ajustes a las versiones *concierge* de las Experiment Cards (textos de los correos, formularios y guías).
+- Registrar en el Product Backlog las funcionalidades que solo se construirán si su experimento rechaza H0.
+- Compartir los aprendizajes con los stakeholders del curso y con los usuarios que participaron en las entrevistas, cuando corresponda.
+
+```text
+Evidencia ──► Análisis y síntesis ──► Artefactos ──► Difusión y aplicación
+(entrevistas,    (resultado vs.          (reporte, matriz,   (siguiente ciclo,
+ backend, GA)     hipótesis, patrones)    backlog, guía)      ajustes a las cards)
+     ▲                                                                │
+     └──────────────────── nuevo ciclo de experimentación ◄──────────┘
+```
+
+#### **Artefactos generados en el primer ciclo**
+
+**1. Reporte de Resultados de Experimentos**
+
+Corresponde a la sección 8.4.1. Para cada una de las diez hipótesis (EC-01 a EC-10) registra los resultados obtenidos, su análisis, su interpretación y el estado de su hipótesis nula, junto con una tabla resumen y las limitaciones de la evidencia. Su conclusión principal es que cuatro de las cinco hipótesis evaluadas directamente mostraron una tendencia favorable, que la guía de ayuda (EC-04) mostró un resultado mixto y que ninguna hipótesis nula puede rechazarse todavía.
+
+**2. Matriz de Aprendizajes**
+
+| Categoría | Aprendizaje | Evidencia | Impacto | Acción derivada |
+|---|---|---|:---:|---|
+| Conversión B2B | La principal barrera para que un constructor pague no es conocer el producto, sino el proceso administrativo de su empresa: qué pasa al terminar la prueba, la facturación con RUC y la aprobación interna. | ENT-08, ENT-09 (H1, H9) | Alto | Aclarar el fin de la prueba y la facturación en la oferta de EC-01; nuevas preguntas Q-12 y Q-13. |
+| Medición | Una ventana de 30 días puede ser demasiado corta para medir la conversión B2B, porque las empresas necesitan aprobaciones internas antes de pagar. | ENT-08, ENT-09 (H1) | Alto | Investigar la duración real del ciclo de aprobación (Q-13) en paralelo con EC-01 antes de sacar conclusiones de la métrica M-01. |
+| Activación | Guiar la vinculación del primer dispositivo evita que el propietario se quede ante un panel vacío, pero la guía debe usar los términos del usuario: "unidad" se confunde con el equipo. | ENT-07, ENT-10, ENT-11 (H2) | Alto | Ajustar la guía de EC-02: ejemplo para "unidad" ("Ej. Dpto 504"), cómo registrar termas e interruptores y cómo vincular más tarde. |
+| Retención | Un aviso relevante es un motivo concreto para volver a la plataforma, pero la tolerancia es baja: entre uno y tres avisos al día. | ENT-07, ENT-10, ENT-11 (H3) | Alto | Limitar los avisos de EC-03 a uno por día y vigilar el guardrail de desactivación de notificaciones (M-17). |
+| Información de consumo | Los propietarios piensan su consumo en soles, no en kWh, y no saben qué umbral elegir. | ENT-07, ENT-10, ENT-11 (H3, H7, H10) | Alto | Ofrecer el umbral de EC-03 en soles o con un rango sugerido; expresar el resumen de EC-07 en soles; nueva pregunta Q-11. |
+| Autonomía y soporte | Una guía de procedimiento resuelve cómo usar las pantallas, pero no los casos técnicos (Wi-Fi de doble banda, interruptores empotrados) ni las consultas comerciales. | Los cinco participantes (H4) | Medio | Añadir problemas frecuentes de vinculación a la guía de EC-04, separar consultas comerciales de solicitudes de soporte y nueva pregunta Q-14. |
+| Confianza y transparencia | Antes de aceptar una acción, el usuario quiere saber exactamente qué va a pasar: qué cambia una escena y qué ocurre al terminar la prueba. | ENT-07, ENT-10, ENT-11 (H5); ENT-08, ENT-09 (H1) | Medio | Describir en EC-05 los dispositivos, ambientes y valores que modifica cada plantilla; aclarar el fin de la prueba en EC-01. |
+
+**3. Question Backlog actualizado**
+
+Corresponde a la sección 8.4.2. Incluye la re-puntuación de las diez preguntas originales, cuatro nuevas preguntas (Q-11 a Q-14) derivadas de los aprendizajes de la matriz y tres preguntas despriorizadas (Q-06, Q-07 y Q-10). Las tres preguntas de mayor prioridad (Q-03, Q-01 y Q-02) conforman el siguiente ciclo, y Q-13 se investiga en paralelo con EC-01.
+
+**4. Registro de ajustes a las Experiment Cards**
+
+Los aprendizajes no se traducen en cambios en las aplicaciones, sino en ajustes a las versiones *concierge* de las Experiment Cards, que se aplican antes de ejecutarlas:
+
+| Experiment Card | Ajuste | Origen |
+|---|---|---|
+| EC-01 — Prueba gratuita | El correo de la oferta explica qué pasa al día 15 con el acceso y los datos, confirma que no hay cobro automático e indica cómo se factura con RUC. | H1 |
+| EC-02 — Guía de vinculación | La guía aclara que "unidad" es el departamento, incluye termas e interruptores y explica cómo vincular más tarde desde el panel. | H2 |
+| EC-03 — Avisos personalizados | El formulario permite definir el umbral en soles o elegir un rango sugerido; el equipo envía como máximo un aviso por día. | H3 |
+| EC-04 — Guía de ayuda | La guía incluye problemas frecuentes de vinculación; las consultas comerciales se derivan a ventas y no se cuentan en la métrica M-04. | H4 |
+| EC-05 — Plantillas de escenas | El correo describe qué dispositivos, ambientes y valores modifica cada plantilla. | H5 |
+| EC-07 — Resumen semanal | El resumen expresa el consumo en soles, además de kWh. | H7 |
+
+Las funcionalidades que sugieren estos aprendizajes (por ejemplo, mostrar el consumo en soles en el panel) solo se registrarán en el Product Backlog si el experimento correspondiente rechaza H0, de acuerdo con la regla de la sección 8.3.
+
+**5. Guía de Buenas Prácticas de experimentación**
+
+- **Probar el mecanismo antes de construirlo.** Ejecutar primero una versión *concierge* o *Wizard of Oz* que ponga a prueba el mecanismo con el menor esfuerzo posible, y construir la funcionalidad solo si el experimento rechaza H0.
+- **Usar el lenguaje y las unidades del usuario.** Expresar los valores en las unidades con las que el usuario decide (soles, no kWh) y evitar términos internos ("unidad") sin un ejemplo.
+- **Decir qué va a pasar antes de pedir una acción.** Toda oferta o acción automática (prueba gratuita, escena, aviso) debe explicar de antemano su efecto y cómo revertirla.
+- **Comprobar que la ventana de medición se ajusta al ciclo real del usuario.** En el segmento B2B, considerar los tiempos de aprobación interna antes de fijar el periodo de la métrica principal.
+- **Separar las métricas de las causas ajenas al experimento.** Distinguir, por ejemplo, las consultas comerciales de las solicitudes de soporte técnico, para que la métrica refleje solo lo que la intervención puede cambiar.
+- **No confundir intención con comportamiento.** Las entrevistas revelan fricciones y dirección, pero ninguna hipótesis se considera validada hasta medir el comportamiento con la escala calculada.
+- **Checklist mínimo antes de ejecutar un experimento:** (1) hipótesis con H0 y métrica principal definida; (2) fuente de datos existente para cada medida; (3) guion de entrevista ligado a la hipótesis; (4) tamaño de muestra calculado; (5) guardrails y regla de detención acordados.
+
+#### **Métricas de efectividad del aprendizaje continuo**
+
+| Métrica | Definición | Valor en el primer ciclo |
+|---|---|---|
+| Tasa de incorporación de aprendizajes | % de aprendizajes de la matriz que derivaron en una acción concreta (ajuste de una Experiment Card o nueva pregunta). | 7 de 7 (100 %) |
+| Cobertura del análisis | % de hipótesis del Question Backlog con un resultado documentado (evidencia directa, indirecta o ausencia de evidencia registrada). | 10 de 10 (100 %) |
+| Cobertura de evidencia directa | % de hipótesis evaluadas directamente en las entrevistas de validación. | 5 de 10 (50 %) |
+| Tiempo de ciclo de aprendizaje | Tiempo entre la identificación de un aprendizaje y su incorporación como ajuste o nueva pregunta. | Se medirá a partir del segundo ciclo. |
+
+La cobertura de evidencia directa del 50 % indica la principal mejora para el siguiente ciclo: incluir en el guion de entrevistas un bloque para cada Experiment Card, en particular para EC-06 (correo de invitación), que hoy no tiene ninguna evidencia.
+
+#### **Lecciones aprendidas clave**
+
+1. **Las barreras pueden no estar en el producto.** En el segmento B2B, la decisión de compra depende de procesos administrativos (facturación, aprobaciones) que ninguna mejora de la interfaz resuelve por sí sola.
+2. **El valor se percibe en las unidades del usuario.** La misma información de consumo resulta más útil en soles que en kWh, y esta necesidad apareció en tres experimentos distintos sin que el guion la preguntara.
+3. **La transparencia genera confianza.** En la prueba gratuita y en las escenas, la principal duda no fue si la funcionalidad servía, sino qué iba a ocurrir al usarla.
+4. **Una intervención solo mueve lo que está a su alcance.** La guía de ayuda mejoró la comprensión, pero no podía reducir las consultas técnicas o comerciales que estaban fuera de su contenido.
+5. **La validación cualitativa no reemplaza a la cuantitativa.** Las entrevistas revelaron fricciones que las métricas no habrían detectado, pero todas las hipótesis requieren todavía la medición del comportamiento real con la escala calculada.
+
+Estas lecciones se incorporan al siguiente ciclo de experimentación a través del Question Backlog re-priorizado y de los ajustes a las Experiment Cards, de modo que cada ciclo parta del conocimiento obtenido en el anterior.
+
 ## 8.6. To-Be Software Platform Pre-launch
+
 ### 8.6.1. About-the–Product Intro Video
+
+
+
 ### 8.6.2. Resumen usando Gees FrameWork
+
+Esta sección resume el estado de IoBuild antes de su lanzamiento a partir de cómo hablan de la plataforma sus usuarios. Para ello se aplica el marco de análisis del discurso de James Paul Gee (*An Introduction to Discourse Analysis: Theory and Method*), que parte de la idea de que, al usar el lenguaje, las personas no solo describen la realidad sino que la construyen. Gee propone que todo uso del lenguaje realiza siete **tareas de construcción** (*building tasks*), y que cada una da lugar a una pregunta que el analista puede hacerle a un texto o a una conversación.
+
+**Corpus analizado.** Las transcripciones de las cinco entrevistas de validación To-Be (ENT-07 a ENT-11, sección 8.3.4): dos constructores (Valeria Mendoza y Rodrigo Salazar) y tres propietarios (Andrés Torres, Camila Ríos y Jorge Luis Paredes). A diferencia de las secciones 8.4.1 y 8.4.2, que analizan *qué* opinan los usuarios de cada funcionalidad, aquí se analiza *cómo lo dicen*: qué palabras usan, desde qué rol hablan y qué mundo dan por supuesto. Ese análisis indica cómo debe comunicarse IoBuild en su lanzamiento.
+
+#### **Las siete tareas de construcción aplicadas a IoBuild**
+
+| Tarea de construcción | Pregunta de Gee | Qué construyen los usuarios con su discurso | Evidencia en las entrevistas | Implicancia para el lanzamiento |
+|---|---|---|---|---|
+| **1. Significado** (*significance*) | ¿Qué cosas se presentan como importantes o sin importancia? | Lo importante es **anticiparse**: enterarse del gasto o de una falla antes de que sea tarde. Las guías y los tutoriales se presentan como secundarios. | «el recibo llega a fin de mes y ya es tarde para hacer algo» (ENT-07); ENT-08 señaló como lo menos útil «la guía inicial». | El mensaje central debe ser el control anticipado del consumo y de los equipos, no la cantidad de funcionalidades. |
+| **2. Prácticas** (*practices / activities*) | ¿Qué actividad se está realizando o reconociendo? | Para el propietario, IoBuild se integra en prácticas domésticas: apagar el aire al salir, revisar el recibo, preguntar a la constructora. Para el constructor, en prácticas de gestión: entregar departamentos, atender la postventa, pedir aprobaciones. | «Salir de casa» se usaría «casi diario» (ENT-07); «cada residente reporta incidencias por separado» (ENT-08); el aviso de fin de prueba lleva a pasar un resumen «al gerente de operaciones para que apruebe» (ENT-08). | Presentar la plataforma como parte de rutinas ya existentes (salir de casa, entregar un edificio), no como una actividad nueva que el usuario debe aprender. |
+| **3. Identidades** (*identities*) | ¿Qué identidades se ponen en juego? | Los propietarios hablan como **jefes de hogar o personas sin perfil técnico** que no quieren programar nada. Los constructores hablan como **representantes de una empresa**, sujetos a procesos y a otras personas. | «no tengo tiempo para estar programando reglas desde cero» (ENT-11); «en empresas no manejamos pagos automáticos sin orden de compra aprobada» (ENT-09). | Dirigirse al propietario sin tecnicismos y al constructor como organización (facturación, permisos, aprobaciones), no como usuario individual. |
+| **4. Relaciones** (*relationships*) | ¿Qué relaciones se construyen o se dan por supuestas? | IoBuild se ubica dentro de una cadena de relaciones: constructora → propietario → familia. El propietario recurre a la constructora cuando tiene dudas, y el constructor quiere entregarle algo tangible al propietario. | Sin guía, Andrés «le escribiría a la constructora» (ENT-07); Valeria propone una ficha PDF con QR para entregar «el día de la firma» (ENT-08); Jorge Luis pide compartir la cuenta «con mi esposa» (ENT-11). | Comunicar IoBuild como el vínculo entre la constructora y el hogar, y considerar el hogar como un grupo de personas, no como un solo usuario. |
+| **5. Política** (*politics*: distribución de bienes sociales) | ¿Qué se considera normal, correcto o deseable, y a quién beneficia? | La **confianza** y el **control sobre el dinero** son los bienes en juego. Un cobro no autorizado se percibe como algo inaceptable; recibir demasiados avisos, como una invasión. | «en empresa nadie te aprueba un cobro sorpresa en tarjeta» (ENT-09); pondría en negrita «no se realizará ningún cobro automático» (ENT-08); «Si me llega cada hora, las desactivo» (ENT-07). | Hacer explícito lo que no va a ocurrir (cobros automáticos, avisos excesivos) y dejar el control al usuario. |
+| **6. Conexiones** (*connections*) | ¿Qué cosas se presentan como conectadas o desconectadas? | Los usuarios describen su situación actual como **fragmentada**: una aplicación por equipo, portales de proveedores que no se comunican, información dispersa. IoBuild es valorado porque conecta esas piezas. | Los portales de cada fabricante «no conversan entre sí» (ENT-09); ENT-08 busca «visibilidad centralizada»; Camila pide combinar escenas con alertas de consumo (ENT-10). | Destacar la integración: un solo lugar para los equipos de distintas marcas y para la información de consumo. |
+| **7. Sistemas de signos y conocimiento** (*sign systems and knowledge*) | ¿Qué formas de conocimiento o de lenguaje se privilegian? | Los usuarios privilegian su propio lenguaje cotidiano (**soles**, «mi departamento») sobre el lenguaje técnico de la plataforma (**kWh**, «unidad»). Cuando el término técnico no coincide con el suyo, aparece la duda. | «¿unidad es mi departamento o el equipo?» (ENT-07); «Yo lo decidiría por plata» (ENT-10); «Que me muestre cuánto equivale en soles el consumo» (ENT-07). | Traducir la información técnica al lenguaje del usuario: consumo en soles, ejemplos concretos y términos del día a día. |
+
+#### **Herramientas de indagación**
+
+Gee complementa las tareas de construcción con herramientas que ayudan a explicar por qué el discurso se construye de esa manera. Tres de ellas son especialmente útiles para IoBuild:
+
+- **Significados situados** (*situated meanings*). Una misma palabra cambia de significado según el contexto. «Unidad» significa "departamento" para quien vive en un edificio donde se usa ese término («en mi edificio lo llaman así», ENT-10), pero puede entenderse como "equipo" para alguien nuevo (ENT-07). Lo mismo ocurre con «prueba gratuita», que para un constructor puede significar "cobro diferido".
+- **Lenguajes sociales** (*social languages*). Los dos segmentos hablan lenguajes distintos. El de los constructores es administrativo y corporativo (orden de compra, factura con RUC, cotización formal, SLA), mientras que el de los propietarios es doméstico (el recibo, el aire, la terma, los cuartos de los hijos). Una sola forma de comunicar no sirve para ambos.
+- **Modelos culturales** (*figured worlds*). Los usuarios interpretan IoBuild a partir de experiencias previas. Para los constructores, el modelo es el de las pruebas gratuitas que terminan en un cobro sorpresa, por lo que llegan desconfiados. Para los propietarios, el modelo es el de tener una aplicación distinta por cada aparato, por lo que valoran la centralización.
+
+#### **Resumen**
+
+Leída con el marco de Gee, la evidencia de las entrevistas muestra que los usuarios construyen IoBuild de dos formas distintas:
+
+- **Para el propietario,** IoBuild es una herramienta para **anticiparse en el hogar**: saber cuánto gasta antes de que llegue el recibo, enterarse si algo falla y apagar equipos sin estar en casa. Lo construye con un lenguaje cotidiano, en soles y sin tecnicismos, y dentro de relaciones con su constructora y con su familia.
+- **Para el constructor,** IoBuild es una herramienta para **ordenar la entrega y la postventa** de sus edificios. Lo construye con un lenguaje corporativo y desde su identidad como representante de una empresa, en la que pagar requiere confianza, facturación y aprobaciones internas.
+
+En ambos casos, lo que el discurso valora es la misma idea: **conectar lo que hoy está fragmentado**. Lo que genera rechazo también es común: perder el control, sea por un cobro no autorizado, por avisos excesivos o por una acción cuyo efecto no se conoce de antemano.
+
+De este análisis se derivan tres criterios para la comunicación de lanzamiento de IoBuild (landing page, video del producto y correos de las Experiment Cards):
+
+1. **Hablar el lenguaje de cada segmento:** consumo en soles y ejemplos domésticos para el propietario; facturación, permisos y aprobaciones para el constructor.
+2. **Decir de antemano qué va a pasar:** qué ocurre al terminar la prueba gratuita, qué cambia una escena y cuántos avisos se recibirán.
+3. **Presentar IoBuild como el punto que conecta** a la constructora, el hogar y los equipos de distintas marcas.
+
+Estos criterios coinciden con los aprendizajes de la Matriz de Aprendizajes (sección 8.5.1), pero el análisis del discurso añade una razón de fondo: las dudas de los usuarios no se deben a fallas de la plataforma, sino a que IoBuild todavía no habla con las palabras ni desde los roles con los que sus usuarios entienden su propio día a día.
+
+**Referencia:** Gee, J. P. (2025). *An Introduction to Discourse Analysis: Theory and Method* (5.ª ed.). Routledge.

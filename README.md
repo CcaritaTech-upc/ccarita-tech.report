@@ -5074,7 +5074,43 @@ Se validó el funcionamiento en vivo del sitio desplegado en entorno de producci
 ![Vista de Integrantes](assets/landing-page//team.png)
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
+Aquí tienes la sección redactada siguiendo exactamente la misma estructura, estilo y trazabilidad de las secciones anteriores, adaptada al repositorio de la aplicación web (**IoBuild Web**) para integrarla directamente en `ccarita-tech.report`:
 
+---
+
+#### 8.3.3.6. Implemented To-Be Web Application Evidence
+
+Esta sección documenta el estado real de implementación y despliegue de la aplicación web de IoBuild (*IoBuild Web*), alojada en el repositorio oficial [CcaritaTech-upc/ccarita-tech.webapp](https://github.com/CcaritaTech-upc/ccarita-tech.webapp).
+
+**1. Repositorio, arquitectura y versión base implementada**
+
+* **Repositorio GitHub:** [https://github.com/CcaritaTech-upc/ccarita-tech.webapp](https://github.com/CcaritaTech-upc/ccarita-tech.webapp)
+* **Rama principal:** `main`
+* **Último commit verificado:** `cbfda35`
+* **Tecnologías implementadas:** `[Angular / TypeScript / HTML5 / CSS3]` (arquitectura modular orientada a componentes/servicios), consumo de API REST (`[environment.ts / HttpClient / interceptores JWT]`), gestión de sesión e identidad basada en roles (`BUILDER` / `OWNER`), carga de archivos multimedia con **Cloudinary**, pasarela de pagos con **Stripe** y soporte bilingüe en tiempo real (**English / Español** mediante `ngx-translate` / i18n).
+* **Módulos operativos incluidos en el despliegue actual:**
+* **IAM y Registro por Rol:** Inicio de sesión y registro diferenciado para empresas constructoras (*Builder*) y propietarios (*Owner*).
+* **Dashboard y Navegación Contextual:** Panel principal con métricas resumidas y menú adaptado al rol autenticado.
+* **Gestión de Proyectos y Clientes:** Administración del ciclo de vida de obras, asignación de clientes y seguimiento de avances.
+* **Monitoreo de Dispositivos IoT:** Visualización de sensores instalados, telemetría estructural y estado operativo por proyecto.
+* **Suscripciones y Perfil de Usuario:** Gestión de planes activos, facturación con Stripe y configuración de cuenta/idioma.
+
+**2. Evidencia de despliegue en entorno Cloud (`[Vercel / Netlify / Firebase Hosting / Azure]`)**
+
+La compilación de producción de **IoBuild Web** se encuentra desplegada y operativa desde la rama `main` del repositorio `ccarita-tech.webapp`, verificándose el estado exitoso del *build* y la disponibilidad pública del servicio:
+
+**3. Evidencia de ejecución en producción (`[dominio-webapp]`)**
+
+Se validó la ejecución en vivo de la aplicación web desplegada en navegador de escritorio, comprobando la autenticación con rol `BUILDER` (`company@iobuild.com`), la gestión de proyectos/dispositivos, la vista de **Planes y Suscripción** y el cambio de idioma en tiempo real (**English / Español**):
+
+1. Dashboard principal
+<img src="assets/web/dashboard.png">
+
+2. Registro de constructor
+<img src="assets/web/register.png">
+
+3. Panel de suscripción
+<img src="assets/web/subscriptions.png">
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 

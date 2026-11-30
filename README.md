@@ -141,6 +141,7 @@ U20231A810      Panta Castro, Fabrizio Martín
 | 4.0 | 06/07/2026 | Equipo CcaritaTech | Se integraron todos los avances correspondientes al Sprint 3. El equipo consolidó la versión final de la aplicación móvil en Flutter, las correcciones del informe y la documentación del proyecto, verificando la coherencia entre los entregables funcionales, las evidencias técnicas y la documentación académica para la entrega final del Trabajo Final. |
 | 4.1 | 28/11/2026 | Axel Ordóñez Ricaldi | Se incorporaron las secciones 6.4.1 (Auditoría realizada al grupo Nurse Pulse conforme al Anexo D y al Enunciado del Trabajo Final) y 8.3.3.4 (Implemented To-Be Native-Mobile Application Evidence) junto con la estructura base de 8.3.3 en el Capítulo VIII. |
 | 4.2 | 29/11/2026 | Mateo Loechle Arias | Se desarrollaron las secciones 8.3.3.1 (To-Be Sprint Backlogs de los Sprints 4 a 7), 8.3.3.5 (endpoints To-Be de prueba gratuita, alertas y escenas, validados localmente en Swagger), 8.3.3.6 (Team Collaboration Insights) 8.3.4.1 (diseño de las entrevistas de validación To-Be) y 8.3.4.2 (registro y transcripción de las entrevistas ENT-07 a ENT-11). |
+| 4.3 | 30/11/2026 | Mateo Loechle Arias | Se reestructuró el Capítulo VIII con base en las Experiment Cards E-01 a E-10 ejecutadas y validadas sobre el repositorio ccarita-tech.webapp: se reescribieron las secciones 8.1 (As-Is, materia prima, preguntas, Question Backlog y Experiment Cards con resultados medidos), 8.2 (hipótesis, métricas, medidas, condiciones, escala, métodos, KPIs y plan de seguimiento), 8.3.1 a 8.3.3 (To-Be Technical Stories TS06 a TS21, To-Be Product Backlog, Sprint Backlogs 4 a 7 y evidencias de los Pull Requests 4 a 17), 8.4 (análisis de resultados y Question Backlog re-priorizado) y 8.5 (aprendizaje continuo). Se eliminaron el texto residual y los marcadores de 8.3.3.2 y 8.3.3.3, y se actualizaron las referencias de la sección 6.3.3 y de las Conclusiones y Recomendaciones. |
 
 <div style="page-break-before: always;"></div>
 
@@ -3026,7 +3027,7 @@ Esta sección documenta la evaluación heurística de usabilidad de IoBuild, rea
 | **Verificación** | Captura y código. |
 | **Descripción** | El modal permite completar el tipo y el nombre, pero el campo obligatorio "Assign to Unit" queda vacío cuando no hay unidades. Solo aparece un texto pequeño y en naranja: "No units found. Make sure your owner dashboard has loaded." No hay un enlace ni una acción para resolverlo. En el código, el botón "Add Device" solo se deshabilita mientras carga el catálogo, no por falta de unidades. |
 | **Contexto** | Como todo propietario tiene al menos una unidad asignada por un constructor (ver P11), este mensaje no debería aparecer en uso normal: indica que las unidades no cargaron o que la unidad fue liberada, y debe tratarse como un error recuperable. Aun así, el equipo lo encontró en una cuenta de pruebas. |
-| **Impacto** | Bloquea el evento de activación del propietario (vincular el primer dispositivo), justamente el comportamiento que mide el experimento EC-02. |
+| **Impacto** | Bloquea el evento de activación del propietario (vincular el primer dispositivo), que es el primer paso para que obtenga valor del panel. |
 | **Recomendación** | Deshabilitar el botón con una explicación en español y ofrecer una acción (reintentar la carga o contactar al constructor). Probar el flujo con cuentas sin unidades. |
 
 <img src="assets/image-9.png" alt="P3 - Add Device" width="70%">
@@ -3039,7 +3040,7 @@ Esta sección documenta la evaluación heurística de usabilidad de IoBuild, rea
 | **Heurística** | 1. Visibilidad del estado · 10. Ayuda y documentación |
 | **Verificación** | Captura y código (cada estado vacío es un párrafo `no-data` sin botón ni enlace). |
 | **Descripción** | Las secciones de telemetría, "Estado de Salud de Dispositivos" y "Resumen de Mis Unidades" muestran un texto gris corto ("No hay datos…") sin explicar la causa ni sugerir qué hacer. En el panel, "Mis Dispositivos: 0" no incluye una invitación a vincular el primer dispositivo. |
-| **Impacto** | Un propietario nuevo ve un panel vacío y no sabe cómo avanzar. Esto afecta la activación y aumenta las consultas a soporte (experimentos EC-02 y EC-04). |
+| **Impacto** | Un propietario nuevo ve un panel vacío y no sabe cómo avanzar. Esto afecta la activación y aumenta las consultas a soporte. |
 | **Recomendación** | Reemplazar los textos por estados vacíos con una explicación breve y un botón de acción ("Vincular mi primer dispositivo"). |
 
 <img src="assets/image-7.png" alt="P4 - Estados vacíos" width="70%">
@@ -3098,7 +3099,7 @@ Esta sección documenta la evaluación heurística de usabilidad de IoBuild, rea
 | **Heurística** | 2. Relación entre el sistema y el mundo real |
 | **Verificación** | En vivo y código. |
 | **Descripción** | Los planes muestran "$ 299 / mes", "$ 799" y "$ 1299" sin indicar si la moneda es dólares estadounidenses o soles, y sin mencionar impuestos (no aparecen "US$", "S/", "USD", "PEN", "IGV" ni "VAT"). En `plan-card.vue` el símbolo "$" está escrito directamente en la plantilla. Al elegir un plan, el sistema redirige a un pago externo sin un resumen previo de plan, moneda e impuestos. |
-| **Impacto** | Es una decisión de pago recurrente de 299 a 1299 al mes. La falta de moneda genera dudas y desconfianza, y afecta la conversión de constructores (experimento EC-01). |
+| **Impacto** | Es una decisión de pago recurrente de 299 a 1299 al mes. La falta de moneda genera dudas y desconfianza, y afecta la conversión de constructores. |
 | **Recomendación** | Indicar la moneda (por ejemplo, "US$"), si el precio incluye impuestos, y mostrar un resumen de confirmación antes de redirigir al pago. |
 
 **P10. Detalles menores**
@@ -3133,8 +3134,8 @@ Esta sección documenta la evaluación heurística de usabilidad de IoBuild, rea
 | **Heurística** | 1. Visibilidad del estado · 9. Recuperación de errores |
 | **Verificación** | En vivo. |
 | **Descripción** | Un constructor sin suscripción activa que entra a `/projects`, `/clients` o al dashboard de analítica es redirigido a Mi Suscripción sin ningún aviso del motivo; el dashboard muestra brevemente "Cargando información de suscripción…". El menú lateral solo muestra "Profile", "Subscription" y "Log Out", sin indicar que las demás opciones están bloqueadas. No existe prueba gratuita ni plan gratuito: hay que pagar antes de ver cualquier funcionalidad. |
-| **Impacto** | El constructor no entiende por qué no puede acceder y no puede evaluar el producto antes de pagar. Afecta la conversión que mide el experimento EC-01. |
-| **Recomendación** | Mostrar un aviso ("Necesitas una suscripción para acceder a Proyectos") y presentar las opciones bloqueadas con un candado. Habilitar la prueba de 14 días que propone EC-01. |
+| **Impacto** | El constructor no entiende por qué no puede acceder y no puede evaluar el producto antes de pagar. Afecta la conversión de constructores a una suscripción de pago. |
+| **Recomendación** | Mostrar un aviso ("Necesitas una suscripción para acceder a Proyectos") y presentar las opciones bloqueadas con un candado. |
 
 **P13. El menú lateral no se cierra con Escape y el foco es poco visible**
 
@@ -3173,8 +3174,8 @@ Esta sección documenta la evaluación heurística de usabilidad de IoBuild, rea
 
 - Se identificaron **15 problemas**: 5 de severidad mayor (P1, P2, P3, P5, P9), 8 de severidad menor (P4, P6, P7, P8, P11, P12, P13, P14) y 2 cosméticos (P10, P15). No se encontraron problemas catastróficos.
 - Se verificaron en vivo o en el código P2, P5, P6, P7, P8, P9, P11, P12, P13, P14 y P15. Los problemas P1, P3 y P4 y los detalles visuales de P10 se basan en las capturas del informe y el código, porque las pantallas del Propietario no pudieron recorrerse en vivo.
-- Los problemas P1, P3, P4 y P11 afectan la **activación del propietario**, por lo que conviene corregirlos antes de ejecutar los experimentos EC-02 y EC-04; de lo contrario, la fricción actual podría confundirse con el efecto de las variantes.
-- Los problemas P9 y P12 afectan la conversión de constructores y deben resolverse antes de ejecutar el experimento EC-01.
+- Los problemas P1, P3, P4 y P11 afectan la **activación del propietario**, por lo que conviene corregirlos en primer lugar.
+- Los problemas P9 y P12 afectan la conversión de constructores a una suscripción de pago.
 - La prioridad de corrección sugerida es: P2 → P5 → P3 → P9 → P1 → P11 → P12 → P4 → P7 → P6 → P8 → P13 → P14 → P10 → P15.
 
 **Estado de subsanación al 27/11/2026**
@@ -4049,924 +4050,534 @@ El pipeline de notificaciones es el último eslabón de la observabilidad. Se en
 
 # Capítulo VIII: Experiment-Driven Development
 
-El presente capítulo aplica el enfoque Experiment-Driven Product Development (XDPD) sobre la plataforma IoBuild. Partiendo del estado actual del producto (As-Is), el equipo recopila la materia prima de incertidumbre (suposiciones, brechas de conocimiento, ideas y afirmaciones), la transforma en preguntas listas para experimentar, las prioriza en un Question Backlog y las traduce en Experiment Cards y en hipótesis formales, falsificables y medibles. El objetivo no es asumir que las funcionalidades implementadas aportan valor, sino someter a prueba las hipótesis de valor del negocio definidas en el proceso Lean UX (sección 1.2.2) y generar aprendizaje continuo a partir de la evidencia.
+El presente capítulo aplica el enfoque Experiment-Driven Product Development (XDPD) sobre la plataforma IoBuild. Partiendo del estado actual del producto (As-Is), el equipo recopila la materia prima de incertidumbre (suposiciones, brechas de conocimiento, ideas y afirmaciones), la transforma en preguntas listas para experimentar, las prioriza en un Question Backlog y las traduce en Experiment Cards con hipótesis falsificables, medibles y con un criterio de éxito explícito.
+
+El foco del ciclo de experimentación está en la **plataforma de ingeniería que sostiene a IoBuild**: el pipeline de integración continua, la estrategia de pruebas, el rendimiento percibido, la arquitectura del monolito, la seguridad y la capacidad del servicio. El objetivo no es asumir que las prácticas de calidad y DevOps descritas en los capítulos VI y VII funcionan como se espera, sino **medirlas**, documentar cuándo un criterio no se cumple y decidir con datos qué se adopta, qué se itera y qué se descarta.
+
+Las diez Experiment Cards (E-01 a E-10) se ejecutaron y validaron el **23 de noviembre de 2026** sobre el repositorio [CcaritaTech-upc/ccarita-tech.webapp](https://github.com/CcaritaTech-upc/ccarita-tech.webapp). Los experimentos se corrieron en una máquina local (Windows, .NET 9.0.201, Node 22.18, Docker 29.9) y se contrastaron con el historial real de GitHub Actions del repositorio (120 ejecuciones entre el 5 de septiembre y el 5 de octubre de 2026). El registro original de cada card se encuentra en la sección *Experiment Cards* del README de ese repositorio.
 
 ## 8.1. Experiment Planning
 ### 8.1.1. As-Is Summary
 
-Al cierre del Sprint 3, IoBuild cuenta con los siguientes entregables en producción:
+Al cierre del Sprint 3, IoBuild cuenta con los siguientes entregables en producción y con la siguiente base técnica:
 
 | Componente | Estado actual (As-Is) |
 |---|---|
-| **Landing Page** | Publicada en GitHub Pages, con secciones de Hero, Beneficios, Características, Testimonios, Precios, CTA, Sobre Nosotros y FAQ, además de soporte multilenguaje. |
-| **Aplicación Web** | Desplegada en Render. Incluye inicio de sesión, registro diferenciado por rol (Constructor y Propietario, este último en dos pasos), panel de control del propietario con gráficas de consumo de energía, temperatura y agua, telemetría en tiempo real (Live Energy), estado del sistema y unidades, perfil de usuario, vinculación de dispositivos IoT y gestión de suscripciones (Starter, Professional y Enterprise). Para el segmento constructor se implementaron la gestión de proyectos, la gestión de clientes (listado, búsqueda, ordenamiento, alta y edición) y la visualización de dispositivos y su distribución por tipo. |
-| **Aplicación Móvil** | Desarrollada en Flutter, con login, Builder Dashboard (proyectos activos, dispositivos conectados, distribución de dispositivos y tasa de ocupación), perfil editable y listado de proyectos. |
-| **RESTful API** | Backend desplegado con documentación OpenAPI/Swagger y organizado en los bounded contexts IAM, Publishing, Profiles, Devices, Analytics y Subscriptions, Plans & Payments. |
-| **Calidad y DevOps** | Pruebas unitarias, de integración, BDD y de sistema (Capítulo VI); pipelines de integración, entrega y despliegue continuo con GitHub Actions, y monitoreo con Sentry, Google Analytics y Firebase Analytics (Capítulo VII). |
+| **Landing Page** | Publicada en GitHub Pages desde el repositorio `ccarita-tech.website`, con secciones de Hero, Beneficios, Características, Planes, Nosotros y FAQ, y soporte bilingüe (English / Español). |
+| **Aplicación Web** | Frontend en **Vue 3** con PrimeVue, Pinia, vue-router y vue-i18n, desplegado mediante Dokploy en `iobuild-remix.arroz.dev`. Incluye inicio de sesión y registro por rol (Builder y Owner), panel del propietario con telemetría, vinculación de dispositivos, gestión de proyectos y clientes, y suscripciones con Stripe. |
+| **Backend** | **Monolito modular en .NET 9** con **MySQL 8.0**, organizado en los módulos IAM, Profiles, Publishing, Subscriptions, Devices y Analytics, con documentación OpenAPI/Swagger y orquestado con **Docker Compose** (nginx, frontend, API y MySQL). |
+| **Aplicación Móvil** | IoBuild Mobile `1.0 (1)`, distribuida mediante Firebase App Distribution (sección 8.3.3.4). |
+| **Pipeline de CI** | Workflow `.github/workflows/ci.yml` en GitHub Actions con los jobs `build-and-test` (Gate 1 — Tier A y Gate 2 — suite completa, builds de Docker y *smoke test* con `compose up`), `frontend-unit` y E2E con Playwright, `secret-scan` (TruffleHog), `dependency-audit` y `codeql`. |
+| **Estrategia de pruebas** | Marco **Convergent Testing** (`convergent-testing/`): pruebas organizadas por capa y por nivel de riesgo (Tier A = riesgo crítico), 22 pruebas de persistencia `*MySqlTests`, 17 pruebas de arquitectura, E2E por rol y 10 historias ejecutables en BDD (US01–US10). |
+| **Disciplina de entrega** | `docs/delivery-discipline.md`: cada cambio deja un *evidence ledger* con riesgos abiertos, dueño y fecha de revisión, y pasa por los *quality gates* G0–G4. |
 
-El producto ya materializa la propuesta de valor central de IoBuild: una única plataforma que centraliza la gestión de proyectos inmobiliarios inteligentes para constructoras y el control de los dispositivos del hogar para los propietarios. Sin embargo, la confianza en que estas funcionalidades generan el comportamiento esperado se apoya hasta ahora en las entrevistas realizadas (sección 2.2), en los supuestos Lean UX y en la experiencia del equipo, no en evidencia experimental.
-
-Actualmente el equipo no dispone de datos de uso recolectados de forma sistemática que confirmen, por ejemplo, que los propietarios logran vincular su primer dispositivo sin asistencia, que regresan a la plataforma de forma recurrente, o que los constructores están dispuestos a pagar una suscripción después de conocer el producto. Además, varias funcionalidades planteadas en los Feature Assumptions —alertas personalizables, escenas o ambientes, pruebas de concepto gratuitas— aún no se han construido. Este resumen constituye el punto de partida del trabajo de experimentación, cuyo foco no es proponer nuevas soluciones por sí mismas, sino formular preguntas que reduzcan la incertidumbre sobre el valor real que IoBuild entrega a sus usuarios y al negocio.
+La base técnica ya incorpora las prácticas de calidad y DevOps de los capítulos VI y VII. Sin embargo, la confianza en que esas prácticas **cumplen lo que prometen** se apoya en el diseño y en que el CI está en verde, no en mediciones. El equipo no sabía, por ejemplo, si el Gate 1 realmente acelera la retroalimentación, si las 22 pruebas de MySQL prueban de verdad la base de datos en el CI, si las optimizaciones del frontend alcanzan las metas en móvil, si los tests de arquitectura detectan un acoplamiento entre módulos o cuántos inicios de sesión simultáneos soporta el monolito. Este resumen es el punto de partida del ciclo de experimentación.
 
 ### 8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims
 
-A continuación se recopila la materia prima que inspira las preguntas de experimentación. Esta proviene de los Lean UX Assumptions y Hypothesis Statements (sección 1.2.2), del análisis de entrevistas (sección 2.2.3), de la evaluación heurística de la web desplegada (sección 6.3.3) y de la experiencia del equipo durante la implementación.
+La materia prima proviene de las decisiones de arquitectura y de pruebas documentadas en el repositorio (`ci.yml`, `convergent-testing/`, `docs/delivery-discipline.md` y `docs/performance/evidence-ledger.md`), de los capítulos VI y VII, y de la experiencia del equipo durante la implementación.
 
 **Assumptions (Suposiciones)**
 
 | ID | Suposición | Origen |
 |---|---|---|
-| A-01 | Los propietarios pueden vincular y configurar sus dispositivos IoT por sí mismos, sin conocimientos técnicos ni asistencia de soporte. | User Assumption (80 % desea personalizar su entorno sin conocimientos técnicos) |
-| A-02 | Los propietarios adoptarán el panel de control unificado como su herramienta principal de gestión diaria del hogar. | Feature Assumption (80 % lo usará como herramienta principal) |
-| A-03 | Ofrecer una prueba gratuita a constructoras y arquitectos permitirá convertir al menos al 25 % de ellos en clientes de pago. | Business Assumption (prueba de concepto gratuita) |
-| A-04 | Los propietarios están dispuestos a configurar alertas sobre el consumo y la seguridad de su vivienda, y estas los harán volver a la plataforma. | Feature Assumption (50 % configurará al menos 3 alertas en 30 días) |
-| A-05 | Una interfaz de autogestión clara reducirá la dependencia del soporte técnico. | Business Outcome Assumption (reducción del 30 % en costos de soporte) |
-| A-06 | Los propietarios a quienes un constructor asigna una unidad crearán su cuenta por iniciativa propia, sin necesidad de explicaciones ni recordatorios adicionales. | Regla de registro por invitación (sección 8.2.4) y hallazgo P11 de la evaluación heurística (sección 6.3.3) |
-| A-07 | Los reportes de consumo energético llevarán a los propietarios a reducir su consumo. | Feature Assumption (disminución del 20 % en el consumo energético reportado en el primer año) |
+| A-01 | Ejecutar primero solo los tests de riesgo crítico (Tier A) acelera la retroalimentación ante un defecto crítico. | Diseño del Gate 1 en `ci.yml` |
+| A-02 | Organizar las pruebas por capa permite saber en qué capa está un fallo con solo ver el paso del pipeline que falló. | Marco Convergent Testing |
+| A-03 | Las pruebas de persistencia prueban las restricciones reales de MySQL 8.0 (unicidad, transacciones, concurrencia). | Suite `*MySqlTests` |
+| A-04 | Las optimizaciones de entrega (gzip, caché, separación de chunks, carga diferida y precarga) mejoran el rendimiento percibido en login y registro. | `docs/performance/evidence-ledger.md` |
+| A-05 | Los tests de arquitectura impiden volver a una topología de microservicios y que un módulo invada a otro. | `backend/tests/Architecture` |
+| A-06 | Exigir un E2E de camino feliz por rol evita que un rol quede sin probar. | `docs/delivery-discipline.md` §7 |
+| A-07 | Los jobs de seguridad del CI bloquean secretos y vulnerabilidades críticas antes de llegar a `main`. | Jobs `secret-scan`, `dependency-audit` y `codeql` |
+| A-08 | Correr el BDD solo en Pull Requests abarata los pushes sin perder trazabilidad con las historias. | Paso condicional del BDD en `ci.yml` |
+| A-09 | El *evidence ledger* asegura que todo riesgo abierto tenga dueño y fecha de revisión. | `docs/delivery-discipline.md` |
+| A-10 | El monolito en un solo host soporta 50 inicios de sesión simultáneos con p95 ≤ 1 s. | Supuesto de capacidad del equipo |
 
 **Knowledge Gaps (Brechas de conocimiento)**
 
 | ID | Brecha |
 |---|---|
-| G-01 | Se desconoce qué porcentaje real de propietarios nuevos vincula al menos un dispositivo durante su primera semana. |
-| G-02 | Se desconoce en qué paso del flujo registro (2 pasos) → vinculación de dispositivo → uso del panel se produce el mayor abandono. |
-| G-03 | Se desconoce qué módulos del panel (energía, temperatura, agua, Live Energy, estado del sistema) son los más consultados y cuáles no aportan valor percibido. |
-| G-04 | Se desconoce la tasa actual de conversión de constructores registrados a una suscripción de pago y qué plan eligen al convertirse. |
-| G-05 | Se desconoce el impacto real de las notificaciones y alertas sobre la frecuencia con la que los propietarios regresan a la plataforma. |
-| G-06 | Se desconoce qué porcentaje de propietarios con una unidad asignada llega a crear su cuenta y cuánto tiempo tarda en hacerlo. |
-| G-07 | Se desconoce si ver la información de su consumo cambia el comportamiento de consumo energético del propietario. |
-| G-08 | Se desconoce en qué etapa del embudo B2B (visita a la landing page → registro → consulta del catálogo de planes → contratación) se pierde la mayor proporción de constructores. |
+| G-01 | Se desconoce cuánto tarda el Gate 1 frente a la suite completa, en local y en el CI. |
+| G-02 | Se desconoce en qué paso del pipeline fallan realmente las ejecuciones y cuánto tardan en fallar según la capa. |
+| G-03 | Se desconoce si las 22 pruebas de MySQL se ejecutan contra MySQL en el CI y si son estables en una base real. |
+| G-04 | Se desconoce si el LCP móvil alcanza la meta de 2.5 s después de las optimizaciones. |
+| G-05 | Se desconoce si los tests de arquitectura detectan un acoplamiento entre módulos de negocio. |
+| G-06 | Se desconoce si el E2E por rol es estable contra un entorno tipo producción. |
+| G-07 | Se desconoce si un secreto sembrado se bloquea con la configuración actual de TruffleHog y si el gate de dependencias sigue en verde. |
+| G-08 | Se desconoce cuánto ahorra en cada push que el BDD corra solo en Pull Requests y si de verdad corre en un PR. |
+| G-09 | Se desconoce qué porcentaje de los riesgos abiertos del ledger tiene dueño y fecha, y si esas fechas están vigentes. |
+| G-10 | Se desconoce la capacidad real del login bajo concurrencia y dónde está su cuello de botella. |
 
 **Ideas**
 
 | ID | Idea |
 |---|---|
-| I-01 | Acompañar al propietario en la vinculación de su primer dispositivo inmediatamente después del registro, con una guía paso a paso. |
-| I-02 | Avisar al propietario cuando su consumo energético supera un umbral que él mismo elige o cuando un dispositivo se desconecta. |
-| I-03 | Ofrecer una prueba gratuita de 14 días del plan Professional a los constructores recién registrados. |
-| I-04 | Explicar de antemano a los usuarios nuevos cómo realizar las tareas de mayor complejidad (vincular un dispositivo y cambiar de plan), con acceso directo al centro de ayuda. |
-| I-05 | Ofrecer plantillas de escenas predefinidas (por ejemplo, "Modo noche" o "Modo ahorro") que el propietario pueda solicitar sin tener que diseñarlas. |
-| I-06 | Enviar al propietario, cuando el constructor le asigna una unidad, un correo de invitación que explique el proceso en tres pasos, con enlace directo al registro y un recordatorio automático a las 72 horas. |
-| I-07 | Enviar al propietario un resumen semanal de consumo energético que compare la semana con la anterior y sugiera una acción concreta de ahorro. |
+| I-01 | Comparar el Gate 1 contra una ejecución sin filtro, en local y con el historial del CI. |
+| I-02 | Analizar las ejecuciones fallidas del historial del CI para ubicar cada fallo en una capa. |
+| I-03 | Correr las 22 pruebas de persistencia contra un contenedor desechable `mysql:8.0`. |
+| I-04 | Repetir las auditorías de Lighthouse sobre login y registro con el stack levantado desde cero. |
+| I-05 | Inyectar violaciones de arquitectura, una por una, en una copia descartable del repositorio. |
+| I-06 | Reproducir en local el job E2E con `docker compose up` desde cero y Playwright con `CI=true`. |
+| I-07 | Sembrar un secreto falso en un repositorio descartable y escanearlo con la configuración del CI. |
+| I-08 | Comparar las duraciones reales del job E2E antes y después de la condición del BDD. |
+| I-09 | Escribir un script que lea los ledgers y cuente los riesgos con dueño y fecha. |
+| I-10 | Ejecutar una prueba de carga sobre `POST /api/v1/sessions` con 1, 10, 50 y 100 usuarios concurrentes. |
 
 **Claims (Afirmaciones)**
 
 | ID | Afirmación |
 |---|---|
-| C-01 | "Centralizar el control en una única plataforma accesible elimina la fragmentación tecnológica y lleva a una retención de licencias B2C del 75 % en el primer año" (Hypothesis Statement 1). |
-| C-02 | "Una interfaz de autogestión intuitiva y un centro de ayuda integrado reducen las solicitudes de soporte técnico en un 30 %" (Hypothesis Statement 2). |
-| C-03 | "La creación de escenas y rutinas personalizadas sin código aumenta la satisfacción del usuario en un 25 % en NPS" (Hypothesis Statement 3). |
-| C-04 | "Una prueba de concepto digital reduce el riesgo percibido y logra que el 25 % de los proyectos piloto se conviertan en contratos" (Hypothesis Statement B2B). |
-| C-05 | "Los reportes analíticos de consumo en tiempo real logran una disminución promedio del 20 % en el consumo energético reportado por los usuarios" (Hypothesis Statement 4). |
+| C-01 | "El Gate 1 da retroalimentación rápida ante defectos críticos" (diseño del pipeline). |
+| C-02 | "Con Convergent Testing, el paso que falla indica la capa del defecto" (marco de pruebas). |
+| C-03 | "La persistencia está probada contra MySQL 8.0" (suite de persistencia). |
+| C-04 | "El monolito está protegido contra volver a microservicios y contra el acoplamiento entre módulos" (pruebas de arquitectura). |
+| C-05 | "Nada con secretos o vulnerabilidades críticas llega a `main`" (jobs de seguridad del CI). |
 
 ### 8.1.3. Experiment-Ready Questions
 
-A partir de la materia prima se redactan diez preguntas listas para experimentar, distinguiendo entre preguntas impulsadas por creencias (Belief-led), que ponen a prueba una premisa concreta, y preguntas exploratorias, que recopilan conocimiento donde aún no existe una creencia previa.
+A partir de la materia prima se redactan diez preguntas listas para experimentar, una por cada Experiment Card. Para mantener la trazabilidad, la pregunta Q-0n se responde con la card E-0n. Todas son preguntas *Belief-led*: cada una pone a prueba una creencia concreta del equipo y tiene un criterio de éxito medible.
 
-**Preguntas Belief-led (prueban una creencia o premisa)**
-
-- **Q-01:** ¿Una guía paso a paso para vincular el primer dispositivo, enviada por el equipo justo después del registro, incrementa el porcentaje de propietarios nuevos que vinculan al menos un dispositivo durante su primera semana? *(deriva de A-01, G-01, I-01)*
-- **Q-02:** ¿Los avisos personalizados sobre el consumo y el estado de los dispositivos, enviados por el equipo, incrementan la tasa de retorno semanal de los propietarios a la plataforma? *(deriva de A-02, A-04, G-05, I-02, C-01)*
-- **Q-03:** ¿Ofrecer una prueba gratuita de 14 días del plan Professional incrementa el porcentaje de constructores registrados que contratan una suscripción de pago dentro de sus primeros 30 días? *(deriva de A-03, G-04, I-03, C-04)*
-- **Q-04:** ¿Ofrecer plantillas de escenas predefinidas, que el equipo configura a pedido del propietario, incrementa el porcentaje de propietarios que solicitan al menos una escena durante su primer mes de uso? *(deriva de I-05, C-03)*
-- **Q-05:** ¿Una guía de ayuda sobre la vinculación de dispositivos y la gestión de suscripciones, enviada a los usuarios nuevos, reduce el porcentaje de usuarios que abren una solicitud de soporte durante sus primeros 14 días? *(deriva de A-05, I-04, C-02)*
-- **Q-08:** ¿Un correo de invitación que explica el proceso de registro, junto con un recordatorio automático a las 72 horas, incrementa el porcentaje de propietarios con unidad asignada que crean su cuenta dentro de los 14 días siguientes a la asignación? *(deriva de A-06, G-06, I-06)*
-- **Q-09:** ¿Un resumen semanal de consumo energético, que compara la semana con la anterior y sugiere una acción de ahorro, incrementa el porcentaje de propietarios que reducen su consumo energético en al menos 10 % entre su primera y su cuarta semana de uso? *(deriva de A-07, G-07, I-07, C-05)*
-
-**Preguntas exploratorias (recopilan conocimiento donde no hay creencia previa)**
-
-- **Q-06:** ¿En qué paso concreto del flujo registro → creación de perfil → vinculación de dispositivo → primer uso del panel se produce el mayor abandono de los propietarios? *(deriva de G-02)*
-- **Q-07:** ¿Qué módulos del panel de control (energía, temperatura, agua, Live Energy, estado del sistema) son los más consultados por cada segmento y con qué frecuencia? *(deriva de G-03)*
-- **Q-10:** ¿En qué etapa del embudo B2B (visita a la landing page → registro → consulta del catálogo de planes → contratación) se pierde la mayor proporción de constructores? *(deriva de G-04, G-08)*
+- **Q-01:** ¿Ejecutar primero solo los tests de riesgo crítico (Tier A) reduce el tiempo hasta el primer fallo, sin dejar pasar defectos críticos? *(deriva de A-01, G-01, I-01, C-01)*
+- **Q-02:** ¿Organizar las pruebas por capas y fronteras (Convergent Testing) permite saber en qué capa está un fallo con solo ver en qué paso del pipeline falló? *(deriva de A-02, G-02, I-02, C-02)*
+- **Q-03:** ¿Probar la persistencia contra MySQL 8.0 real detecta algo que no se ve al correr los mismos tests sin una base real? *(deriva de A-03, G-03, I-03, C-03)*
+- **Q-04:** ¿Habilitar gzip, política de caché estática, separación de chunks, carga diferida de Cloudinary y Stripe y precarga del hero mejora de forma medible el rendimiento percibido en login y registro? *(deriva de A-04, G-04, I-04)*
+- **Q-05:** ¿Los tests de arquitectura del monolito detectan que alguien reintroduzca piezas de microservicios (gateway, RabbitMQ, Redis, varias bases) o que un módulo invada a otro? *(deriva de A-05, G-05, I-05, C-04)*
+- **Q-06:** ¿Exigir evidencia de camino feliz para cada rol (Builder y Owner) evita que queden roles sin probar en journeys transversales? *(deriva de A-06, G-06, I-06)*
+- **Q-07:** ¿Automatizar el escaneo de secretos, la auditoría de dependencias y el análisis estático en el pipeline detecta riesgos antes de que lleguen a `main`? *(deriva de A-07, G-07, I-07, C-05)*
+- **Q-08:** ¿Correr las historias de usuario ejecutables (US01–US10) solo en Pull Requests mantiene la trazabilidad con las historias sin encarecer cada push? *(deriva de A-08, G-08, I-08)*
+- **Q-09:** ¿Exigir un *evidence ledger* por cambio, con riesgos que tengan dueño y fecha, reduce los cambios que se declaran "terminados" sin evidencia? *(deriva de A-09, G-09, I-09)*
+- **Q-10:** ¿Cuántos inicios de sesión simultáneos soporta el monolito, en un solo host Docker, manteniendo una latencia p95 ≤ 1 s y 0 errores? *(deriva de A-10, G-10, I-10)*
 
 **Técnica de apoyo (5 W + 1 H)**
 
-Para descubrir premisas ocultas y asegurar que cada pregunta sea concreta y medible, el equipo interrogó cada pregunta con la técnica 5 W + 1 H. A continuación se muestra su aplicación sobre las preguntas de mayor prioridad:
+Para descubrir premisas ocultas y asegurar que cada pregunta sea concreta y medible, el equipo interrogó cada pregunta con la técnica 5 W + 1 H. A continuación se muestra su aplicación sobre las dos preguntas de mayor prioridad:
 
-| Dimensión | Q-01 (Vinculación del primer dispositivo) | Q-03 (Prueba gratuita Professional) |
+| Dimensión | Q-03 (MySQL 8.0 real) | Q-07 (Seguridad en CI) |
 |---|---|---|
-| **Who** (¿qué segmento?) | Propietarios recién registrados. | Constructores, arquitectos e ingenieros recién registrados. |
-| **What** (¿qué comportamiento?) | Vincular al menos un dispositivo IoT. | Contratar una suscripción de pago. |
-| **Where** (¿en qué pantalla o flujo?) | Correo con la guía enviado al día siguiente del registro; la vinculación se realiza en el modal "Add Device" existente. | Correo con la oferta de prueba; el plan se usa en los módulos de Proyectos y Clientes existentes. |
-| **When** (¿en qué momento del ciclo de uso?) | Durante los primeros 7 días desde el registro. | Durante los primeros 30 días desde el registro. |
-| **Why** (¿por qué importa al negocio?) | Sin un dispositivo vinculado el propietario no recibe valor del panel y es probable que abandone. | La conversión B2B es la principal fuente de ingresos esperada (70 % según los Business Assumptions). |
-| **How** (¿cómo lo mediremos?) | Registros de dispositivos vinculados que el backend ya guarda (bounded context Devices). | Registros de suscripciones que el backend ya guarda (bounded context Subscriptions, Plans & Payments). |
+| **Who** (¿a quién afecta?) | Equipo de desarrollo y, en producción, a los constructores que pagan una suscripción. | Equipo de desarrollo y todo usuario cuyos datos dependen de que no se filtren secretos. |
+| **What** (¿qué comportamiento?) | Que las restricciones de unicidad, transacciones y concurrencia se prueben contra el motor real. | Que secretos y vulnerabilidades críticas se bloqueen antes de integrar. |
+| **Where** (¿en qué parte del sistema?) | Suite `*MySqlTests` y job `build-and-test` del CI. | Jobs `secret-scan`, `dependency-audit` y `codeql` del CI. |
+| **When** (¿en qué momento?) | En cada push y Pull Request. | En cada push y Pull Request, y a lo largo del tiempo (los advisories cambian). |
+| **Why** (¿por qué importa?) | Un defecto de persistencia en pagos afecta directamente a los ingresos y a la confianza del cliente. | Un secreto filtrado o una dependencia vulnerable compromete toda la plataforma. |
+| **How** (¿cómo lo mediremos?) | Tests verdes, tests que fallan solo con MySQL real y estabilidad entre corridas. | Secretos verificados y no verificados, vulnerabilidades por severidad y secretos sembrados bloqueados. |
 
 ### 8.1.4. Question Backlog
 
-El Question Backlog es una lista priorizada de preguntas, no de funcionalidades. Reúne las diez preguntas de la sección 8.1.3 (siete Belief-led y tres exploratorias), y cada una se evalúa con cuatro criterios en una escala de 1 a 5:
+El Question Backlog es una lista priorizada de preguntas, no de funcionalidades. Reúne las diez preguntas de la sección 8.1.3, y cada una se evalúa con cuatro criterios en una escala de 1 a 5:
 
 - **Confianza:** qué tan seguros estamos hoy de la respuesta. Una menor confianza eleva la prioridad.
 - **Riesgo:** cuánto perdemos si estamos equivocados.
-- **Impacto:** cuánto afecta al negocio si acertamos.
+- **Impacto:** cuánto afecta al producto o al equipo si acertamos.
 - **Interés:** relevancia de la pregunta para los stakeholders.
 
 > **Criterio de puntuación:** la Confianza se invierte para el cálculo (5 − Confianza), ya que mientras menos seguros estamos de la respuesta, más vale la pena experimentar.
 >
 > **Prioridad = (5 − Confianza) + Riesgo + Impacto + Interés.** En caso de empate, se prioriza la pregunta con mayor Riesgo.
 
-| Orden | Pregunta | Tipo | Por qué (motivación) | Confianza | Riesgo | Impacto | Interés | Prioridad | Experiment Card |
-|---|---|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | Q-03 — Prueba gratuita y conversión B2B | Belief-led | La venta de licencias a constructoras sostiene el modelo de negocio; si la prueba no convierte, la estrategia de adquisición debe replantearse. | 2 | 5 | 5 | 5 | **18** | EC-01 |
-| 2 | Q-01 — Vinculación del primer dispositivo | Belief-led | La vinculación de un dispositivo es el evento de activación del propietario; sin ella el panel no entrega valor. | 2 | 5 | 5 | 4 | **17** | EC-02 |
-| 3 | Q-02 — Avisos y retorno semanal | Belief-led | El retorno recurrente es la base de la meta de retención B2C del 75 %; valida el motor de engagement antes de invertir en más funcionalidades. | 2 | 4 | 5 | 4 | **16** | EC-03 |
-| 4 | Q-08 — Invitación y registro de propietarios | Belief-led | El registro por invitación es la puerta de entrada de todo el segmento B2C: si los propietarios invitados no crean su cuenta, no hay activación, retención ni ingresos B2C. | 2 | 4 | 5 | 3 | **15** | EC-06 |
-| 5 | Q-09 — Resumen semanal y reducción del consumo | Belief-led | El ahorro energético es una promesa central de la propuesta de valor; si la información de consumo no cambia el comportamiento, el argumento de venta pierde sustento. | 3 | 4 | 4 | 3 | **13** | EC-07 |
-| 6 | Q-06 — Punto de abandono en el onboarding | Exploratoria | Identificar la fricción del flujo de registro y vinculación tiene retorno inmediato y bajo costo de ejecución. | 2 | 3 | 4 | 3 | **13** | EC-08 |
-| 7 | Q-05 — Guía de ayuda y soporte | Belief-led | Reducir las solicitudes de soporte impacta directamente en los costos operativos y en la autonomía del usuario. | 3 | 3 | 4 | 3 | **12** | EC-04 |
-| 8 | Q-10 — Punto de abandono en el embudo B2B | Exploratoria | Saber dónde se pierden los constructores orienta los esfuerzos comerciales y complementa la evidencia de Q-03. | 2 | 3 | 3 | 2 | **11** | EC-09 |
-| 9 | Q-04 — Plantillas de escenas | Belief-led | Las escenas son un diferenciador de confort frente a soluciones fragmentadas, pero aún no forman parte del producto implementado. | 3 | 2 | 3 | 4 | **11** | EC-05 |
-| 10 | Q-07 — Módulos del panel más consultados | Exploratoria | Orienta el roadmap del dashboard y de la analítica, pero no es urgente para la viabilidad del producto. | 3 | 2 | 3 | 3 | **10** | EC-10 |
+| Orden | Pregunta | Por qué (motivación) | Confianza | Riesgo | Impacto | Interés | Prioridad | Experiment Card |
+|---|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | Q-03 — Persistencia con MySQL 8.0 real | Un defecto de persistencia en pagos o suscripciones afecta a los ingresos y a los datos de los clientes. | 2 | 5 | 5 | 4 | **17** | E-03 |
+| 2 | Q-07 — Seguridad en CI | Un secreto filtrado o una vulnerabilidad crítica compromete toda la plataforma. | 2 | 5 | 4 | 4 | **16** | E-07 |
+| 3 | Q-10 — Capacidad del login | No se conoce el límite del servicio y el login es la puerta de entrada de todos los usuarios. | 1 | 4 | 4 | 4 | **16** | E-10 |
+| 4 | Q-06 — E2E por rol | Un rol sin probar (Builder) puede romperse sin que nadie lo note. | 3 | 4 | 4 | 4 | **14** | E-06 |
+| 5 | Q-04 — Rendimiento del frontend | El tiempo de carga en móvil determina la primera impresión del usuario. | 2 | 3 | 4 | 4 | **14** | E-04 |
+| 6 | Q-05 — Tests de arquitectura | Un acoplamiento entre módulos degrada la mantenibilidad del monolito. | 3 | 4 | 4 | 3 | **13** | E-05 |
+| 7 | Q-01 — Gate 1 (Tier A) | Una retroalimentación lenta retrasa al equipo en cada cambio. | 2 | 3 | 3 | 4 | **13** | E-01 |
+| 8 | Q-02 — Convergent Testing | Localizar fallos por capa reduce el tiempo de diagnóstico. | 2 | 3 | 3 | 3 | **12** | E-02 |
+| 9 | Q-08 — BDD solo en Pull Requests | El costo del BDD se paga en cada push; la trazabilidad con las historias no puede perderse. | 3 | 3 | 3 | 3 | **11** | E-08 |
+| 10 | Q-09 — Evidence ledger | La disciplina de registro debe sostener la calidad de cada entrega. | 3 | 2 | 3 | 3 | **10** | E-09 |
 
-> **Desempates aplicados:** Q-09 y Q-06 suman 13, y Q-09 va primero por tener mayor Riesgo (4 frente a 3). Q-10 y Q-04 suman 11, y Q-10 va primero por la misma razón (3 frente a 2).
+> **Desempates aplicados:** Q-07 y Q-10 suman 16, y Q-07 va primero por mayor Riesgo (5 frente a 4). Q-06 y Q-04 suman 14, y Q-06 va primero por la misma razón (4 frente a 3). Q-05 y Q-01 suman 13, y Q-05 va primero (4 frente a 3).
 
-El backlog combina preguntas amplias (*broad*: Q-06, Q-07 y Q-10), que abren el espacio de conocimiento sobre el comportamiento de los usuarios, con preguntas profundas (*deep*: Q-01, Q-02, Q-03, Q-04, Q-05, Q-08 y Q-09), que profundizan en una creencia concreta del negocio. Las tres primeras preguntas se abordan en el siguiente ciclo de experimentación por estar directamente ligadas a la activación, la retención y la generación de ingresos de IoBuild.
+Las tres primeras preguntas se relacionan con la integridad de los datos, la seguridad y la capacidad del servicio, que son los riesgos de mayor costo si el equipo está equivocado.
 
 ### 8.1.5. Experiment Cards
 
-Se elaboró una Experiment Card por cada una de las diez preguntas del Question Backlog, de modo que el número de tarjetas coincide con el de preguntas. Cada tarjeta captura la información esencial de un experimento antes de su ejecución y sigue la estructura del material del curso *Hypothesis Engineering en XDPD*:
+Se elaboró una Experiment Card por cada pregunta del Question Backlog. Cada card registra la **pregunta**, la **hipótesis**, el **experimento** (grupo experimental y control), las **métricas**, el **criterio de éxito**, la **muestra y duración**, la **decisión** tomada con los resultados medidos y los **insights** obtenidos. Cuando una card se iteró, la versión **v2** queda registrada junto a la v1, para que el cambio se justifique con datos y no solo con el resultado.
 
-- **Lado frontal:** el **Contexto** (situación del producto que origina la pregunta), la **Pregunta**, el **Por qué**, el **Statement of Belief** (Declaración de Creencia), la **Hipótesis** (H1), la **Hipótesis Nula** (H0) y el **Qué** (*Simplest Useful Thing*, la versión más simple de la solución que permite responder la pregunta).
-- **Lado posterior:** las **Medidas**, las **Condiciones** y la **Escala**.
+**Estado de cada card**
 
-El **Statement of Belief** se redacta con la fórmula declarativa del curso, que reduce la ambigüedad al unir la creencia con la forma de comprobarla:
-
-> **Creemos que la respuesta es** [nuestra creencia] **+ cuya evidencia se reflejará en** [nuestras medidas] **+ bajo las circunstancias de** [nuestras condiciones].
-
-Inmediatamente después de la creencia se formula la Hipótesis Nula, que asume que el cambio no produce efecto o que la diferencia observada se debe al azar, para no sesgar el experimento a favor de la creencia. Las preguntas exploratorias también llevan una creencia y una hipótesis nula, porque en lugar de comparar una variante con un control comparan grupos o etapas observadas.
-
-Todas las tarjetas se diseñaron para ejecutarse **sin modificar la aplicación web ni la móvil**. Las tarjetas Belief-led (EC-01 a EC-07) usan versiones *concierge* o *Wizard of Oz*, en las que el equipo realiza a mano lo que haría una funcionalidad, y miden sus resultados con los datos que el backend ya registra; las tarjetas exploratorias (EC-08 a EC-10) usan los datos que el backend, Google Analytics y Firebase Analytics ya registran. Solo si un experimento rechaza H0 se evaluaría construir la funcionalidad completa.
-
-Las tarjetas EC-01 a EC-05 conservan su numeración para mantener la trazabilidad con las secciones 8.2 y 8.3; las nuevas tarjetas EC-06 a EC-10 se numeraron según su orden de prioridad en el backlog. La relación es la siguiente:
-
-| Tarjeta | Pregunta | Tipo | Orden en el backlog |
-|:---:|:---:|---|:---:|
-| EC-01 | Q-03 | Belief-led | 1 |
-| EC-02 | Q-01 | Belief-led | 2 |
-| EC-03 | Q-02 | Belief-led | 3 |
-| EC-04 | Q-05 | Belief-led | 7 |
-| EC-05 | Q-04 | Belief-led | 9 |
-| EC-06 | Q-08 | Belief-led | 4 |
-| EC-07 | Q-09 | Belief-led | 5 |
-| EC-08 | Q-06 | Exploratoria | 6 |
-| EC-09 | Q-10 | Exploratoria | 8 |
-| EC-10 | Q-07 | Exploratoria | 10 |
-
-**Escala.** Para las tarjetas Belief-led se calculó el tamaño de muestra para una prueba de diferencia de dos proporciones con nivel de significancia α = 5 %, potencia estadística de 80 % y el efecto mínimo detectable (MDE) indicado en cada tarjeta. Para las tarjetas exploratorias, que no tienen grupo de control, se calculó la muestra necesaria para estimar una proporción con un nivel de confianza de 95 % y el margen de error indicado: *n = Z² · p · (1 − p) / e²*, con p = 0.5 (el caso más conservador). Las líneas base son estimaciones iniciales del equipo y serán recalibradas con los primeros datos de Google Analytics y Firebase Analytics.
-
-#### Experiment Card EC-01 — Prueba gratuita del plan Professional (Q-03)
-
-| Lado Frontal | Contenido |
+| Estado | Significado |
 |---|---|
-| **Contexto** | Conversión B2B. Un constructor sin suscripción activa no puede usar Proyectos ni Clientes, y hoy no existe ninguna forma de probar el producto antes de pagar. |
-| **Pregunta** | ¿Ofrecer una prueba gratuita de 14 días del plan Professional incrementa el porcentaje de constructores registrados que contratan una suscripción de pago dentro de sus primeros 30 días? |
-| **Por qué** | El 70 % de los ingresos esperados proviene de licencias B2B. Si los constructores no convierten tras conocer el producto, el modelo de adquisición y la viabilidad financiera de IoBuild quedan en riesgo. |
-| **Statement of Belief** | **Creemos que la respuesta es** sí: probar el plan Professional sin costo durante 14 días reduce el riesgo percibido y lleva a más constructores a pagar una suscripción, **cuya evidencia se reflejará en** la tasa de conversión a pago dentro de los primeros 30 días desde el registro, **bajo las circunstancias de** constructores recién registrados asignados aleatoriamente 50/50 entre recibir la prueba gratuita y seguir el flujo actual de suscripción. |
-| **Hipótesis (H1)** | Los constructores que reciben una prueba gratuita de 14 días del plan Professional contratan una suscripción de pago en mayor proporción que quienes acceden directamente al catálogo de planes. Objetivo cuantificable: elevar la conversión a pago en 30 días del 10 % al 18 % (+8 pp). |
-| **Hipótesis Nula (H0)** | Ofrecer la prueba gratuita no cambia la conversión a pago: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
-| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Cada día, el equipo revisa en la base de datos del backend los constructores registrados el día anterior. A los del grupo de tratamiento les envía un correo que ofrece 14 días gratis del plan Professional y, si aceptan, les asigna manualmente ese plan con la API de suscripciones existente (documentada en Swagger) o directamente en la base de datos. Al día 14 les retira el plan y les envía un correo con el catálogo de planes para contratar. |
+| **Validado** | Se ejecutó el experimento y hay datos medidos (fuente indicada en la card). *Validado no significa que el criterio se cumpla: la columna "¿Cumple?" lo indica.* |
+| **Validado (reformulado)** | La idea original no se podía medir tal cual; se ajustó la pregunta o la métrica y esa versión sí se midió. |
 
-| Lado Posterior | Contenido |
+| Card | Tema | ¿Cumple su criterio? | Resultado e insight en una línea |
+|---|---|---|---|
+| E-01 | Gate 1 (Tier A) antes de la suite completa | No cumple (v1 y v2) | Gate 1 original se mantiene: separarlo no aceleró el CI (43 s contra 44.6 s). Insight: el costo fijo por test domina. |
+| E-02 | Convergent Testing: localización de fallos | Parcial | 10 de 10 fallos ubicados en un paso del pipeline; el tiempo humano de diagnóstico no se midió. |
+| E-03 | MySQL 8.0 real vs sin base real | Cumple (v2) | MySQL real corre en el CI; encontró y se corrigió una carrera real en pagos (PR 8 y 9). Queda el sembrado no atómico. |
+| E-04 | Optimización de entrega del frontend | Parcial | Cumple en escritorio; LCP móvil 3.91 s contra meta 2.5 s. Insight: el peso de PrimeVue (914 KB) fija el piso. |
+| E-05 | Tests de arquitectura del monolito | Cumple (v2) | v1 detectó 4 de 4 contra microservicios y 0 de 1 acoplamientos; v2 detecta 6 de 6 y deja 7 acoplamientos como deuda visible. |
+| E-06 | E2E por rol en entorno tipo producción | Cumple | 27 escenarios en verde, 0 fallos, en 4 de 4 corridas. |
+| E-07 | Seguridad en CI | No cumple | El secreto falso no se bloquea (política solo verificados) y el gate caducó con advisories nuevos; dependencias corregidas a 0. |
+| E-08 | BDD solo en Pull Requests | Cumple | Ahorro del 42 % en pushes (264 s a 153.5 s); en un PR el BDD pasó 32/32. |
+| E-09 | Evidence ledger y gates | Cumple | 25 de 25 riesgos con dueño y fecha; varias fechas ya vencidas. |
+| E-10 | Capacidad del login bajo concurrencia | No cumple | 0 errores en 1 300 solicitudes, pero p95 = 2.05 s a 50 usuarios (meta 1 s). v2: la causa es el hash BCrypt (límite de CPU, ~36–40 verificaciones/s). |
+
+> **Cómo leer los números.** Los resultados locales sirven como evidencia local. La disciplina del propio repositorio (`docs/delivery-discipline.md`) establece que lo que no corre en el CI cuenta como `skipped`. Por eso cada card indica si el dato proviene de la máquina local o del historial del CI.
+
+---
+
+#### E-01 — Gate 1 rápido (Tier A) antes de la suite completa
+
+**Pregunta:** Q-01 · **Tipo:** técnico (CI) · **Estado:** Validado — la hipótesis **no se cumple** tal como estaba planteada
+
+| Campo | Contenido |
 |---|---|
-| **Medidas** | Tasa de conversión a pago = % de constructores que contratan un plan de pago en sus primeros 30 días, obtenida de los registros de suscripciones que el backend ya guarda. Como medidas secundarias: plan contratado (Starter, Professional o Enterprise) y número de proyectos creados durante la prueba, también tomados del backend. |
-| **Condiciones** | Experimental: constructores a quienes el equipo ofrece y activa la prueba gratuita de 14 días, que les desbloquea Proyectos y Clientes. Control: constructores con el flujo actual de suscripción. El equipo asigna aleatoriamente 50/50 a cada constructor nuevo de la lista diaria y mantiene esa asignación durante todo el experimento. |
-| **Escala** | α = 5 %, potencia = 80 %, MDE = +8 pp sobre una línea base estimada de 10 %. Tamaño ≈ 295 constructores por grupo. Dado que el segmento B2B es reducido, se prevé una duración extendida del experimento hasta alcanzar la muestra. |
+| **Pregunta (Q)** | ¿Ejecutar primero solo los tests de riesgo crítico (Tier A) reduce el tiempo hasta el primer fallo, sin dejar pasar defectos críticos? |
+| **Hipótesis** | Si en cada push o PR corremos `dotnet test --filter "Risk=A"` antes de la suite completa, el tiempo de feedback ante un defecto crítico baja al menos 50 % frente a correr todo junto, sin aumentar más de 10 % el tiempo del job. |
+| **Experimento** | **Grupo experimental:** "Gate 1 — Tier A fast" seguido de "Gate 2 — full convergence suite", como está en `ci.yml`.<br>**Control (sin experimentar):** una sola ejecución de `dotnet test backend/IoBuild.sln` sin filtro.<br>Se midió en local (3 corridas por variante, con `--no-build`) y en el historial de GitHub Actions (tiempos por paso y paso donde falló cada ejecución). |
+| **Métrica(s)** | (1) Segundos de la ejecución con y sin filtro.<br>(2) Segundos de Gate 1 y Gate 2 en el CI.<br>(3) Paso donde fallaron las ejecuciones fallidas y cuánto tardaron en fallar. |
+| **Criterio de éxito** | Gate 1 ≤ 50 % del tiempo de la suite completa y el job no crece más de 10 %. |
+| **Muestra / Duración** | Local: 3 + 3 corridas. CI: ejecución `37359763317` (push a `main`, 05/10/2026) y revisión de 10 ejecuciones fallidas. |
+| **Resultados y decisión** | • **Local:** Gate 1 = **51.0 s** de media (50.5 / 51.4 / 51.2) y suite completa = **63.8 s** (65.3 / 61.1 / 65.1). Gate 1 es solo **20 % más rápido**. De los 186 tests del proyecto de módulos, 76 son Tier A y tardan 47 s: la mayor parte del costo es fija.<br>• **CI:** Gate 1 = 18 s y Gate 2 = 27 s (Gate 1 es 67 % de Gate 2). Como Gate 1 se suma a Gate 2, el job `build-and-test` dura 173 s e incluye esos 18 s adicionales (≈ 10 %, justo en el límite).<br>• **Historial:** de 10 ejecuciones fallidas revisadas, Gate 1 participó en 3 y cortó el job a los 48–54 s; los fallos del E2E llegaron a los 144–254 s.<br>**Conclusión:** el criterio del 50 % **no se cumple**. El valor real del Gate 1 es detener el pipeline antes de las builds de Docker y del `compose up` cuando hay un fallo crítico. **Decisión:** mantener el Gate 1 con esa justificación. No se inyectaron los 5 defectos planeados; el historial real de fallos los reemplazó. |
+| **v2 (23/11/2026, PR 6 cerrado sin fusionar)** | **Variante probada:** separar el Gate 1 en tests Tier A que no son de API (`Risk=A&Layer!=Api`) y dejar los de API para el Gate 2.<br>• **Local:** Gate 1 baja de 52.7 s a 12.5 s.<br>• **CI (3 corridas por variante):** Gate 1 + Gate 2 suman 43 s contra 44.6 s del original: **sin mejora**. Además, los tests de seguridad de API se reportan más tarde.<br>**Decisión:** no adoptar. El Gate 1 original se mantiene. La rama `exp/e01-tier-a-gate` se conserva como evidencia. **Límite:** 3 corridas por variante alcanzan para decir que no hay mejora visible, no para afirmar que empeora. |
+| **Insights** | • **El costo fijo domina, no la cantidad de tests**: separar o filtrar tests mueve poco el total. La causa probable es que cada test de API levanta su propio host (~60 hosts), hipótesis aún sin medir.<br>• **Lo medido en local no se trasladó al CI** (v2: −76 % local, 0 % en el CI). Una optimización de tiempos debe medirse donde corre.<br>• **El valor del Gate 1 no es la velocidad**, sino detener el pipeline antes de las builds; se evalúa por defectos atrapados, no por segundos. |
 
-#### Experiment Card EC-02 — Guía de vinculación del primer dispositivo (Q-01)
+---
 
-| Lado Frontal | Contenido |
+#### E-02 — Convergent Testing: localizar fallos por capa
+
+**Pregunta:** Q-02 · **Tipo:** técnico (metodología de testing) · **Estado:** Validado (reformulado) — no se midió el tiempo humano de diagnóstico
+
+| Campo | Contenido |
 |---|---|
-| **Contexto** | Activación de propietarios. Al terminar el registro, el propietario llega a un panel vacío ("Mis Dispositivos: 0") sin ninguna indicación de que debe vincular su primer dispositivo. |
-| **Pregunta** | ¿Una guía paso a paso para vincular el primer dispositivo, enviada por el equipo justo después del registro, incrementa el porcentaje de propietarios nuevos que vinculan al menos un dispositivo durante su primera semana? |
-| **Por qué** | Vincular un dispositivo es el evento de activación del propietario: sin él, el panel de control, la telemetría y las gráficas de consumo no muestran información útil y el usuario no percibe la propuesta de valor. |
-| **Statement of Belief** | **Creemos que la respuesta es** sí: guiar al propietario paso a paso justo después del registro elimina la duda sobre qué hacer y hace que más propietarios vinculen su primer dispositivo, **cuya evidencia se reflejará en** la tasa de activación (vinculación de al menos un dispositivo en 7 días), **bajo las circunstancias de** propietarios nuevos asignados aleatoriamente 50/50 entre recibir la guía y seguir el flujo actual sin guía. |
-| **Hipótesis (H1)** | Los propietarios nuevos que reciben la guía de vinculación vinculan al menos un dispositivo en su primera semana en mayor proporción que quienes no la reciben. Objetivo cuantificable: elevar la tasa de activación del 45 % al 57 % (+12 pp) en 7 días. |
-| **Hipótesis Nula (H0)** | La guía de vinculación no cambia la tasa de activación: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
-| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Cada día, el equipo revisa en la base de datos del backend los propietarios registrados el día anterior y envía a los del grupo de tratamiento un correo con una guía de tres pasos, con capturas de pantalla del modal "Add Device" existente (elegir tipo de dispositivo, asignar nombre y unidad, confirmar conexión), y la opción de agendar una videollamada de 15 minutos con el equipo si se traban. |
+| **Pregunta (Q)** | ¿Organizar las pruebas por capas y fronteras (Convergent Testing) permite saber en qué capa está un fallo con solo ver en qué paso del pipeline falló? |
+| **Hipótesis** | Si cada capa tiene su propio gate (unit, contrato, integración, E2E), cada fallo del pipeline se atribuye a una sola capa, y los fallos de las capas bajas se detectan mucho antes que los del E2E. |
+| **Experimento** | **Reformulado:** en lugar de cronometrar personas, se analizó el historial real. Para cada una de las 10 ejecuciones fallidas más recientes, se registró qué job y qué paso falló y cuánto tardó el job en fallar.<br>**Control (sin experimentar):** una suite agrupada por tecnología donde todo corre junto y el fallo no indica la capa. |
+| **Métrica(s)** | (1) Paso donde falla cada ejecución.<br>(2) % de fallos atribuibles a una sola capa.<br>(3) Segundos hasta el fallo por capa. |
+| **Criterio de éxito** | ≥ 90 % de fallos atribuidos a una capa y fallos de capas bajas al menos 2× más rápidos que los del E2E. |
+| **Muestra / Duración** | 10 ejecuciones fallidas del CI (29/09/2026 a 04/10/2026). Seis de ellas son del 4 de octubre y fallan en el mismo paso, por lo que pueden compartir una causa. |
+| **Resultados y decisión** | • 6 fallaron solo en el E2E de Playwright, 1 solo en Gate 1, 1 solo en Gate 2 y 2 en Gate 1 y E2E a la vez: **10 de 10** quedaron ubicados en un paso concreto y 8 de 10 pasaron por una sola capa.<br>• Los fallos de Gate 1 cortaron el job a los **48–54 s**; los del E2E llegaron a los **144–254 s**, es decir, **3 a 5 veces más tarde**.<br>• Casos reales documentados: un 502 por una regex de nginx sin comillas y un ciclo de inicialización por el chunk de PrimeVue; ambos se diagnosticaron por capa y terminaron en tests de regresión.<br>**Límite:** no se midió el tiempo que tarda una persona en diagnosticar, así que la reducción de 40 % del tiempo de diagnóstico sigue sin demostrarse. **Decisión:** adoptar la metodología. Para medir el tiempo humano habría que cronometrar a integrantes del equipo. |
+| **Insights** | • **Cada fallo cae en un paso concreto del pipeline**: la estructura por capas sí indica dónde mirar primero.<br>• **Los fallos de capas bajas cuestan 3 a 5 veces menos tiempo que los del E2E**: conviene empujar la detección hacia las capas bajas.<br>• **La muestra engaña:** 6 de las 10 fallas son del mismo día y paso; no deben presentarse como 10 fallos independientes. |
 
-| Lado Posterior | Contenido |
+---
+
+#### E-03 — Probar la persistencia con MySQL 8.0 real
+
+**Pregunta:** Q-03 · **Tipo:** técnico (testing de integración) · **Estado:** Validado — con hallazgos que no estaban en el ledger
+
+| Campo | Contenido |
 |---|---|
-| **Medidas** | Tasa de activación = % de propietarios nuevos que vinculan ≥ 1 dispositivo en 7 días, obtenida de los registros de dispositivos que el backend ya guarda. Como medida secundaria: tiempo transcurrido entre el registro y la primera vinculación, calculado con las fechas de esos registros. |
-| **Condiciones** | Experimental: propietarios nuevos que reciben la guía. Control: propietarios con el flujo actual (acceso directo al panel, sin guía). El equipo asigna aleatoriamente 50/50 a cada propietario nuevo de la lista diaria y mantiene esa asignación durante todo el experimento. |
-| **Escala** | α = 5 %, potencia = 80 %, MDE = +12 pp sobre una línea base estimada de 45 %. Tamaño ≈ 272 propietarios por grupo. |
+| **Pregunta (Q)** | ¿Probar la persistencia contra MySQL 8.0 real detecta algo que no se ve al correr los mismos tests sin una base real? |
+| **Hipótesis** | Si los 22 tests de persistencia (`*MySqlTests`) se ejecutan contra MySQL 8.0 real, se prueban de verdad las restricciones de unicidad, transacciones, concurrencia y migraciones, a un costo de tiempo aceptable. |
+| **Experimento** | **Control (sin experimentar):** correr los 22 tests sin la variable `IOBUILD_TEST_MYSQL_CONNECTION`.<br>**Grupo experimental:** correrlos contra un contenedor desechable `mysql:8.0` (versión 8.0.46), con el esquema creado por la propia API al arrancar. Después se repitió la ejecución varias veces para medir la estabilidad. |
+| **Métrica(s)** | (1) Tests verdes y tiempo de ejecución.<br>(2) Tests que fallan solo con MySQL real.<br>(3) Estabilidad entre corridas repetidas. |
+| **Criterio de éxito** | 22/22 verdes de forma estable con MySQL real, con un costo de tiempo razonable. |
+| **Muestra / Duración** | Una ejecución de control y 43 con MySQL real: 13 en la primera tanda (con distintos estados de la base), 20 del test aislado y 10 del grupo completo en base limpia. |
+| **Resultados y decisión** | • **Sin MySQL:** 22/22 "verdes" en **67 ms**: los tests salen en verde sin probar nada. Como el CI no definía la variable, esos 22 tests **tampoco probaban MySQL en el CI**.<br>• **Con MySQL real y el esquema creado por la API (base limpia):** 22 tests en ~14–15 s y **estables**: el test que había fallado, corrido solo, pasó **20 de 20** veces, y el grupo completo pasó 22/22 en **10 de 10** ejecuciones (0 fallos en 30 ejecuciones).<br>• **Falla no reproducida:** en una base reutilizada, 2 de 7 ejecuciones fallaron en `Structure_provisions_deterministically_and_rejects_redefine_on_mysql` (unicidad en `units`); no se reprodujo en base limpia.<br>• **Con una base vacía:** fallaron 11 de 22 por falta de esquema, porque el fixture no crea las tablas.<br>**Conclusión:** MySQL real sí prueba lo que la ejecución sin base no prueba, pero solo cuando se ejecuta, y en ese momento ocurría únicamente en local. **Decisión:** agregar un servicio MySQL 8.0 al job `build-and-test`, con la variable definida, el esquema creado como lo hace la API y una base limpia en cada corrida. |
+| **v2 (23/11/2026, PR 8 y PR 9 fusionados)** | **Qué se hizo:** el job `build-and-test` ahora levanta un servicio `mysql:8.0` y define `IOBUILD_TEST_MYSQL_CONNECTION`; el esquema lo crea el fixture por el mismo camino que la API (`EfMigrationRunner` + `DataSeeder`), una sola vez antes de que arranque cualquier host de prueba.<br>**Resultado:** los 22 tests de MySQL corren de verdad en el CI. Local: 0 fallos en 25 corridas completas.<br>**Hallazgos nuevos:** (1) `Concurrent_confirms_of_one_session_leave_a_single_active` falló en el CI: **defecto real de pagos**. Con 6 confirmaciones simultáneas de una misma sesión hubo respuestas `[200, 409, 200, 200, 200, 200]` y **ninguna suscripción activa**. Se reprodujo en local limitando a 2 núcleos (1 fallo en 15 corridas) y se corrigió en el PR 9 con un candado por builder: 30 de 30 corridas con 2 núcleos y CI en verde. (2) `DataSeeder.SeedPlansAsync` revisa y luego inserta sin atomicidad: dos instancias arrancando a la vez contra una base vacía pueden fallar. **No corregido**; los tests lo evitan sembrando antes.<br>**Decisión:** adoptado y fusionado. |
+| **Insights** | • **"Verde" no es "probado".** Sin la variable de conexión, 22 tests pasaban en 67 ms sin tocar una base de datos. Los tests opcionales deberían reportarse como omitidos, no como aprobados.<br>• **Probar contra el motor real encontró lo que la ejecución sin base no podía:** una carrera en la confirmación de pagos que dejaba al cliente sin suscripción activa con todas las respuestas en 200. Es el hallazgo de mayor valor de todo el conjunto de cards.<br>• **Producto:** las operaciones de dinero necesitan exclusión explícita ante la concurrencia, porque el webhook y la redirección del cliente pueden confirmar el mismo pago a la vez. |
 
-#### Experiment Card EC-03 — Avisos personalizados y retorno semanal (Q-02)
+---
 
-| Lado Frontal | Contenido |
+#### E-04 — Optimización de entrega del frontend
+
+**Pregunta:** Q-04 · **Tipo:** técnico (rendimiento) · **Estado:** Validado — datos originales del ledger y repetición local
+
+| Campo | Contenido |
 |---|---|
-| **Contexto** | Retención de propietarios. La plataforma solo entrega información cuando el propietario entra por iniciativa propia; no existe ningún aviso que lo haga volver. |
-| **Pregunta** | ¿Los avisos personalizados sobre el consumo y el estado de los dispositivos, enviados por el equipo, incrementan la tasa de retorno semanal de los propietarios a la plataforma? |
-| **Por qué** | La meta de retención B2C del 75 % en el primer año depende de que los propietarios regresen con frecuencia. Si los avisos no influyen en el retorno, el riesgo de abandono compromete los ingresos recurrentes. |
-| **Statement of Belief** | **Creemos que la respuesta es** sí: recibir avisos relevantes sobre el consumo y el estado de los dispositivos da al propietario un motivo para volver a la plataforma, **cuya evidencia se reflejará en** la tasa de retorno a 7 días (al menos un inicio de sesión entre los días 1 y 7 posteriores a la activación), **bajo las circunstancias de** propietarios con al menos un dispositivo vinculado asignados aleatoriamente 50/50 entre recibir avisos y no recibirlos. |
-| **Hipótesis (H1)** | Los propietarios que reciben avisos personalizados presentan una tasa de retorno semanal mayor que quienes no los reciben. Objetivo cuantificable: elevar el retorno a 7 días del 40 % al 48 % (+8 pp). |
-| **Hipótesis Nula (H0)** | Los avisos no cambian la tasa de retorno: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
-| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Cada propietario del grupo de tratamiento elige, mediante un formulario de Google Forms, su umbral de consumo energético diario. Una vez al día, el equipo revisa la telemetría que la plataforma ya registra y le envía un aviso por correo o WhatsApp cuando su consumo supera el umbral o cuando un dispositivo lleva más de un día sin señal, invitándolo a revisar el detalle en la plataforma. |
+| **Pregunta (Q)** | ¿Habilitar gzip, política de caché estática, separación de chunks, carga diferida de Cloudinary y Stripe y precarga del hero mejora de forma medible el rendimiento percibido en login y registro? |
+| **Hipótesis** | El LCP en móvil baja al menos 60 %, el puntaje de Performance de Lighthouse sube al menos 25 puntos y los bytes transferidos bajan al menos 70 %, sin romper ningún flujo. |
+| **Experimento** | **Control (sin experimentar):** medición ANTES con Lighthouse 12.8.2 en el mismo origen local, sobre `/iam/login` y `/iam/register-owner`, en móvil y escritorio (`docs/performance/evidence-ledger.md`, 29/09/2026).<br>**Grupo experimental:** medición DESPUÉS, y una **repetición** el 23/11/2026 sobre `/iam/login` con el stack levantado desde cero. |
+| **Métrica(s)** | Performance, LCP (s) y MB transferidos. |
+| **Criterio de éxito** | LCP móvil ≤ 2.5 s, Performance ≥ 75 y transferencia ≤ 30 % del control. |
+| **Muestra / Duración** | 8 auditorías originales (4 antes + 4 después, una por ruta y perfil) y 2 repeticiones (móvil y escritorio). No son medianas estadísticas. |
+| **Resultados y decisión** | **Resultados originales (ledger):** login móvil 50 → 81, LCP 15.32 s → 3.91 s, 2.30 MB → 0.48 MB; login escritorio 74 → 99, LCP 2.73 s → 0.87 s; registro Owner móvil 47 → 75, LCP 16.14 s → 4.36 s; registro Owner escritorio 74 → 99, LCP 2.85 s → 0.82 s.<br>**Repetición (login):** móvil **78**, LCP **3.91 s**, 0.47 MB; escritorio **99**, LCP **0.81 s**, 0.48 MB. Los números reproducen los del ledger.<br>**Conclusión:** el criterio se cumple en escritorio y **no** en el LCP móvil (3.91 s, sobre la meta de 2.5 s). **Decisión:** adoptar los cambios; el pendiente es reducir PrimeVue (914 KB de JS inicial) y el CSS. |
+| **Insights** | • **Las optimizaciones de entrega funcionan** (login móvil 50 → 81, LCP 15.32 s → 3.91 s, 2.30 MB → 0.48 MB) y se reprodujeron: el dato es robusto.<br>• **El LCP móvil sigue sobre la meta** y el responsable identificado es el peso de la librería de UI (PrimeVue, 914 KB de JS inicial).<br>• **Arquitectura y producto:** la elección de la librería de componentes fija un piso de rendimiento en móvil. Importar solo los componentes usados es una hipótesis aún no medida. |
 
-| Lado Posterior | Contenido |
+---
+
+#### E-05 — Tests de arquitectura que protegen la forma del monolito
+
+**Pregunta:** Q-05 · **Tipo:** técnico (arquitectura) · **Estado:** Validado (reformulado) — la comparación contra microservicios no aplica
+
+| Campo | Contenido |
 |---|---|
-| **Medidas** | Tasa de retorno a 7 días (W1 return rate) = % de propietarios que inician al menos una sesión entre los días 1 y 7 posteriores a la activación, obtenida de los inicios de sesión que el módulo IAM del backend ya registra. Como medidas secundarias: número de inicios de sesión por usuario a la semana y número de propietarios que configuran su umbral en el formulario. |
-| **Condiciones** | Experimental: propietarios que reciben los avisos del equipo. Control: propietarios sin avisos. El equipo asigna aleatoriamente 50/50 a los propietarios con al menos un dispositivo vinculado y mantiene esa asignación durante todo el experimento. Cualquier propietario puede pedir dejar de recibir los avisos en cualquier momento. |
-| **Escala** | α = 5 %, potencia = 80 %, MDE = +8 pp sobre una línea base estimada de 40 %. Tamaño ≈ 604 propietarios por grupo. |
+| **Pregunta (Q)** | ¿Los tests de arquitectura del monolito detectan que alguien reintroduzca piezas de microservicios (gateway, RabbitMQ, Redis, varias bases) o que un módulo invada a otro? |
+| **Hipótesis** | Si se introduce una regresión de ese tipo en una rama, los tests de `backend/tests/Architecture` fallan y bloquean el cambio en el 100 % de los casos. |
+| **Experimento** | **Control (sin experimentar):** sin esos tests, cualquiera de estos cambios compila y no avisa.<br>**Grupo experimental:** en una copia descartable del repositorio se inyectaron 5 violaciones, una por una, y se corrió el proyecto de tests de arquitectura (17 tests): (1) un servicio `rabbitmq` en `docker-compose.yml`; (2) un segundo servicio MySQL (`mysql-iam`); (3) el paquete `RabbitMQ.Client` en el `csproj`; (4) una referencia a `StackExchange.Redis` en el código; (5) una clase de `Subscriptions` que depende de un servicio de `IAM`. |
+| **Métrica(s)** | Violaciones inyectadas frente a violaciones detectadas. |
+| **Criterio de éxito** | 5 de 5 detectadas. |
+| **Muestra / Duración** | 1 corrida base + 5 inyecciones, en una sesión. |
+| **Resultados y decisión** | Base 17/17 en verde. Las inyecciones 1 a 4 fueron **detectadas** (4 de 4; la 3 disparó 2 tests). La inyección 5, el acoplamiento entre módulos, **no fue detectada** (los 17 tests siguieron en verde).<br>**Conclusión:** el monolito estaba protegido contra volver a microservicios, pero **no** contra que sus módulos se acoplen entre sí, porque `ModuleBoundaryTests` solo verificaba que exista un único `DbContext`. **Decisión:** agregar una regla de dependencias entre los namespaces de los módulos. |
+| **v2 (23/11/2026, PR 7 fusionado)** | **Qué se hizo:** nuevo `ModuleDependencyTests`: ningún módulo de negocio (IAM, Devices, Profiles, Publishing, Subscriptions, Analytics) puede referenciar el namespace de otro. Funciona como *ratchet*: las **7 referencias que ya existían** quedan como deuda conocida y la lista solo puede achicarse.<br>**Resultado:** detecta **6 de 6** violaciones inyectadas (incluido el acoplamiento que v1 no detectaba) y el CI quedó en verde.<br>**Deuda conocida:** `DevicesEndpoints` → Analytics; `RegisterUserWorkflow` (IAM) → Analytics, Devices y Publishing; `ProjectCommandService` (Publishing) → Analytics y Devices; `UnitCommandService` (Publishing) → Analytics.<br>**Decisión:** adoptado y fusionado. |
+| **Insights** | • **Las reglas de arquitectura se verifican inyectando violaciones**, no solo viendo que estén en verde.<br>• **v1 reveló un punto ciego:** nada impedía que un módulo dependiera de otro; v2 lo cierra para lo nuevo.<br>• **El código ya tenía 7 acoplamientos entre módulos**, concentrados en el registro de usuario de IAM y en los servicios de Publishing. Son deuda arquitectónica real, ahora visible y con tope.<br>• **Patrón útil:** introducir una regla nueva como *ratchet* (acepta la deuda actual, bloquea la nueva) en lugar de exigir limpieza total de entrada. |
 
-#### Experiment Card EC-04 — Guía de ayuda y solicitudes de soporte (Q-05)
+---
 
-| Lado Frontal | Contenido |
+#### E-06 — E2E por actor (Builder y Owner) en entorno tipo producción
+
+**Pregunta:** Q-06 · **Tipo:** técnico (E2E en CI) · **Estado:** Validado
+
+| Campo | Contenido |
 |---|---|
-| **Contexto** | Autonomía del usuario. Las pantallas "Add Device" y "Gestión de Suscripciones" son las de mayor complejidad, y no ofrecen ninguna explicación en el momento en que el usuario la necesita. |
-| **Pregunta** | ¿Una guía de ayuda sobre la vinculación de dispositivos y la gestión de suscripciones, enviada a los usuarios nuevos, reduce el porcentaje de usuarios que abren una solicitud de soporte durante sus primeros 14 días? |
-| **Por qué** | Los costos de soporte impactan directamente en la rentabilidad operativa, y la dependencia del soporte contradice la promesa de una plataforma sin barreras técnicas. |
-| **Statement of Belief** | **Creemos que la respuesta es** sí: explicar de antemano cómo se realizan las tareas más complejas resuelve las dudas antes de que se conviertan en una solicitud de soporte, **cuya evidencia se reflejará en** la tasa de usuarios que abren al menos una solicitud de soporte en sus primeros 14 días, **bajo las circunstancias de** usuarios nuevos de ambos segmentos asignados aleatoriamente 50/50 entre recibir la guía de ayuda y no recibirla. |
-| **Hipótesis (H1)** | Los usuarios que reciben la guía de ayuda abren solicitudes de soporte en sus primeros 14 días en menor proporción que quienes no la reciben. Objetivo cuantificable: reducir la tasa de solicitudes de soporte del 20 % al 14 % (−6 pp, equivalente a una reducción relativa del 30 %). |
-| **Hipótesis Nula (H0)** | La guía de ayuda no cambia la tasa de solicitudes de soporte: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
-| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Al día siguiente de su registro, el equipo envía a los usuarios nuevos del grupo de tratamiento un correo con una guía breve en PDF (tres pasos con capturas de pantalla para vincular un dispositivo y para cambiar de plan) y el enlace a la sección de Ayuda y Soporte ya implementada. |
+| **Pregunta (Q)** | ¿Exigir evidencia de camino feliz para cada rol (Builder y Owner) evita que queden roles sin probar en journeys transversales? |
+| **Hipótesis** | Si cada journey transversal debe tener su propio E2E por rol, el % de roles con evidencia pasa de 50 % (solo Owner) a 100 %, y la suite completa corre estable contra el sistema real. |
+| **Experimento** | **Control (sin experimentar):** cubrir login y registro solo para `Owner`; en la práctica, `Builder` quedó sin probar (`docs/delivery-discipline.md` §7).<br>**Grupo experimental:** el job E2E del CI, reproducido en local con `docker compose up` desde cero (nginx + frontend + API + MySQL 8.0, sin leer `.env`) y Playwright con `CI=true`, igual que en el CI. |
+| **Métrica(s)** | (1) Escenarios verdes y fallidos.<br>(2) Roles con camino feliz propio.<br>(3) Tiempo de ejecución. |
+| **Criterio de éxito** | 100 % de los roles con evidencia propia, 0 fallos y 0 reintentos para pasar. |
+| **Muestra / Duración** | 4 ejecuciones locales completas (32 escenarios cada una) y el historial del CI (paso E2E: 46–55 s en ejecuciones exitosas). |
+| **Resultados y decisión** | **27 escenarios en verde, 0 fallidos y 5 omitidos**, en 49 s la primera vez; en 3 repeticiones seguidas dio 27/27 en 40.3, 41.2 y 38.7 s: **4 de 4 corridas en verde, 0 fallos y 0 reintentos**. Los 5 omitidos requieren banderas explícitas de entorno (`E2E_CLOUDINARY_DUMMY`, `E2E_NGINX`, etc.). Hay caminos felices separados para Builder (`iam-builder.spec.js`) y Owner (`iam-happy-path.spec.js`). También pasaron 79 tests unitarios del frontend (12 archivos).<br>**Dato del historial:** 8 de las 10 ejecuciones fallidas revisadas fallaron en este E2E, así que es el paso que más defectos reales detecta.<br>**Decisión:** adoptar la regla de cobertura por rol y extenderla a Devices y Analytics. |
+| **Insights** | • **El E2E es el paso que más defectos reales detecta** (8 de 10 ejecuciones fallidas) y también el más lento; conviene mantener la evidencia por rol.<br>• **La cobertura por rol quedó completa para IAM**, pero 5 escenarios se omiten por requerir banderas de entorno: es cobertura condicionada que debe declararse.<br>• **Producto:** Devices y Analytics aún no tienen camino feliz propio; es la extensión natural de la regla. |
 
-| Lado Posterior | Contenido |
+---
+
+#### E-07 — Seguridad "shift-left": TruffleHog, auditoría de dependencias y CodeQL
+
+**Pregunta:** Q-07 · **Tipo:** técnico (seguridad en CI) · **Estado:** Validado — con dos hallazgos relevantes
+
+| Campo | Contenido |
 |---|---|
-| **Medidas** | Tasa de solicitudes de soporte = % de usuarios que abren ≥ 1 solicitud de soporte en sus primeros 14 días, contadas en la sección de Ayuda y Soporte existente y en el correo de soporte del equipo. Como medida secundaria: % de usuarios que vinculan un dispositivo o cambian de plan en sus primeros 14 días, tomado de los registros del backend. |
-| **Condiciones** | Experimental: usuarios nuevos que reciben la guía de ayuda. Control: usuarios nuevos sin guía. El equipo asigna aleatoriamente 50/50 a los usuarios nuevos de ambos segmentos de la lista diaria y mantiene esa asignación durante todo el experimento. |
-| **Escala** | α = 5 %, potencia = 80 %, MDE = −6 pp sobre una línea base estimada de 20 %. Tamaño ≈ 615 usuarios por grupo. |
+| **Pregunta (Q)** | ¿Automatizar el escaneo de secretos, la auditoría de dependencias y el análisis estático en el pipeline detecta riesgos antes de que lleguen a `main`? |
+| **Hipótesis** | Con los jobs `secret-scan`, `dependency-audit` y `codeql`, los secretos verificados y las vulnerabilidades High/Critical que llegan a `main` son 0, y un secreto sembrado se bloquea el 100 % de las veces. |
+| **Experimento** | **Control (sin experimentar):** revisión manual ocasional.<br>**Grupo experimental:** se reprodujeron los controles en local: `npm audit --audit-level=critical`, `dotnet list package --vulnerable --include-transitive` y TruffleHog (misma imagen fijada por digest que usa el CI) sobre el historial real. Además, se sembró un secreto **falso** con forma de token de GitHub en un repositorio descartable y se escaneó con la configuración del CI y con una más amplia. |
+| **Métrica(s)** | (1) Secretos verificados y no verificados.<br>(2) Vulnerabilidades por severidad.<br>(3) Secretos sembrados bloqueados.<br>(4) Tiempo de los jobs en el CI. |
+| **Criterio de éxito** | 0 secretos verificados, 0 High/Critical sin dueño y 100 % de lo sembrado bloqueado. |
+| **Muestra / Duración** | 1 escaneo del historial real (2 420 fragmentos, 3.1 MB, 27 s), 1 repositorio sembrado escaneado de 2 formas y las auditorías de dependencias. En el CI: secret-scan 10 s, dependency-audit 25–29 s y CodeQL 175–180 s. |
+| **Resultados y decisión** | • **Secretos:** el historial real tiene **0 verificados y 0 no verificados**. ✔<br>• **Secreto sembrado:** con la configuración del CI (`--results=verified --fail`) **no se bloquea** (exit 0), porque solo falla con secretos *verificados* como activos. Al incluir los no verificados sí se detecta (exit 183). ✘<br>• **Dependencias del frontend:** `npm audit` reportó **27 vulnerabilidades (1 crítica, 18 altas, 8 moderadas)**, de modo que **el gate `--audit-level=critical` habría fallado**, aunque el CI del 05/10/2026 estaba en verde: aparecieron advisories nuevos desde entonces.<br>• **Dependencias del backend:** `dotnet list package --vulnerable` no listó paquetes vulnerables.<br>**Decisión:** mantener los tres jobs y (1) actualizar las dependencias del frontend (**hecho el 23/11/2026** en el PR 5: de 26 a 0 vulnerabilidades sin regresiones, con 79/79 tests unitarios, E2E 27/27 y BDD 32/32), y (2) decidir si el escaneo de secretos debe incluir los no verificados, aceptando más falsos positivos. CodeQL solo corre en GitHub y no se reprodujo en local. |
+| **Insights** | • **Una política de secretos "solo verificados" es una decisión de riesgo**: un secreto real que el escáner no pueda verificar pasa sin aviso.<br>• **Los gates de seguridad caducan solos:** el CI de octubre estaba en verde y en noviembre `npm audit` habría fallado sin que cambiara el código. Conviene una corrida programada (por ejemplo, semanal).<br>• **Las actualizaciones compatibles eran baratas:** de 26 vulnerabilidades a 0 sin regresiones. |
 
-#### Experiment Card EC-05 — Plantillas de escenas predefinidas (Q-04)
+---
 
-| Lado Frontal | Contenido |
+#### E-08 — BDD con Cucumber solo en Pull Requests
+
+**Pregunta:** Q-08 · **Tipo:** técnico (pipeline) y de producto (historias de usuario) · **Estado:** Validado — medido en el CI
+
+| Campo | Contenido |
 |---|---|
-| **Contexto** | Interés en una funcionalidad aún no construida. Las escenas o ambientes forman parte de los Feature Assumptions, pero todavía no existen en el producto, y el equipo necesita saber si vale la pena construirlas. |
-| **Pregunta** | ¿Ofrecer plantillas de escenas predefinidas, que el equipo configura a pedido del propietario, incrementa el porcentaje de propietarios que solicitan al menos una escena durante su primer mes de uso? |
-| **Por qué** | Las escenas representan el valor de confort y personalización que diferencia a IoBuild de los dispositivos aislados del mercado; comprobar el interés real antes de construirlas evita invertir en una funcionalidad que los usuarios no utilicen. |
-| **Statement of Belief** | **Creemos que la respuesta es** sí: partir de escenas ya armadas elimina el esfuerzo de imaginarlas y describirlas desde cero y hace que más propietarios las pidan, **cuya evidencia se reflejará en** la tasa de propietarios que solicitan al menos una escena en sus primeros 30 días, **bajo las circunstancias de** propietarios con al menos dos dispositivos vinculados asignados aleatoriamente 50/50 entre recibir plantillas predefinidas y recibir un formulario para describir su propia escena. |
-| **Hipótesis (H1)** | Los propietarios a quienes se ofrecen plantillas de escenas predefinidas solicitan al menos una escena en su primer mes en mayor proporción que quienes deben describirla desde cero. Objetivo cuantificable: elevar la tasa de solicitud de escenas del 25 % al 37 % (+12 pp) en 30 días. |
-| **Hipótesis Nula (H0)** | Las plantillas no cambian la solicitud de escenas: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
-| **Qué (Simplest Useful Thing)** | Versión *Wizard of Oz*, sin modificar la aplicación web ni la móvil. El grupo de tratamiento recibe un correo con tres plantillas ("Modo noche", "Modo ahorro" y "Salir de casa"), cada una con un enlace a un formulario de Google Forms para solicitarla; el grupo de control recibe un formulario en blanco para describir su propia escena. Cuando un propietario solicita una escena, el equipo ajusta sus dispositivos con los endpoints de control de dispositivos que la API ya ofrece y le confirma el cambio por correo. |
+| **Pregunta (Q)** | ¿Correr las historias de usuario ejecutables (US01–US10) solo en Pull Requests mantiene la trazabilidad con las historias sin encarecer cada push? |
+| **Hipótesis** | Si `npm run test:bdd` se ejecuta solo en `pull_request`, los pushes se aceleran al menos 20 % y el 100 % de las historias sigue verificado antes de integrar. |
+| **Experimento** | **Grupo experimental:** el paso condicional de `ci.yml` (`if: github.event_name == 'pull_request'`, commit `3c7bcfd` del 05/10/2026).<br>**Control (sin experimentar):** el mismo paso sin condición, que corrió en cada push entre el commit `2bb119c` y `3c7bcfd`. Se compararon las duraciones reales del job E2E en ambos periodos y se corrió el BDD completo en local contra el stack levantado. |
+| **Métrica(s)** | (1) Escenarios y pasos verdes.<br>(2) Historias cubiertas.<br>(3) Segundos que añade el BDD al job. |
+| **Criterio de éxito** | Pushes ≥ 20 % más rápidos y 10 de 10 historias verificadas en el PR. |
+| **Muestra / Duración** | CI: 4 pushes con el BDD sin condición y 2 pushes con la condición (05/10/2026), y 1 Pull Request (23/11/2026). Local: 1 ejecución completa del BDD. |
+| **Resultados y decisión** | • **CI, control (BDD en cada push):** el job duró 247, 250, 275 y 285 s (media **264 s**); el paso BDD tardó en promedio **119 s** y pasó en las 4 ejecuciones.<br>• **CI, con la condición:** el job duró 150 y 157 s (media **153.5 s**) y el paso BDD salió como `skipped`.<br>• **Ahorro medido en push: 42 %** (264 s → 153.5 s), por encima del 20 % de la meta. ✔<br>• **Local:** **32 escenarios y 139 pasos en verde**, cubriendo las **10 historias (US01–US10)**, en 146 s.<br>• **CI, en un Pull Request (`develop` → `main`, 23/11/2026):** el BDD **se ejecutó y pasó** con 32 escenarios y 139 pasos en verde, en 105 s.<br>**Decisión:** mantener la condición: el BDD completo corre en los PRs y los pushes ahorran ~42 % del job. |
+| **Insights** | • **El costo del BDD (~105 s) se paga solo donde aporta:** en los PRs.<br>• **Contrapartida:** una historia de usuario rota solo se detecta al abrir el PR, no en cada push. Es un *trade-off* aceptado y documentado.<br>• **Una regla que actúa en un evento poco frecuente necesita verificación explícita:** el paso condicional no tuvo evidencia en un PR real hasta el 23/11/2026. |
 
-| Lado Posterior | Contenido |
+---
+
+#### E-09 — Evidence ledger y quality gates G0–G4
+
+**Pregunta:** Q-09 · **Tipo:** de proceso (calidad de entrega) · **Estado:** Validado
+
+| Campo | Contenido |
 |---|---|
-| **Medidas** | Tasa de solicitud de escenas = % de propietarios que solicitan ≥ 1 escena en 30 días, contada con las respuestas de los formularios. Como medida secundaria: puntuación NPS obtenida mediante una encuesta de Google Forms enviada por correo al día 30. |
-| **Condiciones** | Experimental: propietarios que reciben las plantillas de escenas predefinidas. Control: propietarios que reciben el formulario para describir su propia escena. El equipo asigna aleatoriamente 50/50 a los propietarios con al menos dos dispositivos vinculados y mantiene esa asignación durante todo el experimento. |
-| **Escala** | α = 5 %, potencia = 80 %, MDE = +12 pp sobre una línea base estimada de 25 %. Tamaño ≈ 232 propietarios por grupo. |
+| **Pregunta (Q)** | ¿Exigir un *evidence ledger* por cambio, con riesgos que tengan dueño y fecha, reduce los cambios que se declaran "terminados" sin evidencia? |
+| **Hipótesis** | Con la disciplina de `docs/delivery-discipline.md`, el 100 % de los riesgos abiertos y diferimientos tiene dueño y fecha de revisión. |
+| **Experimento** | **Grupo experimental:** las reglas de la disciplina aplicadas a los 6 contextos (IAM, Profiles, Publishing, Subscriptions, Devices, Analytics) y al reporte transversal de rendimiento.<br>**Control (sin experimentar):** reporte informal de "tests pasan" sin ledger.<br>Se escribió un script que lee los 7 ledgers y cuenta los riesgos abiertos y cuántos tienen dueño y fecha de revisión. |
+| **Métrica(s)** | (1) % de riesgos con dueño.<br>(2) % de riesgos con fecha de revisión.<br>(3) Contextos con ledger. |
+| **Criterio de éxito** | 100 % de los riesgos con dueño y con fecha; 6 de 6 contextos con ledger. |
+| **Muestra / Duración** | 7 archivos de ledger (6 contextos + rendimiento) y 25 riesgos o diferimientos abiertos. |
+| **Resultados y decisión** | **25 de 25** riesgos o diferimientos tienen dueño y **25 de 25** tienen fecha; **6 de 6** contextos tienen ledger. Analytics y Devices no tienen riesgos abiertos registrados (IAM 6, Profiles 3, Publishing 2, Subscriptions 1 y rendimiento 13).<br>**Límite:** el conteo mide que el dato exista, no que la fecha se haya cumplido; varias fechas de revisión (por ejemplo, 06/10/2026 y 07/10/2026) ya pasaron.<br>**Decisión:** mantener la disciplina. Pendiente: pasar a `passed` los gates marcados `skipped — CI not run` cuando el CI los ejecute, y revisar las fechas vencidas. |
+| **Insights** | • **Que el dato exista no significa que esté vigente:** el ledger mide la disciplina de registro, no la de seguimiento.<br>• **Proceso:** un chequeo automático de fechas vencidas en el CI cerraría esa brecha con muy poco esfuerzo. |
 
-#### Experiment Card EC-06 — Correo de invitación y recordatorio para propietarios (Q-08)
+---
 
-| Lado Frontal | Contenido |
+#### E-10 — Capacidad del login bajo concurrencia (prueba de carga)
+
+**Pregunta:** Q-10 · **Tipo:** técnico (rendimiento y carga) · **Estado:** Validado — la hipótesis **no se cumple** a 50 usuarios concurrentes
+
+| Campo | Contenido |
 |---|---|
-| **Contexto** | Registro de propietarios por invitación. Un propietario solo puede crear su cuenta si un constructor le asignó antes una unidad a su correo, y la evaluación heurística (hallazgo P11, sección 6.3.3) mostró que esta regla no se explica en ningún momento. |
-| **Pregunta** | ¿Un correo de invitación que explica el proceso de registro, junto con un recordatorio automático a las 72 horas, incrementa el porcentaje de propietarios con unidad asignada que crean su cuenta dentro de los 14 días siguientes a la asignación? |
-| **Por qué** | La invitación es la puerta de entrada de todo el segmento B2C. Si los propietarios invitados no crean su cuenta, no hay activación, retención ni ingresos B2C, y la población de los experimentos EC-02, EC-03 y EC-05 se reduce. |
-| **Statement of Belief** | **Creemos que la respuesta es** sí: cuando el propietario entiende por qué recibió la invitación y qué debe hacer, y recibe un recordatorio si no actúa, crea su cuenta en mayor proporción, **cuya evidencia se reflejará en** la tasa de registro de propietarios invitados dentro de los 14 días siguientes a la asignación de su unidad, **bajo las circunstancias de** propietarios con una unidad asignada por un constructor, asignados aleatoriamente 50/50 entre el correo explicativo con recordatorio y el flujo actual de asignación. |
-| **Hipótesis (H1)** | Los propietarios que reciben el correo explicativo y el recordatorio crean su cuenta en los 14 días siguientes a la asignación en mayor proporción que quienes siguen el flujo actual. Objetivo cuantificable: elevar la tasa de registro de propietarios invitados del 55 % al 67 % (+12 pp) en 14 días. |
-| **Hipótesis Nula (H0)** | El correo explicativo y el recordatorio no cambian la tasa de registro: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar. |
-| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Cada día, el equipo revisa en la base de datos del backend las unidades asignadas a un correo durante el día anterior y envía manualmente, desde una cuenta de correo del equipo, una plantilla que explica el proceso en tres pasos (qué es IoBuild, por qué el constructor lo invitó y cómo registrarse) con el enlace a la página de registro existente. A las 72 horas vuelve a revisar la base de datos y envía un único recordatorio a quienes aún no crearon su cuenta. Si el experimento muestra un efecto, recién entonces se evaluaría automatizar el envío. |
+| **Pregunta (Q)** | ¿Cuántos inicios de sesión simultáneos soporta el monolito, en un solo host Docker, manteniendo una latencia p95 ≤ 1 s y 0 errores? |
+| **Hipótesis** | Hasta 50 usuarios concurrentes iniciando sesión, el p95 se mantiene ≤ 1 000 ms y no hay errores. |
+| **Experimento** | **Control (línea base, sin carga):** 1 usuario secuencial, 100 solicitudes.<br>**Grupo experimental:** 10, 50 y 100 usuarios concurrentes (200, 400 y 600 solicitudes) con `POST /api/v1/sessions` contra el stack completo (nginx → API → MySQL 8.0 en Docker), con una cuenta Builder real creada por la API. Script en Node con `fetch`, ejecutado en la misma máquina. |
+| **Métrica(s)** | Latencia p50, p95, p99 y máxima (ms), solicitudes por segundo (rps) y tasa de errores. |
+| **Criterio de éxito** | p95 ≤ 1 000 ms y 0 errores a 50 usuarios concurrentes. |
+| **Muestra / Duración** | 4 niveles de concurrencia, 1 300 solicitudes en total, una corrida por nivel. |
+| **Resultados y decisión** | Con 1 usuario el p95 es 182 ms; con 10, 301 ms; con 50, **2 051 ms**; con 100, **6 634 ms**. Hubo 0 errores en las 1 300 solicitudes.<br>**Conclusión:** el servicio **no se cae**, pero el criterio **no se cumple a 50 usuarios** (p95 = 2.05 s); se cumple hasta 10 usuarios concurrentes. La capacidad se estanca en ~40 rps desde los 10 usuarios.<br>**Decisión:** no prometer 50 inicios de sesión simultáneos dentro de 1 s con la configuración actual. |
+| **v2 (23/11/2026, solo medición; no se cambió el sistema)** | **Pregunta:** ¿el hash de contraseñas explica el techo de ~40 rps?<br>**Experimento:** programa aparte con la misma librería y versión que usa el backend (BCrypt.Net-Next 4.0.3), sin red, sin base de datos y sin nginx. Mide `Verify` secuencial y con 50 en paralelo (200 verificaciones, 3 repeticiones por nivel), en la misma máquina de 12 núcleos lógicos. El backend usa el work factor 11.<br>**Resultados:** `Verify` secuencial con work factor 10 / 11 / 12: **94.7 / 197.3 / 392.2 ms**. Con 50 en paralelo: **work factor 11 = 35.8–36.5 verificaciones/s**; work factor 10 = 65.7–70.7/s; work factor 12 = 17.9–20.2/s.<br>**Conclusión:** el hash por sí solo rinde ~36–40 verificaciones/s a 50 concurrentes, lo mismo que el techo del login completo (~40 rps). **Causa demostrada:** el login está limitado por CPU en el hash; cada punto adicional de work factor divide el rendimiento a la mitad.<br>**Decisión:** no se baja el costo del hash para cumplir la meta. Para alcanzarla con el costo actual haría falta aproximadamente el doble de CPU (estimación, no medida) o menos concurrencia efectiva. |
+| **Insights** | • **El login no se cae, se degrada:** 0 errores en 1 300 solicitudes, pero la capacidad se estanca en ~40 rps.<br>• **El costo del hash es deliberado** y no debe reducirse para cumplir una métrica; tampoco conviene escribir un cifrado propio.<br>• **Opciones seguras:** revisar el costo configurado contra la recomendación vigente o migrar a Argon2id; escalar con más núcleos o instancias; o revisar la meta de 1 s solo si se justifica con el uso esperado real. |
 
-| Lado Posterior | Contenido |
-|---|---|
-| **Medidas** | Tasa de registro de propietarios invitados = % de propietarios con unidad asignada que crean su cuenta en los 14 días siguientes a la asignación. Se obtiene de los registros que el backend ya guarda (unidades asignadas y cuentas creadas), por lo que no requiere nuevos eventos. Como medidas secundarias: tiempo transcurrido entre la asignación de la unidad y la creación de la cuenta, y número de propietarios que responden al correo con una consulta. |
-| **Condiciones** | Experimental: propietarios que reciben el correo explicativo y el recordatorio enviados por el equipo. Control: propietarios con el flujo actual de asignación, sin correo ni recordatorio. El equipo asigna aleatoriamente 50/50 a cada propietario nuevo de la lista diaria (por ejemplo, con una hoja de cálculo y una función de número aleatorio) y mantiene esa asignación durante todo el experimento. |
-| **Escala** | α = 5 %, potencia = 80 %, MDE = +12 pp sobre una línea base estimada de 55 %. Tamaño ≈ 259 propietarios invitados por grupo (518 en total). |
+**Resultados detallados de E-10** (`POST /api/v1/sessions`, una corrida por nivel):
 
-#### Experiment Card EC-07 — Resumen semanal de consumo energético (Q-09)
-
-| Lado Frontal | Contenido |
-|---|---|
-| **Contexto** | Desarrollo de nuevo feature sobre un módulo existente. El panel del propietario ya muestra gráficas de consumo de energía, temperatura y agua, pero el propietario solo las ve si entra a consultarlas y no recibe ninguna comparación ni recomendación. |
-| **Pregunta** | ¿Un resumen semanal de consumo energético, que compara la semana con la anterior y sugiere una acción de ahorro, incrementa el porcentaje de propietarios que reducen su consumo energético en al menos 10 % entre su primera y su cuarta semana de uso? |
-| **Por qué** | El ahorro energético es una de las promesas centrales de IoBuild (meta Lean UX: disminución del 20 % en el consumo reportado). Si la información de consumo no cambia el comportamiento, el argumento de venta frente a constructoras y propietarios pierde sustento. |
-| **Statement of Belief** | **Creemos que la respuesta es** sí: ver cada semana cuánto consumió frente a la semana anterior, junto con una acción concreta, lleva al propietario a reducir su consumo, **cuya evidencia se reflejará en** el porcentaje de propietarios cuyo consumo energético de la semana 4 es al menos 10 % menor que el de la semana 1, **bajo las circunstancias de** propietarios con al menos un dispositivo de medición energética vinculado, asignados aleatoriamente 50/50 entre recibir el resumen semanal y no recibirlo. |
-| **Hipótesis (H1)** | Los propietarios que reciben el resumen semanal reducen su consumo energético en al menos 10 % entre la semana 1 y la semana 4 en mayor proporción que quienes no lo reciben. Objetivo cuantificable: elevar el porcentaje de propietarios que reducen su consumo del 30 % al 40 % (+10 pp). |
-| **Hipótesis Nula (H0)** | El resumen semanal no cambia el comportamiento de consumo: no existe diferencia entre ambos grupos, y cualquier diferencia observada se debe al azar o a factores externos (por ejemplo, la estación del año). |
-| **Qué (Simplest Useful Thing)** | Versión *concierge*, sin modificar la aplicación web ni la móvil. Cada lunes, el equipo toma los datos de consumo energético que la plataforma ya registra para cada propietario del grupo de tratamiento, calcula en una hoja de cálculo el consumo de la semana y su variación frente a la semana anterior, y envía manualmente por correo un resumen con esos dos datos y una recomendación de ahorro elegida de una lista fija de cinco mensajes. No se construye ningún módulo de reportes ni notificaciones. |
-
-| Lado Posterior | Contenido |
-|---|---|
-| **Medidas** | Tasa de reducción del consumo = % de propietarios cuyo consumo energético de la semana 4 es ≥ 10 % menor que el de la semana 1. Se calcula con la telemetría de consumo que la plataforma ya almacena, por lo que no requiere nuevos eventos. Como medidas secundarias: variación promedio del consumo energético por unidad y número de propietarios que piden dejar de recibir el resumen. |
-| **Condiciones** | Experimental: propietarios que reciben el resumen semanal por correo. Control: propietarios que solo tienen acceso a las gráficas actuales del panel. El equipo asigna aleatoriamente 50/50 a los propietarios con al menos un dispositivo de medición energética vinculado y mantiene esa asignación durante las cuatro semanas. Para no mezclar el efecto de dos tipos de avisos, no se ejecuta en paralelo con EC-03. |
-| **Escala** | α = 5 %, potencia = 80 %, MDE = +10 pp sobre una línea base estimada de 30 %. Tamaño ≈ 356 propietarios por grupo (712 en total). |
-
-#### Experiment Card EC-08 — Punto de abandono en el onboarding de propietarios (Q-06, exploratoria)
-
-| Lado Frontal | Contenido |
-|---|---|
-| **Contexto** | Análisis exploratorio de datos. El onboarding del propietario tiene cuatro etapas (registro → creación de perfil → vinculación de dispositivo → primer uso del panel) y hoy no se mide cuántos usuarios avanzan de una a otra. |
-| **Pregunta** | ¿En qué paso concreto del flujo registro → creación de perfil → vinculación de dispositivo → primer uso del panel se produce el mayor abandono de los propietarios? |
-| **Por qué** | Identificar la etapa con más fricción permite concentrar las mejoras de diseño donde tienen mayor retorno, con un costo de ejecución bajo porque solo requiere instrumentar eventos. |
-| **Statement of Belief** | **Creemos que la respuesta es** que el mayor abandono se produce entre la creación del perfil y la vinculación del primer dispositivo, **cuya evidencia se reflejará en** la tasa de paso entre etapas consecutivas del onboarding y en el tiempo que transcurre entre ellas, **bajo las circunstancias de** propietarios nuevos que inician el registro, observados durante sus primeros 14 días y sin ninguna modificación de la interfaz. |
-| **Hipótesis (H1)** | La tasa de paso de la etapa "creación de perfil → vinculación de dispositivo" es menor que la de las demás etapas del onboarding. |
-| **Hipótesis Nula (H0)** | La tasa de paso es igual en todas las etapas del onboarding; cualquier diferencia observada entre ellas se debe al azar. |
-| **Qué (Simplest Useful Thing)** | Reconstruir el embudo con datos que ya existen, sin modificar la aplicación: las fechas de creación de cuenta, de perfil y de vinculación de dispositivos que guarda la base de datos del backend, y las vistas de la página del panel que Google Analytics ya registra de forma automática (`page_view`). El cruce se hace en una hoja de cálculo o en el panel de Google Analytics. |
-
-| Lado Posterior | Contenido |
-|---|---|
-| **Medidas** | Tasa de paso entre etapas del onboarding (M-22) = % de usuarios que completan la etapa *n+1* respecto de los que completan la etapa *n*, calculada con los registros del backend y las vistas del panel en Google Analytics. Como medida secundaria: tiempo mediano entre etapas consecutivas (M-25), calculado con las fechas de esos registros. |
-| **Condiciones** | Sin condición experimental ni de control, porque no se manipula ninguna variable. Grupo observado: propietarios nuevos que inician el registro. Las tasas de paso de las etapas se comparan entre sí mediante una prueba chi-cuadrado. |
-| **Escala** | Confianza = 95 %, margen de error = ±5 pp, p = 0.5. Tamaño ≈ 385 propietarios que inician el registro. |
-
-#### Experiment Card EC-09 — Punto de abandono en el embudo B2B (Q-10, exploratoria)
-
-| Lado Frontal | Contenido |
-|---|---|
-| **Contexto** | Análisis exploratorio de datos del segmento constructor. El embudo B2B pasa por la landing page, el registro, el catálogo de planes y la contratación, pero la conversión solo se mide al final, con el evento `subscription_purchased`. |
-| **Pregunta** | ¿En qué etapa del embudo B2B (visita a la landing page → registro → consulta del catálogo de planes → contratación) se pierde la mayor proporción de constructores? |
-| **Por qué** | Saber dónde se pierden los constructores orienta el esfuerzo comercial y de diseño hacia la etapa correcta, y complementa la evidencia de EC-01: si el abandono ocurre antes de llegar al catálogo de planes, una prueba gratuita no resolvería el problema. |
-| **Statement of Belief** | **Creemos que la respuesta es** que la mayor pérdida se produce entre la consulta del catálogo de planes y la contratación, porque el constructor debe pagar antes de poder usar Proyectos y Clientes, **cuya evidencia se reflejará en** la tasa de paso entre etapas consecutivas del embudo B2B, **bajo las circunstancias de** constructores, arquitectos e ingenieros que visitan la landing page o se registran, observados durante 30 días desde su primera visita y sin ninguna modificación del producto. |
-| **Hipótesis (H1)** | La tasa de paso de la etapa "consulta del catálogo de planes → contratación" es menor que la de las demás etapas del embudo B2B. |
-| **Hipótesis Nula (H0)** | La tasa de paso es igual en todas las etapas del embudo B2B; cualquier diferencia observada entre ellas se debe al azar. |
-| **Qué (Simplest Useful Thing)** | Reconstruir el embudo con datos que ya existen, sin modificar la landing page ni las aplicaciones: los clics hacia la aplicación web que Google Analytics registra automáticamente como enlaces salientes en la landing page, las cuentas de constructor y las suscripciones que guarda la base de datos del backend, y las vistas de la página de Gestión de Suscripciones (`page_view`) que Google Analytics ya registra. Como no existe un identificador común entre la landing page y la aplicación, cada etapa se cuenta de forma agregada dentro del mismo período. |
-
-| Lado Posterior | Contenido |
-|---|---|
-| **Medidas** | Tasa de paso entre etapas del embudo B2B = cantidad de constructores en la etapa *n+1* respecto de la cantidad en la etapa *n*, dentro del mismo período de 30 días, calculada con los datos de Google Analytics y del backend. Como medida secundaria: tiempo mediano entre el registro y la contratación, calculado con las fechas guardadas en el backend. |
-| **Condiciones** | Sin condición experimental ni de control. Grupo observado: visitantes de la landing page que hacen clic en el CTA y constructores que se registran. Las tasas de paso de las etapas se comparan entre sí mediante una prueba chi-cuadrado. Para no confundir el efecto, el análisis se realiza con constructores que no participan en EC-01. |
-| **Escala** | Confianza = 95 %, margen de error = ±10 pp, p = 0.5. Tamaño ≈ 97 constructores registrados. Se acepta un margen mayor que en EC-08 y EC-10 porque el segmento B2B es reducido. |
-
-#### Experiment Card EC-10 — Módulos del panel más consultados (Q-07, exploratoria)
-
-| Lado Frontal | Contenido |
-|---|---|
-| **Contexto** | Análisis exploratorio de datos para orientar el roadmap del dashboard. El panel ofrece cinco módulos (energía, temperatura, agua, Live Energy y estado del sistema) y se desconoce cuáles aportan valor percibido. |
-| **Pregunta** | ¿Qué módulos del panel de control (energía, temperatura, agua, Live Energy, estado del sistema) son los más consultados por cada segmento y con qué frecuencia? |
-| **Por qué** | Saber qué módulos se usan permite priorizar las mejoras del dashboard y la analítica, y decidir qué módulos simplificar o retirar (poda de producto) en lugar de seguir invirtiendo en todos por igual. |
-| **Statement of Belief** | **Creemos que la respuesta es** que los módulos de energía (incluido Live Energy) son los más consultados por los propietarios, porque el ahorro energético es su principal motivación, **cuya evidencia se reflejará en** la frecuencia de uso por módulo y en la duración media de interacción con cada módulo, **bajo las circunstancias de** propietarios con al menos un dispositivo vinculado, observados durante 30 días de uso y sin ninguna modificación del panel. |
-| **Hipótesis (H1)** | Los módulos de energía y Live Energy registran una frecuencia de uso por usuario activo mayor que la de los módulos de temperatura, agua y estado del sistema. |
-| **Hipótesis Nula (H0)** | La frecuencia de uso no difiere entre los módulos del panel; cualquier diferencia observada se debe al azar. |
-| **Qué (Simplest Useful Thing)** | Usar los datos que Google Analytics y Firebase Analytics ya registran de forma automática (`page_view` en la web y `screen_view` en la app móvil), sin modificar el panel. Si dos módulos comparten la misma página o pantalla y no se pueden distinguir con estos datos, se complementa con una sesión de observación de cinco propietarios usando su propio panel. |
-
-| Lado Posterior | Contenido |
-|---|---|
-| **Medidas** | Frecuencia de uso por módulo (M-23) = vistas del módulo ÷ usuarios activos, por segmento y por semana, a partir de los eventos automáticos `page_view` y `screen_view`. Como medida secundaria: duración media de interacción por módulo (M-26), tomada del tiempo de interacción que reportan Google Analytics y Firebase Analytics. |
-| **Condiciones** | Sin condición experimental ni de control. Grupo observado: propietarios con al menos un dispositivo vinculado, analizados por segmento. La frecuencia de uso de los módulos se compara mediante una prueba chi-cuadrado de bondad de ajuste. |
-| **Escala** | Confianza = 95 %, margen de error = ±5 pp, p = 0.5. Tamaño ≈ 385 propietarios activos. |
+| Concurrencia | Solicitudes | Errores | rps | p50 | p95 | p99 | Máx |
+|---|---|---|---|---|---|---|---|
+| 1 (control) | 100 | 0 | 6.4 | 153 ms | 182 ms | 215 ms | 215 ms |
+| 10 | 200 | 0 | 37.3 | 263 ms | 301 ms | 320 ms | 327 ms |
+| 50 | 400 | 0 | 40.1 | 1 187 ms | 2 051 ms | 2 261 ms | 2 437 ms |
+| 100 | 600 | 0 | 42.4 | 1 515 ms | 6 634 ms | 10 556 ms | 12 770 ms |
 
 ## 8.2. Experiment Design
 ### 8.2.1. Hypotheses
 
-Para cada una de las diez preguntas del Question Backlog se redacta una hipótesis falsificable, testeable y medible, que parte del Statement of Belief de su Experiment Card (sección 8.1.5). Cada hipótesis alternativa (H1) se acompaña de su Hipótesis Nula (H0), que afirma que el cambio introducido no produce efecto o que cualquier diferencia observada se debe al azar, y de un objetivo cuantificable que la hace medible. El propósito es poner a prueba la hipótesis con evidencia y decidir si se rechaza H0, no "validarla" como una verdad absoluta.
+Para cada pregunta del Question Backlog se redacta una hipótesis falsificable, testeable y medible, acompañada de su Hipótesis Nula (H0) y de un criterio de éxito que la hace medible. El propósito es poner a prueba la hipótesis con evidencia y decidir con base en el criterio, no "validarla" como una verdad absoluta. Un criterio no cumplido es información útil, no un fallo del experimento.
 
-- En las hipótesis **Belief-led** (experimentos 1 a 7), *p_tratamiento* y *p_control* representan la proporción observada de la métrica principal en cada grupo, y el objetivo cuantificable se expresa como línea base → meta.
-- En las hipótesis **exploratorias** (experimentos 8 a 10) no hay grupo de control: se comparan las etapas de un embudo o los módulos del panel entre sí, y el objetivo es identificar la etapa o el módulo que se diferencia de los demás.
-
-**Hipótesis Belief-led**
-
-| Experimento | Hipótesis alternativa (H1) | Hipótesis nula (H0) | Objetivo cuantificable | Meta Lean UX relacionada |
-|---|---|---|---|---|
-| **Experimento 1 (EC-01 / Q-03) — Prueba gratuita del plan Professional** | La tasa de conversión a pago en 30 días de los constructores con prueba gratuita es mayor que la del grupo de control (p_tratamiento > p_control). | No existe diferencia en la tasa de conversión a pago entre ambos grupos (p_tratamiento = p_control). | Elevar la conversión a pago del 10 % al 18 % (+8 pp) en los primeros 30 días. | 25 % de los proyectos piloto convertidos en contratos anuales. |
-| **Experimento 2 (EC-02 / Q-01) — Guía de vinculación del primer dispositivo** | La tasa de activación (vinculación de ≥ 1 dispositivo en 7 días) del grupo que recibe la guía es mayor que la del grupo de control (p_tratamiento > p_control). | No existe diferencia en la tasa de activación entre ambos grupos (p_tratamiento = p_control). | Elevar la tasa de activación del 45 % al 57 % (+12 pp) en los primeros 7 días. | 70 % de los clientes B2C conectando sus dispositivos en su primera semana de activación. |
-| **Experimento 3 (EC-03 / Q-02) — Avisos personalizados** | La tasa de retorno a 7 días del grupo que recibe avisos es mayor que la del grupo sin avisos (p_tratamiento > p_control). | No existe diferencia en la tasa de retorno a 7 días entre ambos grupos (p_tratamiento = p_control). | Elevar el retorno a 7 días del 40 % al 48 % (+8 pp). | Retención de licencias B2C del 75 % en el primer año. |
-| **Experimento 4 (EC-04 / Q-05) — Guía de ayuda** | La tasa de solicitudes de soporte en 14 días del grupo que recibe la guía de ayuda es menor que la del grupo de control (p_tratamiento < p_control). | No existe diferencia en la tasa de solicitudes de soporte entre ambos grupos (p_tratamiento = p_control). | Reducir la tasa de solicitudes de soporte del 20 % al 14 % (−6 pp; −30 % relativo) en los primeros 14 días. | Disminución del 30 % en las solicitudes de soporte técnico. |
-| **Experimento 5 (EC-05 / Q-04) — Plantillas de escenas** | La tasa de solicitud de escenas en 30 días del grupo con plantillas predefinidas es mayor que la del grupo de control (p_tratamiento > p_control). | No existe diferencia en la tasa de solicitud de escenas entre ambos grupos (p_tratamiento = p_control). | Elevar la solicitud de escenas del 25 % al 37 % (+12 pp) en los primeros 30 días. | 60 % de propietarios con al menos una escena en el primer mes y aumento del 25 % en NPS. |
-| **Experimento 6 (EC-06 / Q-08) — Correo de invitación y recordatorio** | La tasa de registro en 14 días de los propietarios invitados que reciben el correo explicativo y el recordatorio es mayor que la del grupo de control (p_tratamiento > p_control). | No existe diferencia en la tasa de registro de propietarios invitados entre ambos grupos (p_tratamiento = p_control). | Elevar la tasa de registro de propietarios invitados del 55 % al 67 % (+12 pp) en los 14 días siguientes a la asignación. | 70 % de los clientes B2C conectando sus dispositivos en su primera semana de activación (el registro es el paso previo a la activación). |
-| **Experimento 7 (EC-07 / Q-09) — Resumen semanal de consumo** | El porcentaje de propietarios que reducen su consumo energético en ≥ 10 % entre la semana 1 y la semana 4 es mayor en el grupo que recibe el resumen semanal que en el grupo de control (p_tratamiento > p_control). | No existe diferencia en el porcentaje de propietarios que reducen su consumo entre ambos grupos (p_tratamiento = p_control). | Elevar el porcentaje de propietarios que reducen su consumo en ≥ 10 % del 30 % al 40 % (+10 pp) entre la semana 1 y la semana 4. | Disminución promedio del 20 % en el consumo energético reportado por los usuarios en el primer año. |
-
-**Hipótesis exploratorias**
-
-| Experimento | Hipótesis alternativa (H1) | Hipótesis nula (H0) | Objetivo cuantificable | Meta Lean UX relacionada |
-|---|---|---|---|---|
-| **Experimento 8 (EC-08 / Q-06) — Abandono en el onboarding** | La tasa de paso de la etapa "creación de perfil → vinculación de dispositivo" es menor que la de las demás etapas del onboarding. | La tasa de paso es igual en todas las etapas del onboarding; las diferencias observadas se deben al azar. | Identificar la etapa con la menor tasa de paso del onboarding, con un margen de error de ±5 pp, para priorizar las mejoras de diseño. | 70 % de los clientes B2C conectando sus dispositivos en su primera semana de activación. |
-| **Experimento 9 (EC-09 / Q-10) — Abandono en el embudo B2B** | La tasa de paso de la etapa "consulta del catálogo de planes → contratación" es menor que la de las demás etapas del embudo B2B. | La tasa de paso es igual en todas las etapas del embudo B2B; las diferencias observadas se deben al azar. | Identificar la etapa con la menor tasa de paso del embudo B2B, con un margen de error de ±10 pp, para orientar la estrategia de adquisición. | 25 % de los proyectos piloto convertidos en contratos anuales. |
-| **Experimento 10 (EC-10 / Q-07) — Módulos más consultados** | Los módulos de energía y Live Energy registran una frecuencia de uso por usuario activo mayor que la de los módulos de temperatura, agua y estado del sistema. | La frecuencia de uso no difiere entre los módulos del panel; las diferencias observadas se deben al azar. | Ordenar los cinco módulos del panel por frecuencia de uso, con un margen de error de ±5 pp, para priorizar el roadmap del dashboard. | 80 % de los propietarios usando el panel de control unificado como su herramienta principal de control diario. |
-
-En los experimentos Belief-led, si al finalizar cada experimento el valor p de la prueba de diferencia de proporciones resulta menor que α = 0.05, se rechazará la hipótesis nula y se considerará que existe evidencia estadística a favor de H1. En los experimentos exploratorios se aplica una prueba chi-cuadrado con el mismo nivel de significancia para determinar si las etapas o los módulos se diferencian entre sí. En ambos casos, si no se rechaza H0, el resultado se documenta igualmente como aprendizaje, ya que permite descartar o replantear la solución antes de invertir en su desarrollo completo.
-
-<br>
+| Experimento | Hipótesis (H1) | Hipótesis nula (H0) | Criterio de éxito |
+|---|---|---|---|
+| **E-01** Gate 1 (Tier A) | Correr `Risk=A` antes de la suite completa reduce al menos 50 % el tiempo de feedback ante un defecto crítico, sin aumentar más de 10 % el job. | Separar el Gate 1 no reduce el tiempo de feedback de forma relevante frente a correr toda la suite. | Gate 1 ≤ 50 % de la suite completa y job ≤ +10 %. |
+| **E-02** Convergent Testing | Con un gate por capa, cada fallo se atribuye a una sola capa y los fallos de capas bajas se detectan mucho antes que los del E2E. | El paso que falla no permite identificar la capa del defecto y no hay diferencia de tiempo por capa. | ≥ 90 % de fallos atribuidos y capas bajas ≥ 2× más rápidas que el E2E. |
+| **E-03** MySQL 8.0 real | Ejecutar los 22 `*MySqlTests` contra MySQL 8.0 real prueba de verdad unicidad, transacciones y concurrencia, a un costo aceptable. | Ejecutar contra MySQL real no detecta nada distinto de la ejecución sin base. | 22/22 verdes estables con MySQL real y costo razonable. |
+| **E-04** Entrega del frontend | Las optimizaciones bajan el LCP móvil al menos 60 %, suben Performance al menos 25 puntos y bajan los bytes al menos 70 %. | Las optimizaciones no mejoran de forma medible el rendimiento percibido. | LCP móvil ≤ 2.5 s, Performance ≥ 75 y transferencia ≤ 30 % del control. |
+| **E-05** Tests de arquitectura | Toda regresión hacia microservicios o acoplamiento entre módulos hace fallar los tests y bloquea el cambio. | Los tests de arquitectura no detectan las regresiones inyectadas. | 5 de 5 violaciones detectadas. |
+| **E-06** E2E por rol | Exigir un E2E por rol lleva los roles con evidencia de 50 % a 100 %, con la suite estable contra el sistema real. | Exigir un E2E por rol no cambia la cobertura ni la estabilidad. | 100 % de los roles con evidencia, 0 fallos y 0 reintentos. |
+| **E-07** Seguridad en CI | Con los tres jobs de seguridad, llegan 0 secretos verificados y 0 High/Critical a `main`, y todo secreto sembrado se bloquea. | Los jobs de seguridad no bloquean de forma confiable los riesgos sembrados. | 0 verificados, 0 High/Critical sin dueño y 100 % de lo sembrado bloqueado. |
+| **E-08** BDD solo en PR | Correr el BDD solo en `pull_request` acelera los pushes al menos 20 % y mantiene 100 % de las historias verificadas antes de integrar. | Condicionar el BDD no acelera los pushes o pierde la verificación de las historias. | Pushes ≥ 20 % más rápidos y 10 de 10 historias verificadas en el PR. |
+| **E-09** Evidence ledger | Con la disciplina de entrega, el 100 % de los riesgos abiertos tiene dueño y fecha de revisión. | La disciplina no asegura que los riesgos tengan dueño y fecha. | 100 % con dueño y fecha; 6 de 6 contextos con ledger. |
+| **E-10** Capacidad del login | Hasta 50 usuarios concurrentes, el p95 del login se mantiene ≤ 1 000 ms con 0 errores. | El login no sostiene esa latencia a 50 usuarios concurrentes. | p95 ≤ 1 000 ms y 0 errores a 50 concurrentes. |
 
 ### 8.2.2. Domain Business Metrics
 
-Esta sección define las métricas de negocio del dominio de IoBuild que se usarán para evaluar los experimentos. Todas las Experiment Cards (8.1.5) y las medidas de 8.2.3 solo pueden referirse a las métricas aquí definidas: no se admiten métricas ad hoc ni métricas de vanidad. Cada métrica indica su fórmula, la técnica de recolección y la meta, alineada con las hipótesis de 8.2.1 y con las metas del proceso Lean UX (sección 1.2.2). Las líneas base son estimaciones iniciales del equipo y se recalibrarán con los primeros datos reales.
+Cada experimento se relaciona con una métrica del dominio que importa al producto o al equipo, no solo a la herramienta. Las métricas se definen con su fórmula y con la razón por la que importan a IoBuild.
 
-**Métricas principales (una por experimento)**
+| ID | Métrica de dominio | Fórmula | Experimento | Por qué importa a IoBuild |
+|---|---|---|---|---|
+| M-01 | Tiempo de feedback ante un defecto crítico | Segundos desde el inicio del job hasta el fallo del primer gate | E-01, E-02 | Un feedback lento retrasa cada cambio y encarece corregir defectos. |
+| M-02 | Atribución de fallos por capa | Fallos ubicados en una sola capa ÷ fallos totales × 100 | E-02 | Saber dónde mirar reduce el tiempo de diagnóstico del equipo. |
+| M-03 | Defectos detectados solo con el motor real | Tests que fallan con MySQL 8.0 y pasan sin base real | E-03 | Los defectos de persistencia en pagos afectan los ingresos y la confianza del cliente. |
+| M-04 | Rendimiento percibido en móvil | LCP (s), Performance y MB transferidos en login y registro | E-04 | La primera impresión del usuario se forma en la pantalla de acceso. |
+| M-05 | Tasa de detección de violaciones de arquitectura | Violaciones detectadas ÷ violaciones inyectadas × 100 | E-05 | Un monolito que se acopla se vuelve caro de mantener y de evolucionar. |
+| M-06 | Cobertura de roles con evidencia | Roles con camino feliz propio ÷ roles totales × 100 | E-06 | Un rol sin probar (por ejemplo, el constructor) puede romperse sin que nadie lo note. |
+| M-07 | Riesgos de seguridad bloqueados | Secretos sembrados bloqueados ÷ sembrados × 100; vulnerabilidades por severidad | E-07 | Un secreto filtrado o una dependencia vulnerable compromete toda la plataforma. |
+| M-08 | Duración del job en cada push | Segundos promedio del job E2E por push | E-08 | El tiempo del pipeline se paga en cada cambio del equipo. |
+| M-09 | Riesgos con dueño y fecha | Riesgos con dueño y fecha ÷ riesgos abiertos × 100 | E-09 | Un riesgo sin dueño no se resuelve. |
+| M-10 | Capacidad del login | p95 (ms), rps y errores por nivel de concurrencia | E-10 | El login es la puerta de entrada de todos los usuarios del sistema. |
 
-| ID | Métrica | Fórmula | Técnica de recolección | Meta del experimento (línea base → meta) | Meta de negocio (Lean UX) | Experimento |
-|:---:|---|---|---|---|---|:---:|
-| M-01 | Tasa de conversión a pago (30 días) | (Constructores que contratan un plan de pago en sus primeros 30 días) ÷ (Constructores registrados en la cohorte) × 100 | Evento `subscription_purchased` en el bounded context Subscriptions, Plans & Payments y en Google Analytics | 10 % → 18 % | 25 % de proyectos piloto convertidos en contratos | EC-01 |
-| M-02 | Tasa de activación de propietarios (7 días) | (Propietarios nuevos que vinculan ≥ 1 dispositivo en 7 días) ÷ (Propietarios nuevos) × 100 | Evento `device_linked` en Google Analytics y en el bounded context Devices | 45 % → 57 % | 70 % de clientes B2C con dispositivos conectados en su primera semana | EC-02 |
-| M-03 | Tasa de retorno a 7 días (W1) | (Propietarios que inician ≥ 1 sesión entre los días 1 y 7 posteriores a su activación) ÷ (Propietarios activados de la cohorte) × 100 | Evento `session_start` en Google Analytics y Firebase Analytics | 40 % → 48 % | Retención de licencias B2C del 75 % en el primer año | EC-03 |
-| M-04 | Tasa de solicitudes de soporte (14 días) | (Usuarios que abren ≥ 1 solicitud de soporte en sus primeros 14 días) ÷ (Usuarios nuevos de la cohorte) × 100 | Evento `support_ticket_created` en Google Analytics y registro del módulo de Ayuda y Soporte | 20 % → 14 % (−6 pp) | Reducción del 30 % en solicitudes de soporte técnico | EC-04 |
-| M-05 | Tasa de adopción de escenas (30 días) | (Propietarios que activan ≥ 1 escena en sus primeros 30 días) ÷ (Propietarios elegibles de la cohorte) × 100 | Evento `scene_activated` en Google Analytics y Firebase Analytics | 25 % → 37 % | 60 % de propietarios con ≥ 1 escena en el primer mes | EC-05 |
-
-**Métricas secundarias**
-
-| ID | Métrica | Fórmula | Técnica de recolección | Meta | Experimento |
-|:---:|---|---|---|---|:---:|
-| M-06 | Puntuación NPS (día 30) | % de promotores (9–10) − % de detractores (0–6) sobre las respuestas de la encuesta in-app | Evento `nps_survey_answered` | +25 % relativo respecto de la línea base | EC-05 |
-| M-07 | Tiempo hasta la primera vinculación | Mediana de (fecha de `device_linked` − fecha de `sign_up_completed`) en horas | Eventos `sign_up_completed` y `device_linked` | Tendencia decreciente | EC-02 |
-| M-08 | Sesiones por usuario por semana | (Sesiones iniciadas en la semana) ÷ (Usuarios activos en la semana) | Evento `session_start` | Tendencia creciente | EC-03 |
-| M-09 | Propietarios con ≥ 3 alertas en 30 días | (Propietarios con ≥ 3 alertas creadas en 30 días) ÷ (Propietarios con la funcionalidad activada) × 100 | Evento `alert_configured` | ≥ 50 % | EC-03 |
-| M-10 | Tasa de finalización de tareas clave | (Intentos de vincular dispositivo o cambiar de plan completados con éxito) ÷ (Intentos iniciados) × 100 | Eventos `task_started` y `task_completed` | Tendencia creciente | EC-04 |
-| M-11 | Proyectos creados por constructor durante la prueba | (Proyectos creados durante la prueba) ÷ (Constructores en la prueba) | Evento `project_created` | Tendencia creciente | EC-01 |
-| M-12 | Distribución del plan contratado | % de contrataciones por plan (Starter, Professional, Enterprise) | Evento `subscription_purchased` (parámetro `plan_id`) | Informativa (cierra la brecha G-04) | EC-01 |
-| M-24 | Tasa de finalización del asistente | (Propietarios que completan los tres pasos del asistente) ÷ (Propietarios que lo ven) × 100 | Eventos `onboarding_wizard_shown` y `onboarding_wizard_step` | Tendencia creciente | EC-02 |
-| M-25 | Tiempo entre etapas del onboarding | Mediana de horas entre etapas consecutivas | Eventos `funnel_step` | Informativa | Q-06 |
-| M-26 | Duración media por módulo | Promedio de segundos de interacción por módulo | Evento `screen_view` y tiempo de interacción de GA4 / Firebase | Informativa | Q-07 |
-
-**Métricas de protección (guardrails)**
-
-Los guardrails verifican que una variante no mejore la métrica principal a costa de dañar otra parte de la experiencia.
-
-| ID | Métrica | Fórmula | Técnica de recolección | Umbral | Experimento |
-|:---:|---|---|---|---|:---:|
-| M-13 | Tasa de abandono del registro | (Registros iniciados y no completados) ÷ (Registros iniciados) × 100 | Eventos `funnel_step` | No debe empeorar respecto del control | EC-02 |
-| M-14 | Tasa de cancelación en los primeros 60 días | (Suscripciones canceladas en 60 días) ÷ (Suscripciones contratadas) × 100 | Evento `subscription_cancelled` y bounded context Subscriptions, Plans & Payments | No debe superar la del control | EC-01 |
-| M-15 | Ingreso medio por cuenta | (Ingresos por suscripciones del grupo) ÷ (Cuentas de constructor del grupo) | Evento `subscription_purchased` (parámetro `price`) | No debe ser menor que el del control | EC-01 |
-| M-16 | Errores de vinculación en Sentry | (Errores de vinculación registrados en Sentry) ÷ (Intentos de vinculación iniciados) × 100 | Sentry y evento `device_link_started` | No debe superar el del control | EC-02 |
-| M-17 | Tasa de desactivación de notificaciones | (Usuarios que desactivan las notificaciones) ÷ (Usuarios con alertas activadas) × 100 | Evento `notification_permission_changed` | No debe superar la del control | EC-03 |
-| M-18 | Desinstalaciones de la app móvil | (Desinstalaciones en la ventana) ÷ (Usuarios con la app instalada) × 100 | Evento `app_remove` (Firebase Analytics) | No debe superar la del control | EC-03 |
-| M-19 | Tiempo promedio en las pantallas intervenidas | Promedio de segundos de interacción en "Add Device" y "Gestión de Suscripciones" | Evento `screen_view` y tiempo de interacción de GA4 / Firebase | No debe aumentar respecto del control | EC-04 |
-| M-20 | Errores de ejecución de escenas | (Ejecuciones de escena con error) ÷ (Escenas activadas) × 100 | Eventos `scene_execution_failed` y `scene_activated`, y Sentry | No debe superar el del control | EC-05 |
-| M-21 | Dispositivos desvinculados | (Dispositivos desvinculados en la ventana) ÷ (Dispositivos vinculados) × 100 | Evento `device_unlinked` | No debe superar el del control | EC-05 |
-
-**Métricas exploratorias**
-
-Estas métricas no tienen meta ni grupo de control. Su propósito es recopilar conocimiento donde aún no existe una creencia previa (Q-06 y Q-07).
-
-| ID | Métrica | Fórmula | Técnica de recolección | Pregunta |
-|:---:|---|---|---|:---:|
-| M-22 | Tasa de paso entre etapas del onboarding | (Usuarios que completan la etapa *n+1*) ÷ (Usuarios que completan la etapa *n*) × 100, para las etapas registro → perfil → vinculación → primer uso del panel | Eventos `funnel_step` | Q-06 |
-| M-23 | Frecuencia de uso por módulo | (Vistas del módulo) ÷ (Usuarios activos), por segmento y por semana | Evento `screen_view` (con `module_name`) | Q-07 |
+**Métricas secundarias y guardrails.** Además de la métrica principal, cada card vigila efectos no deseados: que el job no crezca más de 10 % (E-01), que ningún flujo se rompa (E-04: unitarios, E2E y BDD en verde), que no aparezcan regresiones al actualizar dependencias (E-07: 79/79 unitarios, E2E 27/27, BDD 32/32) y que no haya errores bajo carga (E-10: 0 errores en 1 300 solicitudes).
 
 ### 8.2.3. Measures
 
-Las Medidas son los criterios elegidos para recopilar la evidencia que responde la pregunta de cada experimento. Se seleccionan solo las necesarias y durante el tiempo justo, para mantener un rastreo eficiente y focalizado. Cada experimento tiene una **medida principal** (decide si se rechaza H0), una o más **medidas secundarias** (aportan contexto) y uno o más **guardrails** (protegen otras partes de la experiencia). Las medidas principales y secundarias coinciden con las de las Experiment Cards de 8.1.5, y todas remiten a las métricas definidas en 8.2.2.
+Las medidas son los datos concretos que se recolectan para responder cada pregunta. Se priorizaron fuentes reproducibles: el historial de GitHub Actions, la salida de las herramientas de prueba y los archivos de evidencia del repositorio.
 
-| Experimento | Medida principal (primary) | Medidas secundarias | Guardrail (protección) | Ventana de medición |
-|---|---|---|---|---|
-| **EC-01 — Prueba gratuita del plan Professional** (Q-03) | M-01 Tasa de conversión a pago | M-12 Plan contratado · M-11 Proyectos creados durante la prueba | M-14 Cancelación en 60 días · M-15 Ingreso medio por cuenta | 30 días desde el registro |
-| **EC-02 — Asistente guiado de vinculación** (Q-01) | M-02 Tasa de activación (7 días) | M-07 Tiempo hasta la primera vinculación · M-24 Finalización del asistente | M-13 Abandono del registro · M-16 Errores de vinculación en Sentry | 7 días desde el registro |
-| **EC-03 — Alertas personalizables** (Q-02) | M-03 Tasa de retorno a 7 días | M-08 Sesiones por usuario por semana · M-09 Propietarios con ≥ 3 alertas | M-17 Desactivación de notificaciones · M-18 Desinstalaciones de la app móvil | 7 días desde la activación |
-| **EC-04 — Ayuda contextual** (Q-05) | M-04 Tasa de solicitudes de soporte | M-10 Finalización de tareas clave | M-19 Tiempo promedio en las pantallas intervenidas | 14 días desde el registro |
-| **EC-05 — Plantillas de escenas** (Q-04) | M-05 Tasa de adopción de escenas | M-06 Puntuación NPS | M-20 Errores de ejecución de escenas · M-21 Dispositivos desvinculados | 30 días desde el registro |
-| **Q-06 — Abandono en el onboarding** (exploratoria) | M-22 Tasa de paso entre etapas | M-25 Tiempo entre etapas | — | Primeros 14 días desde el registro |
-| **Q-07 — Módulos más consultados** (exploratoria) | M-23 Frecuencia de uso por módulo | M-26 Duración media por módulo | — | 30 días de uso |
-
-**Criterios de uso**
-
-- Una medida principal **no se reemplaza** una vez iniciado el experimento. Cambiarla después de ver los datos invalida la prueba de hipótesis.
-- Las medidas secundarias y los guardrails se reportan siempre, aunque la medida principal no muestre diferencia, porque forman parte del aprendizaje.
-- Si un guardrail empeora de forma significativa respecto del control, el experimento se detiene y se documenta el motivo, aun cuando la medida principal mejore.
+| Experimento | Medidas | Fuente |
+|---|---|---|
+| E-01 | Segundos con y sin filtro `Risk=A`; segundos de Gate 1 y Gate 2; paso y segundo de cada fallo | `dotnet test` local (3 + 3 corridas) e historial de GitHub Actions |
+| E-02 | Job y paso de cada fallo; segundos hasta el fallo; fallos por capa | Historial de GitHub Actions (10 ejecuciones fallidas) |
+| E-03 | Tests verdes, tiempo de ejecución, tests que fallan solo con MySQL real y estabilidad entre corridas | `dotnet test` con y sin `IOBUILD_TEST_MYSQL_CONNECTION` contra `mysql:8.0` |
+| E-04 | Performance, LCP (s) y MB transferidos por ruta y perfil | Lighthouse 12.8.2 y `docs/performance/evidence-ledger.md` |
+| E-05 | Violaciones inyectadas frente a detectadas | Proyecto `backend/tests/Architecture` |
+| E-06 | Escenarios verdes, fallidos y omitidos; roles con camino feliz; tiempo de ejecución | Playwright con `CI=true` e historial del CI |
+| E-07 | Secretos verificados y no verificados; vulnerabilidades por severidad; secretos sembrados bloqueados; tiempo de los jobs | TruffleHog, `npm audit`, `dotnet list package --vulnerable` e historial del CI |
+| E-08 | Duración del job E2E por push; escenarios y pasos del BDD; historias cubiertas | Historial del CI y Cucumber (`npm run test:bdd`) |
+| E-09 | Riesgos con dueño, con fecha y contextos con ledger | Script de conteo sobre los 7 ledgers |
+| E-10 | Latencia p50, p95, p99 y máxima; rps; tasa de errores | Script de carga en Node sobre `POST /api/v1/sessions` |
 
 ### 8.2.4. Conditions
 
-Las Condiciones identifican el motivo subyacente de una respuesta. Para las preguntas Belief-led se definen dos estados: la **condición experimental**, que busca evidencia a favor de la hipótesis alternativa (H1), y la **condición de control**, que opera bajo el supuesto de que la hipótesis nula (H0) es correcta. Las condiciones coinciden con las de las Experiment Cards de 8.1.5.
+Las condiciones definen qué se compara en cada experimento: el **grupo experimental** recibe la práctica o el cambio, y el **control** representa la situación sin esa práctica. En los experimentos de ingeniería, el control puede ser una ejecución sin la práctica, un periodo anterior del historial del CI o una línea base sin carga.
 
-| Experimento | Población elegible | Condición experimental | Condición de control | Asignación |
-|---|---|---|---|---|
-| **EC-01 — Prueba gratuita Professional** | Constructores, arquitectos e ingenieros recién registrados. | Acceso al plan Professional durante 14 días sin cobro mediante un banner en Gestión de Suscripciones. | Flujo actual de suscripción (catálogo de planes sin prueba). | Aleatoria 50/50 al registrarse. |
-| **EC-02 — Asistente guiado** | Propietarios nuevos (registrados tras recibir una unidad asignada por un constructor). | Pantalla de tres pasos tras el paso 2 del registro (tipo de dispositivo, nombre y unidad, confirmación). | Flujo actual: acceso directo al panel. | Aleatoria 50/50 al finalizar el registro. |
-| **EC-03 — Alertas personalizables** | Propietarios con ≥ 1 dispositivo vinculado. | Sección de alertas (consumo sobre un umbral y dispositivo desconectado) con notificaciones push. | Sin sección de alertas. | Aleatoria 50/50 tras la primera vinculación. |
-| **EC-04 — Ayuda contextual** | Usuarios nuevos de ambos segmentos. | Tooltips y guía de tres pasos en "Add Device" y "Gestión de Suscripciones", con acceso directo a Ayuda y Soporte. | Interfaz actual, sin ayuda contextual. | Aleatoria 50/50 al registrarse. |
-| **EC-05 — Plantillas de escenas** | Propietarios con ≥ 2 dispositivos vinculados. | Sección "Escenas" con tres plantillas ("Modo noche", "Modo ahorro", "Salir de casa") activables con un toque. | Sección "Escenas" con formulario básico de creación manual. | Aleatoria 50/50 al cumplir el criterio de elegibilidad. |
-
-**Restricciones del producto actual que condicionan los experimentos**
-
-La verificación de la web desplegada (sección 6.3.3) mostró dos reglas que afectan quién puede participar:
-
-- **Registro de propietarios por invitación (regla de diseño del producto).** El constructor asigna primero y el propietario solo puede usar la plataforma después. Un propietario solo puede crear su cuenta si un constructor le asignó antes una unidad a su correo. Por eso, la población de EC-02, EC-03 y EC-05 está formada únicamente por propietarios invitados por un constructor, y el tamaño de muestra depende de cuántos constructores activos asignen unidades.
-- **Suscripción obligatoria para el constructor.** Un constructor sin suscripción activa no puede usar Proyectos ni Clientes, y hoy no existe ninguna prueba gratuita. En EC-01, la condición experimental debe desbloquear esas secciones durante los 14 días de prueba; de lo contrario, el constructor no podría evaluar el producto.
-
-**Condiciones para las preguntas exploratorias**
-
-Las preguntas Q-06 y Q-07 no tienen condición experimental ni de control, ya que no se manipula ninguna variable. Solo se delimita el grupo observado:
-
-| Pregunta | Grupo observado | Período |
+| Experimento | Condición experimental | Condición de control |
 |---|---|---|
-| **Q-06** — ¿En qué paso del onboarding se abandona más? | Propietarios nuevos que inician el registro. | Primeros 14 días desde el registro. |
-| **Q-07** — ¿Qué módulos del panel se consultan más? | Propietarios con ≥ 1 dispositivo vinculado, analizados por segmento. | 30 días de uso. |
+| E-01 | Gate 1 (`Risk=A`) seguido de Gate 2 | Una sola ejecución de la suite sin filtro |
+| E-02 | Pipeline con un gate por capa | Suite agrupada por tecnología, sin indicación de capa |
+| E-03 | 22 tests contra `mysql:8.0` real con el esquema de la API | Los mismos tests sin la variable de conexión |
+| E-04 | Build con gzip, caché, chunks, carga diferida y precarga (DESPUÉS) | Medición ANTES de las optimizaciones (29/09/2026) |
+| E-05 | Repositorio con tests de arquitectura y violaciones inyectadas | Sin tests de arquitectura: las violaciones compilan sin aviso |
+| E-06 | E2E por rol (Builder y Owner) en entorno tipo producción | Login y registro probados solo para Owner |
+| E-07 | Jobs `secret-scan`, `dependency-audit` y `codeql`, y secreto sembrado | Revisión manual ocasional |
+| E-08 | Paso BDD condicionado a `pull_request` | El mismo paso en cada push (periodo anterior al commit `3c7bcfd`) |
+| E-09 | Disciplina de *evidence ledger* en los 6 contextos | Reporte informal de "tests pasan" |
+| E-10 | 10, 50 y 100 usuarios concurrentes | 1 usuario secuencial (línea base sin carga) |
 
 **Reglas de ejecución**
 
-1. **Exclusividad.** Un usuario participa en un solo experimento por flujo a la vez. Siguiendo la regla de no superposición de la sección 8.2.6, no se ejecutan en paralelo los pares EC-02 / EC-04 (ambos actúan sobre la pantalla "Add Device" con usuarios nuevos), EC-01 / EC-04 (ambos modifican Gestión de Suscripciones) ni EC-03 / EC-05 (ambos buscan aumentar el engagement). Los experimentos se organizan en las tres oleadas definidas en esa sección.
-2. **Aleatorización y persistencia.** La asignación es aleatoria y persistente: un usuario mantiene su variante durante todo el experimento, y el evento `experiment_assigned` se registra la primera vez que se evalúa el feature flag del usuario, al asignarle su variante.
-3. **Sin daño al usuario.** Ninguna variante degrada funcionalidades esenciales ni oculta información necesaria. Las notificaciones push se pueden desactivar en cualquier momento (Student Outcome 4).
-4. **Cierre.** Al terminar, el grupo de control puede recibir la variante si H1 no se rechaza, y el resultado se documenta como aprendizaje en cualquier caso.
+1. **Aislamiento.** Todo se ejecutó sin leer `.env` ni `appsettings`; los contenedores y las bases fueron desechables. El stack de Docker se levantó como proyecto aislado (`-p e06cards`) para no tocar contenedores existentes.
+2. **Copias descartables.** Las inyecciones de E-05 y el secreto falso de E-07 se hicieron en copias fuera del repositorio.
+3. **Sin cambios en el sistema durante la medición.** Los cambios (PR 5, 7, 8 y 9) se hicieron después de medir la v1 y se midieron de nuevo como v2.
+4. **Local frente a CI.** Cada resultado indica si proviene de la máquina local o del historial del CI; lo que no corre en el CI cuenta como `skipped`.
 
 ### 8.2.5. Scale Calculations and Decisions
 
-La escala determina cuánta evidencia se necesita para que el resultado de un experimento sea confiable. En IoBuild se define a partir de dos dimensiones:
+A diferencia de un experimento A/B con usuarios, estos experimentos miden un sistema técnico: muchas mediciones son deterministas (una violación se detecta o no) y otras dependen del tiempo de ejecución. Por eso la escala se definió como el **número de corridas, ejecuciones o solicitudes** necesarias para tomar una decisión, y cada card declara sus límites.
 
-- **Certeza:** la probabilidad de error que el equipo está dispuesto a aceptar. Se controla con dos parámetros:
-  - **Nivel de significancia (α):** probabilidad de cometer un **error Tipo I** (falso positivo), es decir, concluir que la solución funciona cuando en realidad no lo hace. Se fija en **α = 5 %**.
-  - **Poder estadístico (1 − β):** probabilidad de detectar un efecto que sí existe, evitando el **error Tipo II** (falso negativo), es decir, descartar una solución que en realidad funciona. Se fija en **80 %** (β = 20 %).
-- **Precisión:** la granularidad del cambio que se quiere detectar, representada por el **Efecto Mínimo Detectable (MDE)**. El MDE no es el efecto que se espera obtener, sino la menor diferencia que tendría valor para el negocio. Una diferencia menor al MDE, aunque exista, no justificaría el costo de construir la funcionalidad completa.
-
-**Criterios para fijar los parámetros**
-
-| Parámetro | Valor | Justificación |
-|---|---|---|
-| α (significancia) | 5 % | Estándar en experimentos de producto. Un falso positivo llevaría a invertir sprints completos en una funcionalidad sin valor real, por lo que no se acepta un α mayor. |
-| 1 − β (poder) | 80 % | Equilibrio entre certeza y tamaño de muestra. Subir el poder a 90 % aumentaría la muestra en ~33 %, algo que el volumen actual de usuarios de IoBuild no puede sostener. |
-| Tipo de prueba | Bilateral | Aunque las hipótesis son direccionales, se usa una prueba de dos colas para detectar también efectos negativos (por ejemplo, que el asistente guiado aumente el abandono) y para mantener un criterio conservador. |
-| MDE | +8 pp a +12 pp (−6 pp en EC-04) | Se fijó en función del valor de negocio de cada métrica: debe ser suficiente para acercarse de forma visible a la meta Lean UX relacionada (sección 8.2.1). |
-| Línea base | Estimación del equipo | Ante la falta de datos históricos, se usan estimaciones basadas en benchmarks de productos SaaS e IoT y en las entrevistas. Se recalibrarán con las dos primeras semanas de datos de Google Analytics y Firebase Analytics. |
-
-**Fórmula utilizada**
-
-Todas las métricas principales son proporciones (usuario convierte / no convierte), por lo que se aplica la fórmula del tamaño de muestra para la diferencia de dos proporciones independientes:
-
-```text
-n por grupo = [ Z(1−α/2) · √(2 · p̄ · (1 − p̄)) + Z(1−β) · √(p1 · (1 − p1) + p2 · (1 − p2)) ]² / (p2 − p1)²
-
-donde:  p1 = línea base (control)      p2 = p1 + MDE (tratamiento)
-        p̄  = (p1 + p2) / 2              Z(1−α/2) = 1.96   Z(1−β) = 0.84
-```
-
-**Cálculo de escala por experimento**
-
-| Experimento | Métrica principal | Línea base (p1) | MDE | Meta (p2) | Cambio relativo | n por grupo | n total |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| EC-01 — Prueba gratuita Professional | Conversión a pago en 30 días | 10 % | +8 pp | 18 % | +80 % | 295 | 590 |
-| EC-02 — Asistente guiado de vinculación | Activación en 7 días | 45 % | +12 pp | 57 % | +26.7 % | 272 | 544 |
-| EC-03 — Alertas personalizables | Retorno a 7 días | 40 % | +8 pp | 48 % | +20 % | 604 | 1 208 |
-| EC-04 — Ayuda contextual | Solicitudes de soporte en 14 días | 20 % | −6 pp | 14 % | −30 % | 615 | 1 230 |
-| EC-05 — Plantillas de escenas | Adopción de escenas en 30 días | 25 % | +12 pp | 37 % | +48 % | 232 | 464 |
-
-**Estimación de duración**
-
-La duración se obtiene dividiendo la muestra total entre el flujo semanal de usuarios elegibles y sumando la ventana de observación de la métrica. Los flujos son supuestos iniciales del equipo, que se reemplazarán por el tráfico real medido.
-
-| Experimento | Población elegible | Flujo semanal estimado | Semanas de captación | Ventana de observación | Duración estimada |
-|---|---|:---:|:---:|:---:|:---:|
-| EC-01 | Constructores recién registrados | ~30 | ~20 | 30 días | ~24 semanas |
-| EC-02 | Propietarios recién registrados | ~120 | ~5 | 7 días | ~6 semanas |
-| EC-03 | Propietarios con ≥ 1 dispositivo vinculado (base actual + nuevos) | ~250 | ~5 | 7 días | ~6 semanas |
-| EC-04 | Usuarios nuevos de ambos segmentos | ~150 | ~8 | 14 días | ~10 semanas |
-| EC-05 | Propietarios con ≥ 2 dispositivos vinculados | ~120 | ~4 | 30 días | ~8 semanas |
+| Experimento | Escala utilizada | Qué permite afirmar | Límite declarado |
+|---|---|---|---|
+| E-01 | 3 + 3 corridas locales; 1 ejecución de referencia en el CI; 10 ejecuciones fallidas; v2: 3 corridas por variante en el CI | Que no hay mejora visible del Gate 1 separado | No basta para afirmar que la v2 empeora |
+| E-02 | 10 ejecuciones fallidas del historial | Que 10 de 10 fallos se ubican en un paso | 6 de 10 son del mismo día y paso; el tiempo humano no se midió |
+| E-03 | 1 ejecución de control y 43 con MySQL real; v2: 25 corridas locales y 30 con 2 núcleos | Estabilidad con base limpia (0 fallos en 30) y corrección de la carrera (30 de 30) | La falla en base reutilizada no se reprodujo |
+| E-04 | 8 auditorías originales y 2 repeticiones | Que los resultados del ledger se reproducen | No son medianas estadísticas |
+| E-05 | 1 corrida base + 5 inyecciones; v2: 6 inyecciones | Detección determinista de cada violación | Solo las violaciones inyectadas |
+| E-06 | 4 ejecuciones completas (32 escenarios cada una) | 0 fallos y 0 reintentos en 4 de 4 corridas | 5 escenarios omitidos por banderas de entorno |
+| E-07 | 1 escaneo del historial (2 420 fragmentos); 1 repositorio sembrado escaneado de 2 formas | Que la configuración actual no bloquea un secreto no verificado | CodeQL no se reprodujo en local |
+| E-08 | 4 + 2 pushes del CI y 1 Pull Request | Ahorro de 42 % por push y ejecución real en un PR | Muestra pequeña de pushes (mismo día) |
+| E-09 | 7 ledgers y 25 riesgos (censo completo) | 100 % con dueño y fecha | No mide si las fechas se cumplieron |
+| E-10 | 1 300 solicitudes en 4 niveles; v2: 200 verificaciones × 3 repeticiones por nivel | Techo de ~40 rps y causa en el hash | Una corrida por nivel en la carga completa; una sola máquina |
 
 **Decisiones de escala**
 
-1. **Se mantienen α = 5 % y poder = 80 % en todos los experimentos.** Si falta tráfico, se ajusta el MDE o la duración, nunca la certeza, para no aumentar el riesgo de tomar decisiones de producto con falsos positivos.
-2. **EC-01 tiene una regla de contingencia.** El segmento B2B es pequeño y la duración estimada supera los cinco meses. Si al cabo de 8 semanas el ritmo de captación proyecta más de 16 semanas, el MDE se elevará a **+10 pp (10 % → 20 %)**, lo que reduce la muestra a **199 constructores por grupo (398 en total)**. Esta decisión es aceptable para el negocio, porque una prueba gratuita que mejore la conversión en menos de 10 pp no compensaría el costo de los 14 días de licencia cedidos.
-3. **No se detienen los experimentos antes de alcanzar la muestra calculada** (*no peeking*). Revisar el valor p cada día y detener la prueba en cuanto sea significativo infla la tasa de falsos positivos. Durante la ejecución solo se monitorean métricas de salud (errores, caídas, quejas) y se detiene el experimento únicamente si alguna de ellas indica daño al usuario.
-4. **Las líneas base se recalibran una sola vez**, con los datos de las dos primeras semanas y antes de que inicie la asignación aleatoria. Si la línea base real difiere en más de 5 pp de la estimada, se recalcula el tamaño de muestra con la misma fórmula.
-5. **La asignación es 50/50.** Maximiza el poder estadístico para un tamaño total dado, y ninguna de las variantes de tratamiento implica un riesgo que justifique exponer a menos usuarios.
+1. **Medir donde corre.** Toda optimización de tiempos se valida en el CI, no solo en local (lección de E-01 v2).
+2. **Repetir para medir estabilidad.** Un resultado intermitente se repite hasta poder separar el ruido del defecto (E-03: 30 ejecuciones en base limpia; 15 y 30 corridas con 2 núcleos para la carrera de pagos).
+3. **Censo cuando es posible.** Si la población es pequeña y completa (25 riesgos en 7 ledgers), se mide toda en lugar de una muestra (E-09).
+4. **Escalonar la carga.** La concurrencia se incrementa por niveles (1, 10, 50 y 100) para ubicar el punto de saturación (E-10).
+5. **Iterar con una v2 cuando el criterio no se cumple.** La v1 queda visible y la v2 se mide con el mismo criterio (E-01, E-03, E-05 y E-10).
 
 ### 8.2.6. Methods Selection
 
-La selección de métodos define **cómo** se responderá cada pregunta. El equipo distingue entre el **objeto de investigación** (la pregunta o la hipótesis que se quiere probar, definida en las secciones 8.1.3 y 8.2.1) y el **método** (la técnica con la que se obtiene la evidencia, por ejemplo una prueba A/B o un análisis de embudo). Una misma pregunta podría responderse con varios métodos; el criterio de elección es el **Simplest Useful Thing**: el método más simple que permite alcanzar la escala calculada en la sección 8.2.5 y cumplir las condiciones definidas para cada experimento, con el menor costo de desarrollo posible.
+Se separó el objeto de investigación (la pregunta) del método (la técnica) y se eligió el método más simple que permite responder la pregunta con datos reproducibles (*Simplest Useful Thing*).
 
-**Métodos considerados**
-
-| Método | Descripción | Cuándo se usa en IoBuild |
-|---|---|---|
-| **Prueba A/B controlada** | Asignación aleatoria de usuarios a una variante de control y una de tratamiento, comparando una métrica principal con una prueba estadística. | Preguntas Belief-led con hipótesis causal y volumen suficiente para alcanzar la muestra. |
-| **Feature flag con Firebase Remote Config** | Mecanismo que activa la variante de tratamiento sin publicar una nueva versión de la app web o móvil. | Soporte técnico de todas las pruebas A/B, para asignar usuarios y revertir el cambio de inmediato si aparece un problema. |
-| **Análisis de embudo (funnel analysis)** | Medición de la proporción de usuarios que avanza entre pasos consecutivos de un flujo, a partir de eventos ya registrados. | Preguntas exploratorias sobre abandono, sin necesidad de construir variantes. |
-| **Analítica descriptiva de uso** | Conteo y frecuencia de eventos por módulo, segmento y periodo. | Preguntas exploratorias sobre qué partes del producto se usan. |
-| **Pruebas de usabilidad moderadas** | Sesiones de 5 a 8 usuarios realizando tareas mientras verbalizan lo que piensan. | Complemento cualitativo para explicar el *por qué* de lo que muestran los datos cuantitativos. |
-
-**Método seleccionado por pregunta**
-
-| Pregunta / Experimento | Método seleccionado | Simplest Useful Thing | Métodos descartados y motivo |
+| Experimento | Método seleccionado | Simplest Useful Thing | Métodos descartados y motivo |
 |---|---|---|---|
-| Q-03 / EC-01 — Prueba gratuita | Prueba A/B con feature flag en el módulo de Gestión de Suscripciones. | Un banner que habilita el plan Professional durante 14 días sin cobro, reutilizando el modelo de planes existente. | *Fake door* (botón "Prueba gratis" sin funcionalidad real): mide intención, pero no conversión a pago, que es lo que se quiere saber. Construir el flujo completo de pruebas de concepto: demasiado costoso antes de validar la hipótesis. |
-| Q-01 / EC-02 — Asistente guiado | Prueba A/B con feature flag al finalizar el registro del propietario. | Una pantalla de tres pasos que reutiliza el modal "Add Device" ya implementado. | Pruebas de usabilidad aisladas: explican la fricción, pero no permiten medir el efecto sobre la tasa de activación con significancia estadística. |
-| Q-02 / EC-03 — Alertas | Prueba A/B con feature flag y notificaciones push mediante Firebase Cloud Messaging. | Dos alertas predefinidas (consumo sobre umbral y dispositivo desconectado), sin motor de reglas. | Motor de reglas configurable: se construirá solo si la hipótesis se confirma. Encuesta de intención de uso: lo que el usuario declara no predice su comportamiento de retorno. |
-| Q-05 / EC-04 — Ayuda contextual | Prueba A/B con feature flag en las pantallas "Add Device" y "Gestión de Suscripciones". | Tooltips y una guía breve de tres pasos, enlazados a la sección de Ayuda y Soporte existente. | Centro de ayuda completo con buscador: alto costo de contenido y desarrollo para una primera validación. |
-| Q-04 / EC-05 — Plantillas de escenas | Prueba A/B con feature flag en el panel del propietario. | Tres plantillas fijas que se activan con un toque sobre los dispositivos ya vinculados. | Editor visual de escenas y rutinas: es la solución final, no la más simple para validar la adopción. |
-| Q-06 — Punto de abandono | Análisis de embudo en Google Analytics / Firebase Analytics, complementado con 5 pruebas de usabilidad moderadas. | Configurar el embudo registro → perfil → vinculación → primer uso del panel con eventos ya instrumentados. | Prueba A/B: no hay una hipótesis previa que comparar; primero se necesita localizar el problema. |
-| Q-07 — Módulos más consultados | Analítica descriptiva de eventos de visualización por módulo y segmento. | Un reporte semanal en Google Analytics con el conteo de vistas por módulo. | Encuestas de preferencia: lo que el usuario declara no siempre coincide con lo que usa. |
-
-**Regla de no superposición de experimentos**
-
-No se ejecutan al mismo tiempo dos o más experimentos sobre el **mismo tema** que puedan exponer a un mismo usuario a ambos, porque sus efectos se mezclarían y no sería posible atribuir el resultado a una sola causa. A partir de las poblaciones y pantallas de cada experimento se identificaron los siguientes conflictos:
-
-| Par de experimentos | Conflicto | Decisión |
-|---|---|---|
-| EC-02 y EC-04 | Ambos actúan sobre usuarios nuevos en la pantalla "Add Device" y ambos buscan facilitar la vinculación del primer dispositivo. | No se ejecutan en paralelo. |
-| EC-01 y EC-04 | Ambos modifican el módulo de Gestión de Suscripciones para constructores nuevos. | No se ejecutan en paralelo. |
-| EC-03 y EC-05 | Ambos buscan aumentar el engagement de propietarios con dispositivos vinculados; las escenas también pueden influir en el retorno semanal. | No se ejecutan en paralelo. |
-| EC-01 y EC-02 | Poblaciones disjuntas (constructores y propietarios) y pantallas distintas. | Pueden ejecutarse en paralelo. |
-| EC-04 y EC-05 | Temas distintos (soporte y personalización) y pantallas distintas. | Pueden ejecutarse en paralelo. |
-
-Con base en esta matriz, los experimentos se organizan en tres oleadas:
-
-| Oleada | Experimentos | Comentario |
-|---|---|---|
-| **Oleada 1** | EC-01 (constructores) + EC-02 (propietarios nuevos) | Atiende las dos preguntas de mayor prioridad del Question Backlog. EC-01 continúa durante las siguientes oleadas por su mayor duración. |
-| **Oleada 2** | EC-03 | Inicia al cerrar EC-02. La asignación se estratifica según el grupo que tuvo cada usuario en EC-02 para neutralizar efectos residuales. |
-| **Oleada 3** | EC-04 + EC-05 | EC-04 inicia solo cuando EC-01 haya terminado, para no compartir la pantalla de suscripciones. |
-
-Las preguntas exploratorias Q-06 y Q-07 se responden con datos pasivos que no alteran la experiencia del usuario, por lo que se analizan de forma continua desde la oleada 1 sin generar conflicto con ninguna prueba A/B.
-
-**Consideraciones éticas**
-
-El principio rector es **no causar daño** a ningún participante, sea del grupo de control o del de tratamiento:
-
-- **El grupo de control nunca recibe menos que el producto actual.** Las variantes solo agregan ayudas o funcionalidades; no se retira nada de lo que los usuarios ya tienen.
-- **No se ocultan alertas críticas de seguridad.** En EC-03 solo se experimenta con alertas de conveniencia (consumo y desconexión). Cualquier alerta asociada a la seguridad física de la vivienda se mostraría a todos los usuarios por igual.
-- **Sin cobros sorpresa.** En EC-01, la prueba gratuita no se convierte automáticamente en un plan de pago: el constructor debe confirmar la contratación de forma explícita al terminar los 14 días.
-- **Transparencia y privacidad.** Los términos de uso y la política de privacidad informan que IoBuild realiza mejoras continuas con datos de uso anonimizados. Los eventos se registran con identificadores seudónimos, sin datos personales, y se tratan conforme a la Ley N.° 29733 de Protección de Datos Personales del Perú.
-- **Reversibilidad.** Gracias a los feature flags, cualquier variante puede apagarse en minutos si las métricas de salud (errores en Sentry, tickets de soporte, desinstalaciones) muestran un deterioro.
+| E-01 | Comparación de tiempos (local + historial del CI) | Correr la suite con y sin filtro `Risk=A` | Inyectar 5 defectos Tier A: se reemplazó por el historial real de fallos |
+| E-02 | Análisis del historial de fallos del CI | Registrar el paso y el tiempo de las 10 ejecuciones fallidas más recientes | Cronometrar el diagnóstico de personas: requiere sesiones con el equipo |
+| E-03 | Ejecución contra el motor real y repetición | Un contenedor desechable `mysql:8.0` | Mantener solo la ejecución sin base: da falsos verdes |
+| E-04 | Auditoría antes/después con Lighthouse | Repetir la auditoría sobre `/iam/login` con el stack desde cero | Medición de campo (RUM): no hay usuarios reales todavía |
+| E-05 | Inyección de fallos (*fault injection*) | Una violación por vez en una copia descartable | Revisión manual del código: no es repetible |
+| E-06 | Reproducción del job E2E en un entorno tipo producción | `docker compose up` + Playwright con `CI=true` | Probar contra el entorno desplegado: introduce datos reales |
+| E-07 | Reproducción de los controles y siembra de un secreto falso | Escanear un repositorio descartable con la configuración del CI | Sembrar en el repositorio real: riesgo de exposición |
+| E-08 | Comparación de periodos del historial del CI | Duraciones del job antes y después de la condición | Experimento con ramas paralelas: el historial ya contenía ambos periodos |
+| E-09 | Conteo automatizado de los ledgers | Un script que lee los 7 ledgers | Revisión manual: propensa a omisiones |
+| E-10 | Prueba de carga escalonada y aislamiento de la causa (v2) | Script en Node con `fetch`; programa aparte con BCrypt | Herramientas de carga externas: no hacían falta para la primera medición |
 
 ### 8.2.7. Data Analytics: Goals, KPIs and Metrics Selection
 
-La preparación analítica asegura que los datos recolectados sirvan para tomar decisiones. Se aplica el principio de **economía en el rastreo de datos**: solo se instrumentan los eventos necesarios para calcular las métricas seleccionadas, y cada métrica debe ser lo bastante sensible para detectar el MDE definido en la sección 8.2.5. Rastrear "todo por si acaso" aumenta el costo de implementación, el ruido en los análisis y la exposición de datos de los usuarios.
+Cada meta de calidad se mide con un KPI que se reporta al equipo y con las métricas de los experimentos que lo alimentan.
 
-La selección sigue una jerarquía de tres niveles, de lo estratégico a lo operativo:
-
-- **Meta (Goal):** el resultado de negocio que se busca, alineado con los Business Outcomes de Lean UX (sección 1.2.2).
-- **KPI:** el indicador que resume el avance hacia esa meta y que se reporta a los stakeholders.
-- **Métrica:** el valor concreto y medible en cada experimento, calculado a partir de eventos específicos y con un periodo de observación definido.
-
-**Metas y KPIs**
-
-| Meta de negocio | KPI | Valor meta Lean UX | Experimentos que aportan |
-|---|---|---|---|
-| **G1 — Aumentar los ingresos B2B** | Tasa de conversión de constructores a suscripción de pago | 25 % de proyectos piloto convertidos en contratos | EC-01 |
-| **G2 — Activar a los propietarios desde el primer día** | Tasa de activación B2C (≥ 1 dispositivo vinculado en la primera semana) | 70 % de clientes B2C conectando dispositivos en su primera semana | EC-02, Q-06 |
-| **G3 — Retener a los propietarios** | Tasa de retención B2C | 75 % de retención de licencias B2C en el primer año | EC-03, EC-05, Q-07 |
-| **G4 — Reducir los costos de soporte** | Tasa de solicitudes de soporte por usuario nuevo | −30 % de solicitudes de soporte técnico | EC-04 |
-| **G5 — Aumentar la satisfacción** | Net Promoter Score (NPS) | +25 % en NPS | EC-05 |
-
-**Selección de métricas por experimento**
-
-Para cada experimento se elige **una sola métrica principal**, que decide el resultado de la hipótesis, acompañada de métricas secundarias, que ayudan a interpretarlo, y de métricas de control (*guardrail*), que vigilan que la variante no cause daño en otra parte del producto.
-
-| Experimento | Métrica principal (decisión) | Fórmula | Métricas secundarias | Métricas guardrail |
+| Meta (Goal) | KPI | Métrica principal (decisión) | Meta del KPI | Experimentos |
 |---|---|---|---|---|
-| EC-01 | Conversión a pago en 30 días | Constructores con `subscription_purchased` en ≤ 30 días / constructores asignados | Plan contratado; proyectos creados durante la prueba | Tasa de cancelación en los primeros 60 días; ingreso medio por cuenta |
-| EC-02 | Activación en 7 días | Propietarios con `device_linked` en ≤ 7 días / propietarios asignados | Tiempo hasta la primera vinculación; tasa de finalización del asistente | Tasa de abandono del registro; errores de vinculación en Sentry |
-| EC-03 | Retorno a 7 días | Propietarios con ≥ 1 `session_start` entre los días 1 y 7 / propietarios asignados | Sesiones por usuario a la semana; alertas configuradas | Tasa de desactivación de notificaciones; desinstalaciones de la app móvil |
-| EC-04 | Solicitudes de soporte en 14 días | Usuarios con ≥ 1 `support_ticket_created` en ≤ 14 días / usuarios asignados | Tasa de finalización de las tareas de vinculación y cambio de plan | Tiempo promedio en las pantallas intervenidas |
-| EC-05 | Adopción de escenas en 30 días | Propietarios con ≥ 1 `scene_activated` en ≤ 30 días / propietarios asignados | NPS al día 30 | Errores de ejecución de escenas; dispositivos desvinculados |
-| Q-06 | Tasa de paso entre etapas del onboarding | Usuarios que completan la etapa n+1 / usuarios que completan la etapa n | Tiempo entre etapas | — |
-| Q-07 | Frecuencia de uso por módulo | Vistas por módulo / usuarios activos, por segmento y por semana | Duración media por módulo | — |
+| **G1 · Feedback rápido y confiable del pipeline** | Tiempo hasta el primer fallo y duración del job por push | M-01, M-02, M-08 | Gate 1 ≤ 50 % de la suite; pushes ≥ 20 % más rápidos | E-01, E-02, E-08 |
+| **G2 · Integridad de los datos** | Defectos de persistencia detectados antes de `main` | M-03 | 22/22 tests de MySQL verdes y estables en el CI | E-03 |
+| **G3 · Rendimiento percibido y capacidad** | LCP móvil y p95 del login | M-04, M-10 | LCP móvil ≤ 2.5 s; p95 ≤ 1 s a 50 concurrentes | E-04, E-10 |
+| **G4 · Integridad arquitectónica** | Violaciones de arquitectura detectadas | M-05 | 100 % de las violaciones inyectadas detectadas | E-05 |
+| **G5 · Cobertura por rol** | Roles con camino feliz propio | M-06 | 100 % de los roles con evidencia | E-06 |
+| **G6 · Seguridad de la cadena de entrega** | Secretos y vulnerabilidades que llegan a `main` | M-07 | 0 verificados, 0 High/Critical y 100 % de lo sembrado bloqueado | E-07 |
+| **G7 · Disciplina de entrega** | Riesgos con dueño y fecha vigente | M-09 | 100 % con dueño y fecha | E-09 |
 
-**Criterios de selección de las métricas**
-
-Las métricas anteriores se eligieron porque cumplen los siguientes criterios:
-
-1. **Sensibilidad:** cada métrica principal responde directamente al cambio introducido. Por ejemplo, en EC-02 se mide la activación en 7 días y no la retención anual, porque el efecto del asistente se manifiesta de inmediato y una métrica tan lejana diluiría la diferencia, que no podría detectarse con la muestra disponible.
-2. **Precisión y ventana fija:** todas las métricas principales son proporciones con un periodo de observación fijo (7, 14 o 30 días desde la asignación). Esto permite comparar grupos de manera justa y aplicar la fórmula de la sección 8.2.5.
-3. **Una métrica de decisión por experimento:** evaluar varias métricas principales a la vez aumenta la probabilidad de encontrar un resultado significativo por azar. Las métricas secundarias solo se usan para interpretar los resultados, no para decidir.
-4. **Accionabilidad:** cada métrica conduce a una decisión clara (escalar la funcionalidad, iterarla o descartarla) y está vinculada a un KPI de negocio.
-5. **Economía de rastreo:** las cinco métricas principales y sus secundarias se calculan con **un conjunto reducido de eventos**, varios de ellos ya disponibles en Google Analytics, Firebase Analytics y en los bounded contexts de la RESTful API (Devices, Subscriptions, Plans & Payments, IAM).
-
-**Eventos mínimos requeridos**
-
-| Evento | Fuente | Métricas que alimenta |
-|---|---|---|
-| `experiment_assigned` (con `experiment_id` y `variant`) | Firebase Remote Config | Denominador de todas las métricas principales |
-| `sign_up_completed` | IAM / Firebase Analytics | Q-06, EC-02, EC-04 |
-| `device_linked` | Devices / Firebase Analytics | EC-02, Q-06 |
-| `session_start` | Firebase Analytics (automático) | EC-03 |
-| `alert_configured`, `alert_received` | Firebase Cloud Messaging / Analytics | EC-03 (secundarias) |
-| `subscription_purchased`, `subscription_cancelled` | Subscriptions, Plans & Payments | EC-01 |
-| `support_ticket_created` | Módulo de Ayuda y Soporte | EC-04 |
-| `scene_activated` | Firebase Analytics | EC-05 |
-| `screen_view` (con `module_name`) | Google Analytics / Firebase Analytics (automático) | Q-06, Q-07 |
-
-Con estos nueve eventos el equipo cubre las preguntas del ciclo de experimentación sin instrumentar interacciones irrelevantes. El detalle de las propiedades de cada evento y su implementación en la aplicación web y móvil se documenta en el Web and Mobile Tracking Plan (sección 8.2.8).
-
+**Principios aplicados:** una sola métrica de decisión por experimento; cada métrica con su fuente reproducible; y separación explícita entre lo medido en local y lo medido en el CI.
 
 ### 8.2.8. Web and Mobile Tracking Plan
 
-El Tracking Plan especifica los eventos que se deben instrumentar para alimentar las métricas de 8.2.2. Conecta las prácticas de monitoreo (sección 7.4) con el análisis de los experimentos. Se instrumenta la aplicación web con **Google Analytics (GA4)**, la aplicación móvil con **Firebase Analytics**, y los eventos de negocio críticos (conversión y vinculación) también se registran en el **backend** para que no dependan del cliente. Se aplica el principio de rastreo eficiente y focalizado: solo se registran los eventos necesarios para las métricas definidas.
+Como los experimentos miden la plataforma de ingeniería, el plan de seguimiento define **qué fuentes registran los datos**, qué se registra en cada una y cómo se consulta. No se instrumentaron eventos nuevos en la aplicación web ni en la móvil: todas las medidas provienen de herramientas que ya forman parte del pipeline o del repositorio.
 
-**Estado actual de la instrumentación**
+| Fuente | Qué registra | Experimentos | Cómo se obtiene |
+|---|---|---|---|
+| **Historial de GitHub Actions** | Duración por job y por paso, paso donde falló cada ejecución, evento (`push` o `pull_request`) e identificador de la ejecución | E-01, E-02, E-06, E-07, E-08 | Pestaña *Actions* del repositorio y su API (120 ejecuciones entre el 05/09/2026 y el 05/10/2026) |
+| **`dotnet test`** | Tests aprobados, fallidos y omitidos, y tiempo total, con filtros por `Risk` y `Layer` | E-01, E-03, E-05 | Ejecución local con `--no-build` y salida del job `build-and-test` |
+| **Playwright y Cucumber** | Escenarios y pasos verdes, fallidos y omitidos, y tiempo de ejecución | E-06, E-08 | `npx playwright test` con `CI=true` y `npm run test:bdd` |
+| **Lighthouse** | Performance, LCP y bytes transferidos por ruta y perfil | E-04 | `docs/performance/evidence-ledger.md` y repetición local |
+| **TruffleHog, `npm audit` y `dotnet list package`** | Secretos verificados y no verificados, y vulnerabilidades por severidad | E-07 | Imagen de TruffleHog fijada por digest; comandos de auditoría |
+| **Evidence ledgers** | Riesgos abiertos, dueño, fecha de revisión y estado de los gates G0–G4 | E-09 | `docs/delivery-discipline.md` y un script de conteo |
+| **Script de carga** | Latencia p50, p95, p99, máxima, rps y errores | E-10 | Script en Node con `fetch` sobre `POST /api/v1/sessions` |
 
-Al revisar el código y el paquete desplegado de la aplicación web (`ccarita-tech.webapp`), no se encontró ningún SDK de analítica (Google Analytics, Firebase, Sentry, PostHog u otro) ni llamadas de seguimiento de eventos. En ejecución solo se detectó el script de Cloudflare Web Analytics, inyectado en el borde, que mide visitas pero no eventos del producto. Los dominios de terceros que se contactan son Google Fonts, el servicio de imágenes del login, Cloudinary (subida de fotos) y Stripe (pagos). Por lo tanto, los eventos de este plan son **eventos por implementar**: deben instrumentarse antes de iniciar cualquiera de los experimentos, y su correcta recepción se verifica con los criterios de calidad que se indican al final de esta sección.
+**Reglas del plan:** (1) cada dato indica su origen (local o CI); (2) los resultados se conservan en la card y en los ledgers del repositorio; (3) los datos de prueba (cuentas, contenedores y bases) se eliminan al terminar.
 
-**Relación con los eventos mínimos de la sección 8.2.7.** Los eventos mínimos de la 8.2.7 (`experiment_assigned`, `sign_up_completed`, `device_linked`, `session_start`, `alert_configured`, `alert_received`, `subscription_purchased`, `subscription_cancelled`, `support_ticket_created`, `scene_activated` y `screen_view`) son la base obligatoria y conservan sus nombres. Los demás eventos de este plan son complementarios: alimentan las métricas secundarias, los guardrails y los embudos de 8.2.2, y se implementan después de los mínimos.
-
-**Parámetros comunes a todos los eventos**
-
-| Parámetro | Descripción |
-|---|---|
-| `user_id` | Identificador seudonimizado del usuario (no se envía correo, nombre ni teléfono). |
-| `role` | `constructor` o `propietario`. |
-| `platform` | `web` o `mobile`. |
-| `app_version` | Versión de la aplicación que emite el evento. |
-| `experiment_id` | Identificador del experimento activo (`EC-01` … `EC-05`), si aplica. |
-| `variant` | `control` o `treatment`, según el feature flag del experimento. Permite segmentar cada métrica por condición. |
-
-**Eventos de adquisición y onboarding**
-
-| Evento | Disparador | Parámetros específicos | Plataforma | Métrica / Experimento |
-|---|---|---|---|---|
-| `sign_up_completed` | Registro completado con éxito. | `method` | Web, Mobile | M-07, M-13 · EC-02, EC-04 |
-| `funnel_step` | Avance o abandono en un paso del flujo registro → perfil → vinculación → primer uso del panel. | `step_name` (`register_account`, `register_profile`, `device_link_started`, `device_linked`, `first_dashboard_view`), `completed` (booleano) | Web, Mobile | M-13, M-22, M-25 · Q-06 |
-| `experiment_assigned` | Se asigna una variante al usuario la primera vez que se evalúa el feature flag del experimento (Firebase Remote Config). | `experiment_id`, `variant` | Web, Mobile | Todos los experimentos |
-| `onboarding_wizard_shown` | Se muestra el asistente guiado tras el registro. | `step_total` | Web | EC-02 |
-| `onboarding_wizard_step` | El usuario completa u omite un paso del asistente. | `step_index`, `action` (`completed`, `skipped`) | Web | EC-02 |
-
-**Eventos de vinculación de dispositivos**
-
-| Evento | Disparador | Parámetros específicos | Plataforma | Métrica / Experimento |
-|---|---|---|---|---|
-| `device_link_started` | El usuario abre el asistente o el modal "Add Device". | `entry_point` (`wizard`, `add_device_modal`, `empty_state`) | Web | M-02, M-10, M-16 · EC-02 |
-| `device_linked` | Un dispositivo se vincula con éxito (también se registra en el backend). | `device_type`, `unit_id`, `source` (`wizard`, `modal`), `hours_since_signup` | Web, Backend | M-02, M-07 · EC-02 |
-| `device_unlinked` | Un dispositivo se desvincula de una unidad. | `device_type`, `unit_id`, `days_since_linked` | Web, Backend | M-21 · EC-05 |
-
-**Eventos de uso del panel y retención**
-
-| Evento | Disparador | Parámetros específicos | Plataforma | Métrica / Experimento |
-|---|---|---|---|---|
-| `session_start` | Inicio de sesión de uso (evento automático de GA4 y Firebase). | `session_id` | Web, Mobile | M-03, M-08 · EC-03 |
-| `screen_view` | El usuario consulta un módulo del panel (evento automático de GA4 y Firebase, enriquecido con `module_name`). | `module_name` (`energy`, `temperature`, `water`, `live_energy`, `system_status`, `units`) | Web, Mobile | M-19, M-23 · EC-04, Q-07 |
-| `alert_settings_opened` | El usuario abre la sección de alertas. | `source` | Web, Mobile | EC-03 |
-| `alert_configured` | El usuario crea una alerta. | `alert_type` (`energy_threshold`, `device_offline`) | Web, Mobile | M-09 · EC-03 |
-| `alert_received` | La aplicación móvil recibe una notificación push (FCM). | `notification_type` | Mobile | EC-03 |
-| `alert_opened` | El usuario abre una notificación de alerta. | `notification_type` | Mobile | EC-03 |
-| `notification_permission_changed` | El usuario concede o revoca el permiso de notificaciones. | `granted` (booleano) | Mobile | M-17 · EC-03 |
-| `app_remove` | La app móvil se desinstala (evento automático de Firebase Analytics en Android). | — | Mobile | M-18 · EC-03 |
-
-**Eventos de suscripción y conversión (segmento constructor)**
-
-| Evento | Disparador | Parámetros específicos | Plataforma | Métrica / Experimento |
-|---|---|---|---|---|
-| `plans_viewed` | El constructor abre Gestión de Suscripciones. | `has_active_plan` (booleano) | Web | M-01 · EC-01 |
-| `free_trial_started` | Se activa la prueba gratuita del plan Professional. | `plan_id`, `trial_days` | Web, Backend | EC-01 |
-| `subscription_purchased` | El constructor contrata un plan de pago (también se registra en el backend). | `plan_id`, `price`, `currency`, `billing_cycle`, `days_since_signup` | Web, Backend | M-01, M-12, M-15 · EC-01 |
-| `subscription_cancelled` | El constructor cancela su suscripción. | `plan_id`, `days_since_purchase` | Web, Backend | M-14 · EC-01 |
-| `project_created` | El constructor crea un proyecto. | `project_id`, `in_trial` (booleano) | Web, Mobile | M-11 · EC-01 |
-
-**Eventos de ayuda y soporte**
-
-| Evento | Disparador | Parámetros específicos | Plataforma | Métrica / Experimento |
-|---|---|---|---|---|
-| `help_tooltip_viewed` | Se muestra un tooltip o la guía contextual. | `screen` (`add_device`, `subscriptions`) | Web | EC-04 |
-| `help_center_opened` | El usuario abre la sección de Ayuda y Soporte. | `origin_screen` | Web, Mobile | EC-04 |
-| `support_ticket_created` | El usuario abre una solicitud de soporte. | `origin_screen`, `category`, `days_since_signup` | Web, Mobile | M-04 · EC-04 |
-| `task_started` | Inicia una tarea clave. | `task` (`link_device`, `change_plan`) | Web | M-10 · EC-04 |
-| `task_completed` | Finaliza una tarea clave. | `task`, `success` (booleano), `duration_s` | Web | M-10 · EC-04 |
-
-**Eventos de escenas y satisfacción**
-
-| Evento | Disparador | Parámetros específicos | Plataforma | Métrica / Experimento |
-|---|---|---|---|---|
-| `scene_template_viewed` | Se muestra la sección "Escenas". | `template_count` | Web, Mobile | EC-05 |
-| `scene_activated` | El usuario activa una escena. | `scene_id` (`night`, `saving`, `away`, `custom`), `source` (`template`, `manual`) | Web, Mobile | M-05 · EC-05 |
-| `scene_execution_failed` | Falla la ejecución de una escena (también se captura en Sentry). | `scene_id`, `error_code` | Web, Mobile | M-20 · EC-05 |
-| `nps_survey_answered` | El usuario responde la encuesta in-app del día 30. | `score` (0–10) | Web, Mobile | M-06 · EC-05 |
-
-**Criterios de calidad del tracking**
-
-- **Validación previa.** Antes de iniciar un experimento se verifica en un entorno de pruebas que cada evento llega con sus parámetros (DebugView de Firebase y GA4 DebugView) y que `variant` se registra en todos los eventos del experimento.
-- **Un evento, una fuente de verdad.** Los eventos de conversión (`device_linked`, `subscription_purchased`) se contrastan contra los registros del backend para detectar pérdidas por bloqueadores o conectividad.
-- **Privacidad.** No se envían datos personales en los parámetros de los eventos. Los experimentos respetan el consentimiento de analítica del usuario, y los datos se usan únicamente para evaluar las hipótesis.
-- **Monitoreo.** Los errores de instrumentación se observan junto con el monitoreo continuo de la sección 7.4 (Sentry y Google Analytics / Firebase Analytics).
 
 ## 8.3. Experimentation
 
-Esta sección traduce el diseño experimental (sección 8.2) en trabajo concreto para el equipo de desarrollo. Cada elemento To-Be representa la versión **Simplest Useful Thing** de la solución definida en las Experiment Cards (sección 8.1.5): lo mínimo que hay que construir para ejecutar el experimento con la escala calculada, no la funcionalidad final.
+Esta sección traduce los resultados de las Experiment Cards (sección 8.1.5) en trabajo concreto para el equipo. Cada decisión de una card se convierte en una historia técnica: las que se adoptaron y ya se fusionaron en el repositorio, y las que quedaron como siguiente paso. El destino de cada historia depende del resultado del experimento:
 
-Todas las historias se implementan detrás de **feature flags** gestionados con Firebase Remote Config. De este modo, la variante de tratamiento solo se muestra al grupo asignado y puede apagarse de inmediato. El destino de cada historia depende del resultado del experimento:
-
-- **Se rechaza H0:** la funcionalidad se libera para todos los usuarios y su versión completa se incorpora al Product Backlog.
-- **No se rechaza H0:** la funcionalidad se retira y el aprendizaje se documenta para replantear la solución.
+- **El criterio se cumple (o se cumple en la v2):** el cambio se adopta, se fusiona en `main` y queda protegido por el CI.
+- **El criterio no se cumple:** el resultado se documenta como aprendizaje, la variante no se adopta y se registra la siguiente pregunta o acción que la evidencia sugiere.
 
 ### 8.3.1. To-Be User Stories
 
-Para agrupar las nuevas historias se agregan cuatro épicas a las definidas en la sección 3.2. Las plantillas de escenas se asocian a la épica existente EP04 (Personalización de espacios inteligentes).
+Para agrupar las nuevas historias se agrega la épica EP12 a las definidas en la sección 3.2. Las historias técnicas se identifican a partir de TS06, continuando la numeración de las Technical Stories (TS01–TS05) de la sección 3.2. En cada historia se indica el experimento al que da soporte y, si ya se implementó, el Pull Request que la evidencia.
 
 | Epic ID | Título | Descripción |
 |---|---|---|
-| EP12 | Experimentación y analítica de producto | Como equipo de producto, queremos asignar variantes y medir el comportamiento de los usuarios, para tomar decisiones basadas en evidencia. |
-| EP13 | Onboarding y autoservicio | Como usuario nuevo, quiero que la plataforma me guíe en mis primeros pasos, para obtener valor sin depender del soporte técnico. |
-| EP14 | Alertas y notificaciones | Como propietario, quiero recibir alertas sobre el consumo y el estado de mis dispositivos, para reaccionar a tiempo sin revisar el panel constantemente. |
-| EP15 | Suscripciones y prueba gratuita | Como constructor, quiero probar las funcionalidades avanzadas antes de pagar, para decidir con confianza qué plan contratar. |
-
-Las historias se identifican a partir de US11 y TS06, continuando la numeración de las User Stories (US01–US10) y Technical Stories (TS01–TS05) definidas en la sección 3.2. En cada historia se indica el experimento al que da soporte.
-
-#### User Stories
-
-<table>
-    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>US11</td><td>constructor</td><td>Alta</td><td>EP15</td></tr>
-    <tr><th>Title</th><td colspan="3">Activar prueba gratuita del plan Professional</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-01 (Q-03) — grupo de tratamiento</td></tr>
-    <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como constructor recién registrado, quiero activar una prueba gratuita de 14 días del plan Professional, para evaluar sus funcionalidades antes de contratar una suscripción de pago.</td></tr>
-    <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Visualiza el banner de prueba</strong><br>Dado que el constructor pertenece al grupo de tratamiento de EC-01 y no tiene una suscripción de pago,<br>Cuando ingresa al módulo de Gestión de Suscripciones,<br>Entonces verá un banner que ofrece 14 días gratis del plan Professional.<br><br><strong>Escenario 2: Activa la prueba</strong><br>Dado que el constructor visualiza el banner de prueba gratuita,<br>Cuando presiona "Activar prueba gratuita",<br>Entonces el plan Professional se habilita sin solicitar datos de pago y se muestra la fecha de vencimiento de la prueba.<br><br><strong>Escenario 3: Usuario del grupo de control</strong><br>Dado que el constructor pertenece al grupo de control de EC-01,<br>Cuando ingresa al módulo de Gestión de Suscripciones,<br>Entonces verá el catálogo de planes actual sin el banner de prueba.</td></tr>
-</table>
-
----
-
-<table>
-    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>US12</td><td>constructor</td><td>Alta</td><td>EP15</td></tr>
-    <tr><th>Title</th><td colspan="3">Recibir aviso de fin de prueba y confirmar contratación</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-01 (Q-03) — grupo de tratamiento</td></tr>
-    <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como constructor con una prueba gratuita activa, quiero recibir un aviso antes de que termine la prueba y confirmar explícitamente si deseo contratar un plan, para evitar cobros que no autoricé.</td></tr>
-    <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Aviso previo al vencimiento</strong><br>Dado que al constructor le quedan 3 días de prueba gratuita,<br>Cuando inicia sesión en la plataforma,<br>Entonces verá un aviso con los días restantes y un acceso directo para elegir un plan.<br><br><strong>Escenario 2: Fin de la prueba sin confirmación</strong><br>Dado que la prueba gratuita del constructor llegó al día 14,<br>Cuando el constructor no ha confirmado la contratación de un plan,<br>Entonces su cuenta vuelve a su estado anterior sin realizar ningún cobro y sus proyectos se conservan.<br><br><strong>Escenario 3: Confirma la contratación</strong><br>Dado que el constructor está en el periodo de prueba o acaba de terminarlo,<br>Cuando selecciona un plan y confirma el pago,<br>Entonces la suscripción se activa y se registra el evento subscription_purchased.</td></tr>
-</table>
-
----
-
-<table>
-    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>US13</td><td>propietario</td><td>Alta</td><td>EP13</td></tr>
-    <tr><th>Title</th><td colspan="3">Vincular el primer dispositivo con un asistente guiado</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-02 (Q-01) — grupo de tratamiento</td></tr>
-    <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como propietario recién registrado, quiero que un asistente me guíe paso a paso en la vinculación de mi primer dispositivo, para empezar a usar el panel de control sin conocimientos técnicos.</td></tr>
-    <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Inicio del asistente</strong><br>Dado que el propietario pertenece al grupo de tratamiento de EC-02,<br>Cuando finaliza el paso 2 del registro,<br>Entonces verá un asistente de tres pasos: elegir tipo de dispositivo, asignar nombre y unidad, y confirmar la conexión.<br><br><strong>Escenario 2: Vinculación exitosa</strong><br>Dado que el propietario completó los tres pasos del asistente,<br>Cuando el dispositivo responde a la conexión,<br>Entonces se muestra un mensaje de éxito, se registra el evento device_linked y se redirige al panel con el dispositivo visible.<br><br><strong>Escenario 3: Error de conexión</strong><br>Dado que el propietario está en el paso de confirmación,<br>Cuando el dispositivo no responde,<br>Entonces se muestra un mensaje con posibles causas y la opción de reintentar sin perder los datos ingresados.</td></tr>
-</table>
-
----
-
-<table>
-    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>US14</td><td>propietario</td><td>Media</td><td>EP13</td></tr>
-    <tr><th>Title</th><td colspan="3">Omitir y retomar el asistente de vinculación</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-02 (Q-01) — grupo de tratamiento</td></tr>
-    <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como propietario, quiero poder omitir el asistente de vinculación y retomarlo después, para configurar mis dispositivos cuando tenga tiempo.</td></tr>
-    <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Omite el asistente</strong><br>Dado que el propietario visualiza el asistente de vinculación,<br>Cuando presiona "Hacerlo más tarde",<br>Entonces accede al panel de control y se registra el evento wizard_skipped.<br><br><strong>Escenario 2: Retoma el asistente</strong><br>Dado que el propietario omitió el asistente y no tiene dispositivos vinculados,<br>Cuando ingresa al panel de control,<br>Entonces verá una tarjeta "Vincula tu primer dispositivo" que abre nuevamente el asistente.</td></tr>
-</table>
-
----
-
-<table>
-    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>US15</td><td>propietario</td><td>Alta</td><td>EP14</td></tr>
-    <tr><th>Title</th><td colspan="3">Configurar alertas predefinidas</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-03 (Q-02) — grupo de tratamiento</td></tr>
-    <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como propietario, quiero activar alertas de consumo energético elevado y de dispositivo desconectado, para enterarme de situaciones relevantes en mi vivienda sin revisar el panel constantemente.</td></tr>
-    <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Visualiza la sección de alertas</strong><br>Dado que el propietario pertenece al grupo de tratamiento de EC-03 y tiene al menos un dispositivo vinculado,<br>Cuando ingresa a la sección Alertas,<br>Entonces verá dos alertas disponibles: consumo sobre umbral y dispositivo desconectado.<br><br><strong>Escenario 2: Configura el umbral de consumo</strong><br>Dado que el propietario activa la alerta de consumo,<br>Cuando ingresa un umbral en kWh y guarda,<br>Entonces la alerta queda activa con el umbral indicado y se registra el evento alert_configured.<br><br><strong>Escenario 3: Umbral inválido</strong><br>Dado que el propietario configura la alerta de consumo,<br>Cuando ingresa un valor vacío, negativo o no numérico,<br>Entonces se muestra un mensaje de validación y la alerta no se guarda.</td></tr>
-</table>
-
----
-
-<table>
-    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>US16</td><td>propietario</td><td>Alta</td><td>EP14</td></tr>
-    <tr><th>Title</th><td colspan="3">Recibir notificaciones push de alertas</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-03 (Q-02) — grupo de tratamiento</td></tr>
-    <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como propietario, quiero recibir una notificación push cuando se cumpla una de mis alertas, para reaccionar a tiempo ante un consumo elevado o un dispositivo desconectado.</td></tr>
-    <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Se supera el umbral</strong><br>Dado que el propietario tiene activa la alerta de consumo,<br>Cuando el consumo registrado supera el umbral configurado,<br>Entonces recibe una notificación push con el valor alcanzado y se registra el evento alert_received.<br><br><strong>Escenario 2: Abre la notificación</strong><br>Dado que el propietario recibió una notificación de alerta,<br>Cuando toca la notificación,<br>Entonces la aplicación abre el detalle del dispositivo o del consumo correspondiente.<br><br><strong>Escenario 3: Desactiva las notificaciones</strong><br>Dado que el propietario no desea recibir más alertas,<br>Cuando desactiva las notificaciones desde la sección Alertas,<br>Entonces deja de recibir notificaciones push y se registra el cambio como métrica guardrail.</td></tr>
-</table>
-
----
-
-<table>
-    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>US17</td><td>usuario</td><td>Media</td><td>EP13</td></tr>
-    <tr><th>Title</th><td colspan="3">Consultar ayuda contextual en pantallas complejas</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-04 (Q-05) — grupo de tratamiento</td></tr>
-    <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como usuario nuevo, quiero ver tooltips y una guía breve en las pantallas de vinculación de dispositivos y de suscripciones, para completar esas tareas sin abrir una solicitud de soporte.</td></tr>
-    <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Guía en el primer ingreso</strong><br>Dado que el usuario pertenece al grupo de tratamiento de EC-04,<br>Cuando ingresa por primera vez a "Add Device" o a "Gestión de Suscripciones",<br>Entonces verá una guía breve de tres pasos que puede cerrar en cualquier momento.<br><br><strong>Escenario 2: Consulta un tooltip</strong><br>Dado que el usuario está en una de las pantallas intervenidas,<br>Cuando pasa el cursor o toca el ícono de ayuda junto a un campo,<br>Entonces verá una explicación corta del campo y un enlace a la sección de Ayuda y Soporte.<br><br><strong>Escenario 3: Usuario del grupo de control</strong><br>Dado que el usuario pertenece al grupo de control de EC-04,<br>Cuando ingresa a las mismas pantallas,<br>Entonces verá la interfaz actual sin tooltips ni guía.</td></tr>
-</table>
-
----
-
-<table>
-    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>US18</td><td>propietario</td><td>Media</td><td>EP04</td></tr>
-    <tr><th>Title</th><td colspan="3">Activar una plantilla de escena predefinida</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-05 (Q-04) — grupo de tratamiento</td></tr>
-    <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como propietario, quiero activar con un solo toque escenas predefinidas como "Modo noche", "Modo ahorro" o "Salir de casa", para ajustar varios dispositivos a la vez sin configurarlos uno por uno.</td></tr>
-    <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Visualiza las plantillas</strong><br>Dado que el propietario pertenece al grupo de tratamiento de EC-05 y tiene al menos dos dispositivos vinculados,<br>Cuando ingresa a la sección Escenas,<br>Entonces verá las tres plantillas disponibles con la lista de dispositivos que modifica cada una.<br><br><strong>Escenario 2: Activa una escena</strong><br>Dado que el propietario visualiza las plantillas,<br>Cuando toca una de ellas,<br>Entonces los dispositivos asociados cambian a su estado predefinido y se registra el evento scene_activated.<br><br><strong>Escenario 3: Falla un dispositivo</strong><br>Dado que el propietario activó una escena,<br>Cuando uno de los dispositivos no responde,<br>Entonces se muestra cuál dispositivo no pudo ajustarse y el resto de la escena se aplica normalmente.</td></tr>
-</table>
-
----
-
-<table>
-    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>US19</td><td>propietario</td><td>Baja</td><td>EP12</td></tr>
-    <tr><th>Title</th><td colspan="3">Responder una encuesta NPS dentro de la aplicación</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-05 (Q-04) — métrica secundaria</td></tr>
-    <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como propietario, quiero responder una encuesta breve sobre mi probabilidad de recomendar IoBuild, para compartir mi nivel de satisfacción con la plataforma.</td></tr>
-    <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Se muestra la encuesta</strong><br>Dado que el propietario cumple 30 días desde su asignación al experimento,<br>Cuando inicia sesión,<br>Entonces verá una encuesta de una pregunta con una escala de 0 a 10 y un campo opcional de comentario.<br><br><strong>Escenario 2: Responde u omite</strong><br>Dado que el propietario visualiza la encuesta,<br>Cuando envía su respuesta o la cierra,<br>Entonces la encuesta no vuelve a mostrarse en ese ciclo y, si respondió, se registra la puntuación.</td></tr>
-</table>
-
----
-
-<table>
-    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>US20</td><td>miembro del equipo de producto</td><td>Media</td><td>EP12</td></tr>
-    <tr><th>Title</th><td colspan="3">Consultar el panel de resultados de experimentos</td></tr>
-    <tr><th>Experiment</th><td colspan="3">Todos los experimentos; Q-06 y Q-07</td></tr>
-    <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como miembro del equipo de producto, quiero consultar en un panel el avance y las métricas de cada experimento, junto con el embudo de onboarding y el uso por módulo, para decidir con evidencia cuándo cerrar un experimento y qué hacer con su resultado.</td></tr>
-    <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Consulta el avance de un experimento</strong><br>Dado que existe un experimento en ejecución,<br>Cuando el miembro del equipo abre el panel de resultados,<br>Entonces verá el tamaño de muestra alcanzado frente al requerido, la métrica principal por variante y las métricas guardrail.<br><br><strong>Escenario 2: Consulta el embudo de onboarding</strong><br>Dado que existen eventos de registro, perfil, vinculación y primer uso del panel,<br>Cuando selecciona el reporte de embudo,<br>Entonces verá la tasa de paso entre etapas para cada segmento.<br><br><strong>Escenario 3: Muestra incompleta</strong><br>Dado que el experimento aún no alcanza la muestra calculada,<br>Cuando el miembro del equipo consulta el resultado,<br>Entonces el panel indica que el resultado aún no es concluyente y no muestra el valor p.</td></tr>
-</table>
-
----
+| EP12 | Calidad y entrega basada en evidencia | Como equipo de desarrollo, queremos medir nuestras prácticas de calidad, seguridad y rendimiento con experimentos, para adoptar solo los cambios que demuestran su valor con datos. |
 
 #### Technical Stories
 
 <table>
     <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>TS06</td><td>desarrollador</td><td>Alta</td><td>EP12</td></tr>
-    <tr><th>Title</th><td colspan="3">Asignar variantes de experimento con feature flags</td></tr>
-    <tr><th>Experiment</th><td colspan="3">Todos los experimentos</td></tr>
+    <tr><td>TS06</td><td>equipo de desarrollo</td><td>Alta</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Documentar las Experiment Cards con resultados medidos</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-01 a E-10 · PR 4, PR 10 y PR 11 (fusionados)</td></tr>
     <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como desarrollador, quiero asignar a cada usuario elegible una variante (control o tratamiento) mediante Firebase Remote Config, para ejecutar las pruebas A/B de forma aleatoria, estable y reversible.</td></tr>
+    <tr><td colspan="4">Como equipo, queremos registrar cada experimento con su pregunta, hipótesis, control, métricas, criterio de éxito, resultados, decisión e insights, para que cualquier decisión técnica pueda rastrearse hasta su evidencia.</td></tr>
     <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Asignación aleatoria</strong><br>Dado que un usuario cumple los criterios de elegibilidad de un experimento activo,<br>Cuando se evalúa el feature flag por primera vez,<br>Entonces se le asigna una variante con probabilidad 50/50 y se registra el evento experiment_assigned con experiment_id y variant.<br><br><strong>Escenario 2: Asignación estable</strong><br>Dado que un usuario ya tiene una variante asignada,<br>Cuando vuelve a iniciar sesión desde la web o la app móvil,<br>Entonces recibe la misma variante que se le asignó la primera vez.<br><br><strong>Escenario 3: Exclusión entre experimentos</strong><br>Dado que un usuario está asignado a un experimento incompatible según la matriz de la sección 8.2.6,<br>Cuando se evalúa su elegibilidad para otro experimento,<br>Entonces no se le asigna al segundo experimento.<br><br><strong>Escenario 4: Apagado de emergencia</strong><br>Dado que el equipo desactiva el flag de un experimento,<br>Cuando un usuario del grupo de tratamiento abre la aplicación,<br>Entonces verá la experiencia de control sin necesidad de publicar una nueva versión.</td></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Card completa</strong><br>Dado que un experimento terminó,<br>Cuando se registra su card,<br>Entonces incluye el origen de cada dato (local o CI), el criterio de éxito, si se cumplió y la decisión tomada.<br><strong>Escenario 2: Iteración</strong><br>Dado que una card se iteró,<br>Cuando se registra la v2,<br>Entonces la v1 permanece visible y la v2 justifica su cambio con datos.</td></tr>
 </table>
 
 ---
@@ -4974,57 +4585,198 @@ Las historias se identifican a partir de US11 y TS06, continuando la numeración
 <table>
     <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
     <tr><td>TS07</td><td>desarrollador</td><td>Alta</td><td>EP12</td></tr>
-    <tr><th>Title</th><td colspan="3">Registrar los eventos mínimos de experimentación</td></tr>
-    <tr><th>Experiment</th><td colspan="3">Todos los experimentos</td></tr>
+    <tr><th>Title</th><td colspan="3">Eliminar las vulnerabilidades de las dependencias del frontend</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-07 · PR 5 (fusionado)</td></tr>
     <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como desarrollador, quiero enviar a Google Analytics y Firebase Analytics los eventos definidos en la sección 8.2.7, para calcular las métricas principales, secundarias y guardrail de cada experimento.</td></tr>
+    <tr><td colspan="4">Como desarrollador, quiero actualizar las dependencias compatibles del frontend, para que el gate de <code>npm audit</code> vuelva a verde sin introducir regresiones.</td></tr>
     <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Envío de evento</strong><br>Dado que ocurre una acción instrumentada (por ejemplo, device_linked o subscription_purchased),<br>Cuando la acción se completa con éxito,<br>Entonces se envía el evento con un identificador seudónimo del usuario, el rol, la plataforma y la variante asignada.<br><br><strong>Escenario 2: Sin datos personales</strong><br>Dado que se construye el payload de un evento,<br>Cuando se revisan sus propiedades,<br>Entonces el evento no contiene nombre, correo, teléfono ni dirección del usuario.</td></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Auditoría limpia</strong><br>Dado que <code>npm audit</code> reporta vulnerabilidades críticas o altas,<br>Cuando se aplican las actualizaciones compatibles,<br>Entonces la auditoría reporta 0 vulnerabilidades.<br><strong>Escenario 2: Sin regresiones</strong><br>Dado que las dependencias se actualizaron,<br>Cuando se ejecutan las suites,<br>Entonces pasan los tests unitarios (79/79), el E2E (27/27) y el BDD (32/32).</td></tr>
 </table>
 
 ---
 
 <table>
     <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>TS08</td><td>desarrollador</td><td>Alta</td><td>EP15</td></tr>
-    <tr><th>Title</th><td colspan="3">Gestionar el ciclo de vida de la prueba gratuita</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-01 (Q-03)</td></tr>
+    <tr><td>TS08</td><td>desarrollador</td><td>Alta</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Ejecutar las pruebas de persistencia contra MySQL 8.0 real en el CI</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-03 v2 · PR 8 (fusionado)</td></tr>
     <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como desarrollador, quiero exponer en el bounded context Subscriptions, Plans & Payments un endpoint para iniciar una prueba gratuita y un proceso que la finalice automáticamente, para soportar el flujo de prueba sin cobros automáticos.</td></tr>
+    <tr><td colspan="4">Como desarrollador, quiero que el job <code>build-and-test</code> levante un servicio <code>mysql:8.0</code> y defina <code>IOBUILD_TEST_MYSQL_CONNECTION</code>, para que los 22 tests de persistencia prueben de verdad la base de datos.</td></tr>
     <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Inicia la prueba</strong><br>Dado que se recibe una solicitud POST de inicio de prueba de un constructor elegible sin pruebas previas,<br>Cuando la API procesa la solicitud,<br>Entonces responde con 201 Created y una suscripción en estado TRIAL con fecha de vencimiento a 14 días.<br><br><strong>Escenario 2: Prueba duplicada</strong><br>Dado que el constructor ya utilizó una prueba gratuita,<br>Cuando se recibe una nueva solicitud de inicio,<br>Entonces la API responde con 409 Conflict.<br><br><strong>Escenario 3: Vencimiento</strong><br>Dado que una suscripción en estado TRIAL alcanza su fecha de vencimiento sin confirmación de pago,<br>Cuando se ejecuta el proceso programado diario,<br>Entonces la suscripción pasa a estado EXPIRED sin generar ningún cargo.</td></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Esquema como en producción</strong><br>Dado que el job inicia el servicio MySQL,<br>Cuando arranca la suite,<br>Entonces el esquema se crea una sola vez por el mismo camino que la API (<code>EfMigrationRunner</code> + <code>DataSeeder</code>).<br><strong>Escenario 2: Pruebas reales</strong><br>Dado que la variable de conexión está definida,<br>Cuando se ejecutan los 22 <code>*MySqlTests</code>,<br>Entonces corren contra MySQL y no terminan en verde sin tocar la base.</td></tr>
 </table>
 
 ---
 
 <table>
     <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>TS09</td><td>desarrollador</td><td>Alta</td><td>EP14</td></tr>
-    <tr><th>Title</th><td colspan="3">Evaluar alertas y enviar notificaciones push</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-03 (Q-02)</td></tr>
+    <tr><td>TS09</td><td>desarrollador</td><td>Alta</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Serializar la confirmación de pagos por constructor</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-03 v2 · PR 9 (fusionado)</td></tr>
     <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como desarrollador, quiero evaluar periódicamente las alertas configuradas contra la telemetría de los dispositivos y enviar notificaciones mediante Firebase Cloud Messaging, para entregar las alertas a los propietarios del grupo de tratamiento.</td></tr>
+    <tr><td colspan="4">Como constructor que paga una suscripción, quiero que las confirmaciones simultáneas de un mismo pago dejen exactamente una suscripción activa, para no quedarme sin servicio aunque el pago se haya procesado.</td></tr>
     <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Condición cumplida</strong><br>Dado que un propietario tiene una alerta activa,<br>Cuando la telemetría cumple la condición de la alerta (consumo sobre umbral o dispositivo sin señal por más de 10 minutos),<br>Entonces se envía una notificación push al token FCM registrado del usuario.<br><br><strong>Escenario 2: Evita notificaciones repetidas</strong><br>Dado que ya se envió una notificación por la misma condición,<br>Cuando la condición se mantiene en las siguientes evaluaciones,<br>Entonces no se envía otra notificación hasta que la condición se normalice y vuelva a cumplirse.</td></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Confirmaciones concurrentes</strong><br>Dado que el webhook y la redirección confirman la misma sesión de pago a la vez,<br>Cuando llegan 6 confirmaciones simultáneas,<br>Entonces queda una sola suscripción activa.<br><strong>Escenario 2: Estabilidad</strong><br>Dado que la prueba <code>Concurrent_confirms_of_one_session_leave_a_single_active</code> se ejecuta con 2 núcleos,<br>Cuando se repite 30 veces,<br>Entonces pasa 30 de 30.</td></tr>
 </table>
 
 ---
 
 <table>
     <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
-    <tr><td>TS10</td><td>desarrollador</td><td>Media</td><td>EP04</td></tr>
-    <tr><th>Title</th><td colspan="3">Ejecutar plantillas de escenas sobre los dispositivos</td></tr>
-    <tr><th>Experiment</th><td colspan="3">EC-05 (Q-04)</td></tr>
+    <tr><td>TS10</td><td>desarrollador</td><td>Alta</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Prohibir nuevas dependencias entre módulos de negocio</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-05 v2 · PR 7 (fusionado)</td></tr>
     <tr><th colspan="4">Description</th></tr>
-    <tr><td colspan="4">Como desarrollador, quiero exponer en el bounded context Devices un endpoint que aplique una plantilla de escena sobre los dispositivos vinculados de un propietario, para soportar la activación de escenas con un solo toque.</td></tr>
+    <tr><td colspan="4">Como desarrollador, quiero una prueba de arquitectura que impida que un módulo de negocio referencie el namespace de otro, para que el monolito no se acople más de lo que ya está.</td></tr>
     <tr><th colspan="4">Acceptance Criteria</th></tr>
-    <tr><td colspan="4"><strong>Escenario 1: Aplica la escena</strong><br>Dado que se recibe una solicitud POST de activación de escena con un templateId válido,<br>Cuando la API aplica el estado predefinido a los dispositivos compatibles del propietario,<br>Entonces responde con 200 OK y el resultado por dispositivo (aplicado o fallido).<br><br><strong>Escenario 2: Plantilla inexistente</strong><br>Dado que se recibe una solicitud con un templateId que no existe,<br>Cuando la API valida la solicitud,<br>Entonces responde con 404 Not Found.</td></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Acoplamiento nuevo</strong><br>Dado que una clase de un módulo referencia a otro módulo,<br>Cuando se ejecutan los tests de arquitectura,<br>Entonces <code>ModuleDependencyTests</code> falla y bloquea el cambio.<br><strong>Escenario 2: Deuda existente (ratchet)</strong><br>Dado que existen 7 referencias previas registradas como deuda,<br>Cuando se corrige una de ellas,<br>Entonces se retira de la lista, que solo puede achicarse.</td></tr>
 </table>
 
+---
 
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>TS11</td><td>desarrollador</td><td>Media</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Probar la separación del Gate 1 en tests Tier A sin API</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-01 v2 · PR 6 (cerrado sin fusionar)</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como desarrollador, quiero medir en el CI una variante del Gate 1 que excluya los tests de API (<code>Risk=A&amp;Layer!=Api</code>), para saber si acelera la retroalimentación antes de adoptarla.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Medición en el CI</strong><br>Dado que la variante corre 3 veces en el CI junto al Gate 1 original,<br>Cuando se comparan los tiempos de Gate 1 + Gate 2,<br>Entonces la variante solo se adopta si mejora el tiempo total en el CI.<br><em>Resultado: 43 s contra 44.6 s, sin mejora; la variante no se adoptó.</em></td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>TS12</td><td>desarrollador</td><td>Media</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Estabilizar el E2E: eliminar una carga duplicada del dashboard y usar correos de prueba únicos</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-06 · PR 17 (fusionado)</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como desarrollador, quiero que el E2E no dependa de una carga del dashboard que compite con otra ni de correos de prueba repetidos, para mantener la regla de 0 fallos y 0 reintentos.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Ejecuciones repetidas</strong><br>Dado que el E2E se ejecuta varias veces seguidas,<br>Cuando cada escenario registra un usuario,<br>Entonces cada correo de prueba es único y ningún escenario falla por datos de una corrida anterior.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>TS13</td><td>desarrollador</td><td>Alta</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Programar una auditoría semanal de dependencias</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-07 · pendiente</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como equipo, queremos ejecutar <code>npm audit</code> y <code>dotnet list package --vulnerable</code> de forma programada, para detectar advisories nuevos aunque no haya pushes.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Advisory nuevo</strong><br>Dado que aparece una vulnerabilidad crítica en una dependencia sin cambios de código,<br>Cuando corre la auditoría programada,<br>Entonces el workflow falla y notifica al equipo.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>TS14</td><td>equipo de desarrollo</td><td>Alta</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Definir la política de secretos no verificados</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-07 · pendiente</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como equipo, queremos decidir si el escaneo de secretos también debe fallar con secretos no verificados, para cerrar el caso en que un secreto real que no puede verificarse pasa sin aviso.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Secreto sembrado</strong><br>Dado que se siembra un secreto falso con forma de token en un repositorio descartable,<br>Cuando se escanea con la política acordada,<br>Entonces el resultado (bloqueado o permitido) coincide con la decisión documentada y se registra la tasa de falsos positivos.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>TS15</td><td>desarrollador</td><td>Alta</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Reducir el JavaScript inicial de PrimeVue y volver a medir el LCP móvil</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-04 · pendiente</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como usuario móvil, quiero que la pantalla de acceso cargue más rápido, para empezar a usar IoBuild sin esperas.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Importación por componente</strong><br>Dado que se importan solo los componentes de PrimeVue que se usan,<br>Cuando se audita <code>/iam/login</code> en móvil con Lighthouse,<br>Entonces se registran el LCP y los KB de JS inicial, y se compara contra la línea base de 3.91 s y 914 KB.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>TS16</td><td>desarrollador</td><td>Media</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Hacer atómico el sembrado de planes</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-03 v2 · pendiente</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como desarrollador, quiero que <code>DataSeeder.SeedPlansAsync</code> inserte los planes de forma atómica, para que dos instancias que arrancan a la vez contra una base vacía no fallen ni dejen identificadores saltados.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Arranque simultáneo</strong><br>Dado que dos instancias de la API arrancan a la vez contra una base vacía,<br>Cuando ambas siembran los planes,<br>Entonces cada plan existe una sola vez y ninguna instancia falla.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>TS17</td><td>desarrollador</td><td>Media</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Extender el E2E por rol a Devices y Analytics</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-06 · pendiente</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como equipo, queremos un camino feliz propio para los journeys de Devices y Analytics, para que ningún rol quede sin evidencia en esos módulos.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Cobertura por rol</strong><br>Dado que un journey de Devices o Analytics involucra a Builder y a Owner,<br>Cuando se ejecuta el E2E,<br>Entonces existe un escenario de camino feliz por cada rol y la suite queda con 0 fallos y 0 reintentos.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>TS18</td><td>desarrollador</td><td>Baja</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Detectar en el CI las fechas vencidas del evidence ledger</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-09 · pendiente</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como equipo, queremos que el CI avise cuando un riesgo del ledger tenga su fecha de revisión vencida, para medir también la disciplina de seguimiento y no solo la de registro.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Fecha vencida</strong><br>Dado que un riesgo abierto tiene una fecha de revisión anterior a hoy,<br>Cuando corre el chequeo del ledger,<br>Entonces el CI lista el riesgo, su dueño y su contexto.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>TS19</td><td>desarrollador</td><td>Media</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Evaluar el costo del hash de contraseñas o Argon2id y repetir la prueba de carga</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-10 v2 · pendiente</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como equipo, queremos comparar el costo configurado del hash con la recomendación vigente o con Argon2id, y repetir la prueba de carga 3 veces por nivel, para decidir con medianas cómo escalar el login sin reducir su seguridad.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Medianas</strong><br>Dado que la prueba de carga se ejecuta 3 veces por nivel (1, 10, 50 y 100 usuarios),<br>Cuando se calculan las medianas de p95 y rps,<br>Entonces la decisión se toma con esas medianas y sin bajar el costo del hash por debajo de la recomendación vigente.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>TS20</td><td>desarrollador</td><td>Media</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Reportar como omitidos los tests opcionales que no se ejecutan</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-03 · pendiente</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como desarrollador, quiero que un test que no puede ejecutarse por falta de configuración se reporte como omitido y no como aprobado, para que "verde" signifique "probado".</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Variable ausente</strong><br>Dado que no está definida <code>IOBUILD_TEST_MYSQL_CONNECTION</code>,<br>Cuando se ejecutan los <code>*MySqlTests</code>,<br>Entonces aparecen como omitidos en el reporte.</td></tr>
+</table>
+
+---
+
+<table>
+    <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
+    <tr><td>TS21</td><td>equipo de desarrollo</td><td>Baja</td><td>EP12</td></tr>
+    <tr><th>Title</th><td colspan="3">Medir el tiempo humano de diagnóstico de fallos</td></tr>
+    <tr><th>Experiment</th><td colspan="3">E-02 · pendiente</td></tr>
+    <tr><th colspan="4">Description</th></tr>
+    <tr><td colspan="4">Como equipo, queremos cronometrar cuánto tarda un integrante en ubicar la causa de un fallo del pipeline, para comprobar si Convergent Testing reduce el tiempo de diagnóstico.</td></tr>
+    <tr><th colspan="4">Acceptance Criteria</th></tr>
+    <tr><td colspan="4"><strong>Escenario 1: Sesión cronometrada</strong><br>Dado que se presenta a un integrante un fallo real del historial,<br>Cuando diagnostica la causa,<br>Entonces se registran el tiempo, la capa identificada y si la identificación fue correcta.</td></tr>
+</table>
 #### User Stories derivadas de la auditoría y la evaluación heurística
 
-Las siguientes historias no responden a un experimento: recogen los hallazgos de la auditoría recibida (sección 6.4.2.4) y de la evaluación heurística (sección 6.3.3) que siguen pendientes. No usan feature flags y se priorizan por la severidad del hallazgo.
+Las siguientes historias no responden a un experimento: recogen los hallazgos de la auditoría recibida (sección 6.4.2.4) y de la evaluación heurística (sección 6.3.3) que siguen pendientes. Se priorizan por la severidad del hallazgo.
 
 <table>
     <tr><th>Story ID</th><th>User</th><th>Priority</th><th>Epic</th></tr>
@@ -5093,112 +4845,98 @@ Las siguientes historias no responden a un experimento: recogen los hallazgos de
 
 ### 8.3.2. To-Be Product Backlog
 
-El To-Be Product Backlog reúne las historias de la sección 8.3.1, ordenadas según las oleadas definidas en la sección 8.2.6. Primero se ubican las historias técnicas de infraestructura de experimentación (TS06 y TS07), sin las cuales ningún experimento puede asignar usuarios ni medir resultados. Luego siguen las historias de cada oleada, respetando el orden del Question Backlog (sección 8.1.4). Al final se agregan las historias derivadas de la auditoría y la evaluación heurística (US21–US25), que forman el Sprint 7 y no interfieren con las oleadas de experimentos.
+El To-Be Product Backlog reúne las historias de la sección 8.3.1. Primero se ubican las historias que materializan las decisiones ya validadas por los experimentos (Sprint 4), luego la estabilización posterior (Sprint 5), después las acciones que la evidencia dejó como siguiente paso, ordenadas según el Question Backlog (Sprint 6), y al final las historias derivadas de la auditoría y la evaluación heurística (Sprint 7).
 
 Se usa la misma escala de story points de la sección 3.3 (1/2/3/5/8). Los sprints continúan la numeración del proyecto a partir del Sprint 4.
 
-| #Orden | User Story ID | Título | Experimento | Oleada | Sprint | Story Points (1/2/3/5/8) |
-|--------|---------------|--------|-------------|--------|--------|--------------------------|
-| 1 | TS06 | Asignar variantes de experimento con feature flags | Todos | Base | 4 | 8 |
-| 2 | TS07 | Registrar los eventos mínimos de experimentación | Todos | Base | 4 | 5 |
-| 3 | TS08 | Gestionar el ciclo de vida de la prueba gratuita | EC-01 | 1 | 4 | 5 |
-| 4 | US11 | Activar prueba gratuita del plan Professional | EC-01 | 1 | 4 | 3 |
-| 5 | US12 | Recibir aviso de fin de prueba y confirmar contratación | EC-01 | 1 | 4 | 3 |
-| 6 | US13 | Vincular el primer dispositivo con un asistente guiado | EC-02 | 1 | 4 | 5 |
-| 7 | US14 | Omitir y retomar el asistente de vinculación | EC-02 | 1 | 4 | 2 |
-| 8 | US20 | Consultar el panel de resultados de experimentos | Todos / Q-06 / Q-07 | 1 | 4 | 5 |
-| 9 | TS09 | Evaluar alertas y enviar notificaciones push | EC-03 | 2 | 5 | 8 |
-| 10 | US15 | Configurar alertas predefinidas | EC-03 | 2 | 5 | 5 |
-| 11 | US16 | Recibir notificaciones push de alertas | EC-03 | 2 | 5 | 3 |
-| 12 | US17 | Consultar ayuda contextual en pantallas complejas | EC-04 | 3 | 6 | 3 |
-| 13 | TS10 | Ejecutar plantillas de escenas sobre los dispositivos | EC-05 | 3 | 6 | 5 |
-| 14 | US18 | Activar una plantilla de escena predefinida | EC-05 | 3 | 6 | 5 |
-| 15 | US19 | Responder una encuesta NPS dentro de la aplicación | EC-05 | 3 | 6 | 2 |
-| 16 | US21 | Recuperar la contraseña | Auditoría y heurística | Mejora | 7 | 5 |
-| 17 | US22 | Usar la aplicación móvil en un solo idioma | Auditoría y heurística | Mejora | 7 | 3 |
-| 18 | US23 | Entender por qué no hay datos de consumo | Auditoría y heurística | Mejora | 7 | 3 |
-| 19 | US24 | Consultar las condiciones y la ayuda del servicio | Auditoría | Mejora | 7 | 3 |
-| 20 | US25 | Conservar el plan elegido al registrarse | Auditoría | Mejora | 7 | 2 |
+| #Orden | Story ID | Título | Experimento | Sprint | Estado | Story Points (1/2/3/5/8) |
+|---|---|---|---|---|---|---|
+| 1 | TS06 | Documentar las Experiment Cards con resultados medidos | E-01 a E-10 | 4 | Done (PR 4, 10 y 11) | 3 |
+| 2 | TS08 | Ejecutar las pruebas de persistencia contra MySQL 8.0 real en el CI | E-03 | 4 | Done (PR 8) | 5 |
+| 3 | TS09 | Serializar la confirmación de pagos por constructor | E-03 | 4 | Done (PR 9) | 5 |
+| 4 | TS07 | Eliminar las vulnerabilidades de las dependencias del frontend | E-07 | 4 | Done (PR 5) | 3 |
+| 5 | TS10 | Prohibir nuevas dependencias entre módulos de negocio | E-05 | 4 | Done (PR 7) | 5 |
+| 6 | TS11 | Probar la separación del Gate 1 en tests Tier A sin API | E-01 | 4 | Done, no adoptado (PR 6 cerrado) | 3 |
+| 7 | TS12 | Estabilizar el E2E: carga del dashboard y correos únicos | E-06 | 5 | Done (PR 17) | 2 |
+| 8 | TS14 | Definir la política de secretos no verificados | E-07 | 6 | To Do | 2 |
+| 9 | TS20 | Reportar como omitidos los tests opcionales | E-03 | 6 | To Do | 2 |
+| 10 | TS13 | Programar una auditoría semanal de dependencias | E-07 | 6 | To Do | 2 |
+| 11 | TS16 | Hacer atómico el sembrado de planes | E-03 | 6 | To Do | 3 |
+| 12 | TS19 | Evaluar el costo del hash o Argon2id y repetir la prueba de carga | E-10 | 6 | To Do | 5 |
+| 13 | TS15 | Reducir el JavaScript inicial de PrimeVue y medir el LCP móvil | E-04 | 6 | To Do | 5 |
+| 14 | TS17 | Extender el E2E por rol a Devices y Analytics | E-06 | 6 | To Do | 5 |
+| 15 | TS21 | Medir el tiempo humano de diagnóstico de fallos | E-02 | 6 | To Do | 3 |
+| 16 | TS18 | Detectar en el CI las fechas vencidas del evidence ledger | E-09 | 6 | To Do | 2 |
+| 17 | US21 | Recuperar la contraseña | Auditoría y heurística | 7 | To Do | 5 |
+| 18 | US22 | Usar la aplicación móvil en un solo idioma | Auditoría y heurística | 7 | To Do | 3 |
+| 19 | US23 | Entender por qué no hay datos de consumo | Auditoría y heurística | 7 | To Do | 3 |
+| 20 | US24 | Consultar las condiciones y la ayuda del servicio | Auditoría | 7 | To Do | 3 |
+| 21 | US25 | Conservar el plan elegido al registrarse | Auditoría | 7 | To Do | 2 |
 
 **Resumen por sprint**
 
-| Sprint | Oleada | Elementos | Story Points |
-|---|---|---|:---:|
-| Sprint 4 | Base + Oleada 1 (EC-01, EC-02) | TS06, TS07, TS08, US11, US12, US13, US14, US20 | 36 |
-| Sprint 5 | Oleada 2 (EC-03) | TS09, US15, US16 | 16 |
-| Sprint 6 | Oleada 3 (EC-04, EC-05) | US17, TS10, US18, US19 | 15 |
+| Sprint | Enfoque | Elementos | Story Points |
+|---|---|---|---|
+| Sprint 4 | Experimentos y cambios validados (23/11/2026) | TS06, TS07, TS08, TS09, TS10, TS11 | 24 |
+| Sprint 5 | Estabilización y correcciones de la auditoría recibida (27/11/2026) | TS12 | 2 |
+| Sprint 6 | Siguientes pasos de los experimentos | TS13, TS14, TS15, TS16, TS17, TS18, TS19, TS20, TS21 | 29 |
 | Sprint 7 | Mejoras de auditoría y heurística | US21, US22, US23, US24, US25 | 16 |
-| **Total** | | **20 elementos** | **83** |
+| **Total** | | **21 elementos** | **71** |
 
 **Reglas de gestión del backlog**
 
-1. **Las historias de una oleada se priorizan sobre las de la siguiente**, aunque el sprint anterior haya terminado antes de lo previsto. Así se respeta la regla de no superposición de experimentos.
-2. **Al cerrar cada experimento, el backlog se actualiza según su resultado.** Si se rechaza H0, se agregan las historias de la versión completa (por ejemplo, un motor de reglas de alertas o un editor de escenas). Si no se rechaza H0, se agregan historias para retirar la funcionalidad y limpiar sus feature flags.
-3. **Las métricas guardrail pueden reordenar el backlog.** Si alguna muestra un deterioro (por ejemplo, más errores de vinculación en Sentry o un aumento en la desactivación de notificaciones), la corrección correspondiente pasa al primer lugar del sprint en curso.
-4. **Construir no es lanzar.** Que una historia se complete en un sprint no significa que su experimento comience: el feature flag permanece apagado hasta que inicie su oleada. Por ejemplo, US17 se construye en el Sprint 6, pero EC-04 se lanza solo cuando EC-01 haya terminado.
-5. **El resultado de Q-06 y Q-07 alimenta el backlog.** Los puntos de abandono y los módulos poco usados que se identifiquen se convierten en nuevas preguntas para el Question Backlog o en historias de mejora.
-
----
+1. **Una decisión, una historia.** Cada decisión de una Experiment Card que implique un cambio se registra como una historia con el experimento que la origina.
+2. **Adoptar solo con evidencia.** Una variante se fusiona en `main` solo si su criterio se cumple en el CI; si no, se cierra el Pull Request y la rama se conserva como evidencia (E-01 v2, PR 6).
+3. **Los hallazgos de mayor riesgo pasan primero.** Un defecto real descubierto por un experimento (por ejemplo, la carrera en pagos de E-03) se corrige antes que cualquier optimización.
+4. **Cada historia pendiente es un experimento nuevo.** Las historias del Sprint 6 tienen un criterio medible y se validan con el mismo método de su card de origen.
 
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
-#### **8.3.3.1. To-Be Sprint Backlogs**
+#### 8.3.3.1. To-Be Sprint Backlogs
 
-Los To-Be Sprint Backlogs descomponen en tareas las historias del To-Be Product Backlog (sección 8.3.2). Se mantiene el formato de los Sprint Backlogs del Capítulo V (sección 5.2.1) y la división por oleadas: cada sprint construye las variantes de tratamiento de una oleada, y su feature flag permanece apagado hasta que la oleada inicia (regla 4 de la sección 8.3.2). Las tareas se separan por componente (backend, aplicación web y aplicación móvil) para que cada una pueda asignarse y verificarse de forma independiente.
+Los To-Be Sprint Backlogs descomponen en tareas las historias del To-Be Product Backlog (sección 8.3.2) y mantienen el formato de los Sprint Backlogs del Capítulo V (sección 5.2.1). El estado refleja el avance real al cierre de esta entrega: los Sprints 4 y 5 se completaron con Pull Requests fusionados en el repositorio `ccarita-tech.webapp`; los Sprints 6 y 7 quedan planificados.
 
-El estado refleja el avance real al cierre de esta entrega: las tareas de backend de TS08, TS09 y TS10 están implementadas y validadas localmente (sección 8.3.3.5); el resto queda planificado.
+##### Sprint Backlog 4 — Experimentos y cambios validados
 
-##### **Sprint Backlog 4 — Base de experimentación + Oleada 1 (EC-01, EC-02)**
-
-**Sprint Goal:** habilitar la infraestructura de experimentación (feature flags y eventos) y construir las variantes de tratamiento de la prueba gratuita (EC-01) y del asistente de vinculación (EC-02).
+**Sprint Goal:** ejecutar las diez Experiment Cards, medir sus resultados en local y en el CI, e integrar en `main` los cambios cuyo criterio se cumplió.
 
 | Story ID | ID Task | Titulo | Descripción | Estimación (Horas) | Assigned To | Status |
 |---|---|---|---|---|---|---|
-| TS06 | TK01 | Configurar feature flags por experimento | Como desarrollador, quiero definir en Firebase Remote Config un flag por experimento (ec01_trial, ec02_wizard, ec03_alerts, ec04_help, ec05_scenes), para activar o apagar cada variante sin desplegar. | 6 | Brayan Roberto Ccarita Cruz | To Do |
-| TS06 | TK02 | Asignación aleatoria y estable de variantes | Como desarrollador, quiero asignar a cada usuario elegible una variante 50/50 que se conserve entre sesiones y registre el evento experiment_assigned, para ejecutar las pruebas A/B. | 5 | Axel Randall Ordonez Ricaldi | To Do |
-| TS07 | TK03 | Instrumentar eventos en la aplicación web | Como desarrollador, quiero enviar a Google Analytics los eventos del Tracking Plan (sección 8.2.8) con rol, plataforma y variante, para calcular las métricas de cada experimento. | 5 | Fabrizio Martin Panta Castro | To Do |
-| TS07 | TK04 | Instrumentar eventos en la aplicación móvil | Como desarrollador, quiero enviar a Firebase Analytics los mismos eventos desde la aplicación móvil, para medir ambos canales con una sola definición. | 5 | Brayan Roberto Ccarita Cruz | To Do |
-| TS08 | TK05 | Endpoint para iniciar la prueba gratuita | Como desarrollador, quiero exponer POST /api/v1/subscriptions/trial, que crea una suscripción en estado trial del plan Professional por 14 días y rechaza una segunda prueba, para soportar US11. | 4 | Mateo Italo Loechle Arias | Done |
-| TS08 | TK06 | Consulta y vencimiento de la prueba | Como desarrollador, quiero exponer GET /api/v1/subscriptions/trial con días restantes, aviso de fin y vencimiento automático sin cobro, para soportar US12. | 3 | Mateo Italo Loechle Arias | Done |
-| TS08 | TK07 | Pruebas unitarias de la política de prueba | Como desarrollador, quiero cubrir con pruebas la duración, el rechazo de pruebas duplicadas, el aviso de 3 días y el vencimiento, para evitar regresiones. | 2 | Mateo Italo Loechle Arias | Done |
-| US11 | TK08 | Banner de prueba gratuita en la web | Como constructor, quiero ver en Gestión de Suscripciones un banner que active la prueba de 14 días, para evaluar el plan Professional antes de pagar. | 4 | Jhosep Jamil Argomedo Camacho | To Do |
-| US11 | TK09 | Banner de prueba gratuita en la aplicación móvil | Como constructor, quiero activar la prueba desde la vista Planes y Suscripción de la aplicación móvil, para tener la misma oferta en ambos canales. | 4 | Axel Randall Ordonez Ricaldi | To Do |
-| US12 | TK10 | Aviso de fin de prueba | Como constructor, quiero ver un aviso cuando me queden 3 días de prueba y confirmar si contrato un plan, para evitar cobros que no autoricé. | 4 | Fabrizio Martin Panta Castro | To Do |
-| US13 | TK11 | Asistente guiado de vinculación en la web | Como propietario nuevo, quiero un asistente de tres pasos al terminar el registro que reutilice el modal Add Device, para vincular mi primer dispositivo sin ayuda. | 6 | Jhosep Jamil Argomedo Camacho | To Do |
-| US13 | TK12 | Asistente guiado de vinculación en la aplicación móvil | Como propietario nuevo, quiero el mismo asistente en la aplicación móvil, para vincular mi primer dispositivo desde el celular. | 6 | Brayan Roberto Ccarita Cruz | To Do |
-| US14 | TK13 | Omitir y retomar el asistente | Como propietario, quiero elegir "Hacerlo más tarde" y retomar el asistente desde el panel vacío, registrando wizard_skipped, para configurar cuando tenga tiempo. | 3 | Axel Randall Ordonez Ricaldi | To Do |
-| US20 | TK14 | Panel de resultados de experimentos | Como miembro del equipo de producto, quiero un panel con muestra alcanzada frente a requerida, métrica principal por variante y guardrails, para decidir cuándo cerrar cada experimento. | 5 | Fabrizio Martin Panta Castro | To Do |
+| TS06 | TK01 | Ejecutar y documentar E-01 a E-10 | Correr los diez experimentos y registrar cada card con datos, decisión e insights (PR 4). | 10 | Brayan Roberto Ccarita Cruz | Done |
+| TS06 | TK02 | Registrar insights y versiones v2 | Agregar los insights, los resultados v2 y el estado de cumplimiento de cada card (PR 10 y PR 11). | 4 | Brayan Roberto Ccarita Cruz | Done |
+| TS07 | TK03 | Actualizar dependencias del frontend | Aplicar las actualizaciones compatibles y comprobar 0 vulnerabilidades sin regresiones (PR 5). | 3 | Brayan Roberto Ccarita Cruz | Done |
+| TS08 | TK04 | Servicio MySQL 8.0 en el job `build-and-test` | Agregar el servicio `mysql:8.0`, la variable de conexión y la creación del esquema por el camino de la API (PR 8). | 5 | Brayan Roberto Ccarita Cruz | Done |
+| TS09 | TK05 | Candado por constructor en la confirmación de pagos | Serializar las confirmaciones concurrentes de una sesión de pago y validar 30 de 30 corridas con 2 núcleos (PR 9). | 5 | Brayan Roberto Ccarita Cruz | Done |
+| TS10 | TK06 | `ModuleDependencyTests` con ratchet | Prohibir referencias entre módulos de negocio y registrar las 7 existentes como deuda (PR 7). | 4 | Brayan Roberto Ccarita Cruz | Done |
+| TS11 | TK07 | Variante Gate 1 sin API | Medir la variante `Risk=A&Layer!=Api` en el CI y cerrar el PR al no mejorar el tiempo (PR 6). | 3 | Brayan Roberto Ccarita Cruz | Done |
 
-##### **Sprint Backlog 5 — Oleada 2 (EC-03)**
+##### Sprint Backlog 5 — Estabilización y correcciones de la auditoría recibida
 
-**Sprint Goal:** construir las alertas personalizables y las notificaciones push que pondrán a prueba el retorno semanal de los propietarios (EC-03).
+**Sprint Goal:** estabilizar el E2E y corregir en la aplicación web los defectos encontrados por la auditoría recibida y en el recorrido de demostración.
 
 | Story ID | ID Task | Titulo | Descripción | Estimación (Horas) | Assigned To | Status |
 |---|---|---|---|---|---|---|
-| TS09 | TK01 | Persistencia de alertas y token de notificaciones | Como desarrollador, quiero las tablas owner_alerts y push_tokens y el endpoint PUT /api/v1/alerts/push-token, para guardar la configuración de cada propietario y su token FCM. | 3 | Mateo Italo Loechle Arias | Done |
-| TS09 | TK02 | Evaluador de alertas | Como desarrollador, quiero evaluar las alertas contra la última telemetría (consumo sobre umbral y dispositivo sin señal por más de 10 minutos) con un enfriamiento de 1 hora, expuesto en POST /api/v1/alerts/evaluate, para no enviar notificaciones repetidas. | 5 | Mateo Italo Loechle Arias | Done |
-| TS09 | TK03 | Pruebas unitarias del evaluador | Como desarrollador, quiero cubrir con pruebas el umbral, la desconexión, las alertas desactivadas y el enfriamiento, para asegurar la regla del experimento. | 2 | Mateo Italo Loechle Arias | Done |
-| TS09 | TK04 | Envío real por Firebase Cloud Messaging | Como desarrollador, quiero conectar el evaluador con la cuenta de servicio de Firebase, para que la notificación llegue al dispositivo en lugar de solo registrarse en el log. | 4 | Brayan Roberto Ccarita Cruz | To Do |
-| TS09 | TK05 | Ejecución periódica del evaluador | Como desarrollador, quiero programar la evaluación de alertas cada 5 minutos, para que los propietarios reciban la alerta sin acción manual. | 3 | Mateo Italo Loechle Arias | To Do |
-| US15 | TK06 | Sección Alertas en la web | Como propietario, quiero activar las alertas de consumo y de desconexión y fijar el umbral en kWh, para enterarme de situaciones relevantes. | 5 | Jhosep Jamil Argomedo Camacho | To Do |
-| US15 | TK07 | Sección Alertas en la aplicación móvil | Como propietario, quiero configurar las mismas alertas desde el celular, para ajustarlas donde recibo las notificaciones. | 5 | Axel Randall Ordonez Ricaldi | To Do |
-| US16 | TK08 | Recepción y apertura de notificaciones push | Como propietario, quiero que la aplicación registre su token FCM y que al tocar la notificación se abra el dispositivo afectado, registrando alert_received y alert_opened. | 5 | Brayan Roberto Ccarita Cruz | To Do |
+| — | TK01 | Traducir el diálogo "Add Device" | Hacer que el modal de vinculación siga el idioma seleccionado (hallazgo 1 de la auditoría recibida, sección 6.4.2.4; PR 13 y PR 14). | 3 | Brayan Roberto Ccarita Cruz | Done |
+| — | TK02 | Corregir defectos del recorrido de demostración | Resolver los defectos encontrados al recorrer la aplicación web de extremo a extremo (PR 15 y PR 16). | 4 | Brayan Roberto Ccarita Cruz | Done |
+| TS12 | TK03 | Estabilizar el E2E | Eliminar una carga del dashboard que competía con otra y usar sellos de correo únicos en las pruebas (PR 17). | 2 | Brayan Roberto Ccarita Cruz | Done |
 
-##### **Sprint Backlog 6 — Oleada 3 (EC-04, EC-05)**
+##### Sprint Backlog 6 — Siguientes pasos de los experimentos
 
-**Sprint Goal:** construir la ayuda contextual (EC-04), las plantillas de escenas (EC-05) y la encuesta NPS que mide su métrica secundaria.
+**Sprint Goal:** convertir los criterios no cumplidos y los hallazgos pendientes de las Experiment Cards en cambios medibles, priorizados según el Question Backlog re-priorizado (sección 8.4.2).
 
 | Story ID | ID Task | Titulo | Descripción | Estimación (Horas) | Assigned To | Status |
 |---|---|---|---|---|---|---|
-| US17 | TK01 | Ayuda contextual en la web | Como usuario nuevo, quiero tooltips y una guía de tres pasos en Add Device y Gestión de Suscripciones, para completar esas tareas sin abrir una solicitud de soporte. | 5 | Fabrizio Martin Panta Castro | To Do |
-| US17 | TK02 | Ayuda contextual en la aplicación móvil | Como usuario nuevo, quiero la misma ayuda en las pantallas equivalentes de la aplicación móvil. | 5 | Axel Randall Ordonez Ricaldi | To Do |
-| TS10 | TK03 | Endpoints de plantillas de escenas | Como desarrollador, quiero exponer GET /api/v1/scenes/templates y POST /api/v1/scenes/{templateId}/activate, que aplica la plantilla a los dispositivos compatibles del propietario y devuelve el resultado por dispositivo. | 4 | Mateo Italo Loechle Arias | Done |
-| TS10 | TK04 | Pruebas unitarias de las plantillas | Como desarrollador, quiero comprobar que existen las tres plantillas y que una plantilla inexistente se rechaza. | 1 | Mateo Italo Loechle Arias | Done |
-| US18 | TK05 | Sección Escenas en la web | Como propietario, quiero ver las tres plantillas con los dispositivos que modifican y activarlas con un toque. | 5 | Jhosep Jamil Argomedo Camacho | To Do |
-| US18 | TK06 | Sección Escenas en la aplicación móvil | Como propietario, quiero activar las escenas desde el celular. | 5 | Brayan Roberto Ccarita Cruz | To Do |
-| US19 | TK07 | Encuesta NPS in-app | Como propietario, quiero responder a los 30 días una pregunta de 0 a 10 con comentario opcional, para compartir mi satisfacción. | 4 | Fabrizio Martin Panta Castro | To Do |
+| TS14 | TK01 | Política de secretos no verificados | Acordar la política y volver a escanear el secreto sembrado con ella. | 2 | Por asignar | To Do |
+| TS20 | TK02 | Tests opcionales como omitidos | Reportar como `skipped` los tests de MySQL cuando falta la variable de conexión. | 2 | Por asignar | To Do |
+| TS13 | TK03 | Auditoría programada | Agregar un workflow semanal con `npm audit` y `dotnet list package --vulnerable`. | 2 | Por asignar | To Do |
+| TS16 | TK04 | Sembrado atómico de planes | Hacer atómica la inserción de `DataSeeder.SeedPlansAsync` y probar el arranque simultáneo. | 4 | Por asignar | To Do |
+| TS19 | TK05 | Costo del hash y medianas de carga | Comparar el costo configurado o Argon2id y repetir la prueba de carga 3 veces por nivel. | 6 | Por asignar | To Do |
+| TS15 | TK06 | Importación selectiva de PrimeVue | Importar solo los componentes usados y medir el LCP móvil con Lighthouse. | 6 | Por asignar | To Do |
+| TS17 | TK07 | E2E por rol en Devices y Analytics | Escribir los caminos felices por rol y validarlos con 0 fallos y 0 reintentos. | 6 | Por asignar | To Do |
+| TS21 | TK08 | Diagnóstico humano cronometrado | Cronometrar el diagnóstico de fallos reales del historial con integrantes del equipo. | 3 | Por asignar | To Do |
+| TS18 | TK09 | Chequeo de fechas vencidas | Script en el CI que liste los riesgos del ledger con fecha de revisión vencida. | 2 | Por asignar | To Do |
 
-##### **Sprint Backlog 7 — Mejoras de auditoría y heurística**
+##### Sprint Backlog 7 — Mejoras de auditoría y heurística
 
 **Sprint Goal:** corregir los hallazgos pendientes de la auditoría recibida (sección 6.4.2.4) y de la evaluación heurística (sección 6.3.3).
 
@@ -5212,11 +4950,6 @@ El estado refleja el avance real al cierre de esta entrega: las tareas de backen
 | US25 | TK06 | Conservar el plan elegido al registrarse | Como visitante, quiero que el plan elegido en la landing page quede preseleccionado al registrarme como constructor. | 3 | Jhosep Jamil Argomedo Camacho | To Do |
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
-Aquí tienes la propuesta redactada siguiendo exactamente la estructura, nivel de detalle y trazabilidad de la sección **8.3.3.4**, adaptada al repositorio y despliegue de la *Landing Page* de **IoBuild** para integrarla directamente en `ccarita-tech.report` (solo debes reemplazar los campos entre corchetes `[...]` con el hash de tu último commit, los archivos reales de tu repo, las capturas y los IDs exactos de tus historias *To-Be* de *Landing Page*):
-
----
-
-#### 8.3.3.5. Implemented To-Be Landing Page Evidence
 Esta sección documenta el estado real de implementación y despliegue de la *Landing Page* oficial de IoBuild, alojada en el repositorio [CcaritaTech-upc/ccarita-tech.website](https://github.com/CcaritaTech-upc/ccarita-tech.website) y publicada de forma continua mediante GitHub Pages en [https://ccaritatech-upc.github.io/ccarita-tech.website/](https://ccaritatech-upc.github.io/ccarita-tech.website/).
 
 **1. Repositorio, arquitectura y versión base implementada**
@@ -5225,7 +4958,7 @@ Esta sección documenta el estado real de implementación y despliegue de la *La
 * **URL de despliegue público (GitHub Pages):** [https://ccaritatech-upc.github.io/ccarita-tech.website/](https://ccaritatech-upc.github.io/ccarita-tech.website/)
 * **Rama principal:** `main`
 * **Último commit verificado:** `2afc5d0`
-* **Tecnologías implementadas:** HTML5 semántico, CSS3 moderno (diseño responsivo con Flexbox/Grid y variables de estilo), JavaScript vanilla (`[script.js / main.js]`), soporte bilingüe en tiempo real (English / Español) y despliegue estático automatizado mediante GitHub Pages.
+* **Tecnologías implementadas:** HTML5 semántico, CSS3 moderno (diseño responsivo con Flexbox/Grid y variables de estilo), JavaScript vanilla (carpeta `scripts/`), soporte bilingüe en tiempo real (English / Español) y despliegue estático automatizado mediante GitHub Pages.
 * **Secciones y módulos operativos incluidos en el despliegue actual:**
 * **Hero & Propuesta de Valor (`index.html`):** Presentación principal de **IoBuild**, llamados a la acción (*CTA*) hacia la aplicación web y navegación responsiva.
 * **Segmentación de Usuarios y Beneficios:** Secciones diferenciadas para empresas constructoras (*Builders*) y propietarios de viviendas (*Homeowners*).
@@ -5253,12 +4986,8 @@ Se validó el funcionamiento en vivo del sitio desplegado en entorno de producci
 4. Vista de Integrantes 
 ![Vista de Integrantes](assets/landing-page//team.png)
 
+
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
-Aquí tienes la sección redactada siguiendo exactamente la misma estructura, estilo y trazabilidad de las secciones anteriores, adaptada al repositorio de la aplicación web (**IoBuild Web**) para integrarla directamente en `ccarita-tech.report`:
-
----
-
-#### 8.3.3.6. Implemented To-Be Web Application Evidence
 
 Esta sección documenta el estado real de implementación y despliegue de la aplicación web de IoBuild (*IoBuild Web*), alojada en el repositorio oficial [CcaritaTech-upc/ccarita-tech.webapp](https://github.com/CcaritaTech-upc/ccarita-tech.webapp).
 
@@ -5267,7 +4996,7 @@ Esta sección documenta el estado real de implementación y despliegue de la apl
 * **Repositorio GitHub:** [https://github.com/CcaritaTech-upc/ccarita-tech.webapp](https://github.com/CcaritaTech-upc/ccarita-tech.webapp)
 * **Rama principal:** `main`
 * **Último commit verificado:** `cbfda35`
-* **Tecnologías implementadas:** `[Angular / TypeScript / HTML5 / CSS3]` (arquitectura modular orientada a componentes/servicios), consumo de API REST (`[environment.ts / HttpClient / interceptores JWT]`), gestión de sesión e identidad basada en roles (`BUILDER` / `OWNER`), carga de archivos multimedia con **Cloudinary**, pasarela de pagos con **Stripe** y soporte bilingüe en tiempo real (**English / Español** mediante `ngx-translate` / i18n).
+* **Tecnologías implementadas:** **Vue 3** con PrimeVue (componentes de UI), Pinia (estado), vue-router (navegación) y **vue-i18n** (English / Español), consumo de la API REST con axios y token JWT, gestión de sesión e identidad basada en roles (`BUILDER` / `OWNER`), gráficas con Chart.js, carga de archivos multimedia con **Cloudinary** y pagos con **Stripe**. El frontend se sirve detrás de nginx junto con la API .NET 9 y MySQL 8.0, orquestados con Docker Compose.
 * **Módulos operativos incluidos en el despliegue actual:**
 * **IAM y Registro por Rol:** Inicio de sesión y registro diferenciado para empresas constructoras (*Builder*) y propietarios (*Owner*).
 * **Dashboard y Navegación Contextual:** Panel principal con métricas resumidas y menú adaptado al rol autenticado.
@@ -5275,11 +5004,11 @@ Esta sección documenta el estado real de implementación y despliegue de la apl
 * **Monitoreo de Dispositivos IoT:** Visualización de sensores instalados, telemetría estructural y estado operativo por proyecto.
 * **Suscripciones y Perfil de Usuario:** Gestión de planes activos, facturación con Stripe y configuración de cuenta/idioma.
 
-**2. Evidencia de despliegue en entorno Cloud (`[Vercel / Netlify / Firebase Hosting / Azure]`)**
+**2. Evidencia de despliegue (Dokploy)**
 
-La compilación de producción de **IoBuild Web** se encuentra desplegada y operativa desde la rama `main` del repositorio `ccarita-tech.webapp`, verificándose el estado exitoso del *build* y la disponibilidad pública del servicio:
+La compilación de producción de **IoBuild Web** se despliega desde la rama `main` del repositorio `ccarita-tech.webapp` con Dokploy (`docker-compose.dokploy.yml`, cuya configuración valida el CI en el paso *Dokploy Compose config validation*) y está disponible en https://iobuild-remix.arroz.dev.
 
-**3. Evidencia de ejecución en producción (`[dominio-webapp]`)**
+**3. Evidencia de ejecución en producción (`iobuild-remix.arroz.dev`)**
 
 Se validó la ejecución en vivo de la aplicación web desplegada en navegador de escritorio, comprobando la autenticación con rol `BUILDER` (`company@iobuild.com`), la gestión de proyectos/dispositivos, la vista de **Planes y Suscripción** y el cambio de idioma en tiempo real (**English / Español**):
 
@@ -5291,6 +5020,7 @@ Se validó la ejecución en vivo de la aplicación web desplegada en navegador d
 
 3. Panel de suscripción
 <img src="assets/web/subscriptions.png">
+
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
@@ -5323,114 +5053,99 @@ Se validó la ejecución en vivo de la compilación instalada en el emulador And
 
 **4. Estado respecto al *To-Be Product Backlog* (sección 8.3.2)**
 
-Con el objetivo de mantener trazabilidad honesta entre la planificación del Capítulo VIII y el software efectivamente desplegado, se deja constancia de que la versión distribuida actualmente (`1.0 (1)`) corresponde a la línea base funcional de **IoBuild Mobile**. Las historias *To-Be* con impacto en la aplicación móvil definidas en la sección 8.3.2 —tanto las historias experimentales (`TS06`, `TS07`, `US13`, `US14`, `TS09`, `US15`, `US16`, `US17`, `TS10`, `US18`, `US19`) como las mejoras derivadas de la auditoría recibida (`US21`, `US22`, `US23`, ya registradas como pendientes en la sección 6.4.2.4)— **aún no se encuentran implementadas en el repositorio móvil** y quedan programadas para su desarrollo y posterior distribución como nueva versión en Firebase App Distribution.
+Con el objetivo de mantener trazabilidad honesta entre la planificación del Capítulo VIII y el software efectivamente desplegado, se deja constancia de que la versión distribuida actualmente (`1.0 (1)`) corresponde a la línea base funcional de **IoBuild Mobile**. Las Experiment Cards E-01 a E-10 se ejecutaron sobre el repositorio `ccarita-tech.webapp` (backend, frontend web y pipeline de CI), por lo que no requirieron cambios en la aplicación móvil. Las mejoras derivadas de la auditoría recibida con impacto en la aplicación móvil (`US21`, `US22` y `US23`, registradas como pendientes en la sección 6.4.2.4) **aún no se encuentran implementadas en el repositorio móvil** y quedan programadas en el Sprint Backlog 7 para su desarrollo y posterior distribución como nueva versión en Firebase App Distribution.
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
-Esta sección documenta los servicios de backend que dan soporte a los experimentos del Capítulo VIII. Se implementaron sobre el backend monolítico de IoBuild (ASP.NET Core 9, Entity Framework Core y MySQL), en los bounded contexts existentes: la prueba gratuita en **Subscriptions, Plans & Payments** y las alertas y escenas en **Devices**. Así, los experimentos reutilizan la autenticación JWT, los permisos por rol y el control de dispositivos ya implementados, en lugar de crear servicios nuevos.
+Esta sección documenta los cambios del backend y del pipeline que resultaron de las Experiment Cards. Todos se implementaron sobre el monolito modular de IoBuild (.NET 9, Entity Framework Core y MySQL 8.0) en el repositorio [CcaritaTech-upc/ccarita-tech.webapp](https://github.com/CcaritaTech-upc/ccarita-tech.webapp), y se integraron mediante Pull Requests con el CI en verde.
 
-- **Repositorio:** [CcaritaTech-upc/ccarita-tech.webapp](https://github.com/CcaritaTech-upc/ccarita-tech.webapp), rama `feature/to-be-experiment-endpoints`.
-- **Ejecución local:** `docker compose up -d --build iobuild-api mysql-monolith mosquitto` desde la raíz del repositorio.
-- **Documentación interactiva (Swagger):** http://localhost:8080/swagger
-- **Verificación de disponibilidad:** `GET http://localhost:8080/health` → `{"status":"ready"}`
+**Pull Requests derivados de los experimentos**
 
-**Endpoints desarrollados**
-
-| Método | Ruta | Historia | Experimento | Descripción |
+| PR | Rama | Cambio | Experimento | Resultado |
 |---|---|---|---|---|
-| POST | `/api/v1/subscriptions/trial` | TS08 / US11 | EC-01 | Inicia la prueba gratuita de 14 días del plan Professional. Solo para constructores; rechaza una segunda prueba o a quien ya tiene un plan activo (409). |
-| GET | `/api/v1/subscriptions/trial` | TS08 / US12 | EC-01 | Devuelve estado, días restantes y `showEndingNotice` (últimos 3 días). Al vencer, la prueba pasa a `trial_expired` sin generar cobro. |
-| PUT | `/api/v1/alerts/push-token` | TS09 / US16 | EC-03 | Registra o actualiza el token FCM del dispositivo del usuario. |
-| GET | `/api/v1/alerts` | TS09 / US15 | EC-03 | Lista las dos alertas predefinidas (`high_consumption`, `device_offline`) y su configuración. |
-| PUT | `/api/v1/alerts/{type}` | TS09 / US15 | EC-03 | Activa o desactiva una alerta. La de consumo exige un umbral en kWh mayor que 0 (400 si no se cumple). |
-| POST | `/api/v1/alerts/evaluate` | TS09 / US16 | EC-03 | Evalúa las alertas del propietario contra la última telemetría de sus dispositivos y despacha las notificaciones. |
-| GET | `/api/v1/scenes/templates` | TS10 / US18 | EC-05 | Lista las plantillas "Modo noche", "Modo ahorro" y "Salir de casa" con las acciones que aplican por tipo de dispositivo. |
-| POST | `/api/v1/scenes/{templateId}/activate` | TS10 / US18 | EC-05 | Aplica la plantilla a los dispositivos compatibles del propietario y devuelve el resultado por dispositivo (`applied` o `failed`). 404 si la plantilla no existe. |
+| [#4](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/4) | `develop` | Experiment Cards con resultados medidos en el README | E-01 a E-10 | Fusionado (23/11/2026) |
+| [#5](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/5) | `develop` | Actualización de dependencias del frontend: advisories de 26 a 0 | E-07 | Fusionado (23/11/2026) |
+| [#6](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/6) | `exp/e01-tier-a-gate` | Gate 1 solo con tests Tier A que no son de API | E-01 v2 | Cerrado sin fusionar: sin mejora en el CI |
+| [#7](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/7) | `exp/e05-module-boundaries` | `ModuleDependencyTests`: prohíbe nuevas referencias entre módulos | E-05 v2 | Fusionado (23/11/2026) |
+| [#8](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/8) | `exp/e03-mysql-in-ci` | Servicio MySQL 8.0 real para los tests de persistencia en el CI | E-03 v2 | Fusionado (23/11/2026) |
+| [#9](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/9) | `fix/subscription-confirm-race` | Confirmación de pagos serializada por constructor | E-03 v2 | Fusionado (23/11/2026) |
+| [#10](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/10) | `docs/experiment-cards-v2` | Insights, resultados v2 y estado de cumplimiento de las cards | E-01, E-03, E-05 | Fusionado (23/11/2026) |
+| [#11](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/11) | `docs/e10-v2` | E-10 v2: el techo del login se explica por el costo de BCrypt | E-10 v2 | Fusionado (23/11/2026) |
+| [#12](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/12) | `develop` → `main` | Release: Experiment Cards, MySQL en el CI, fronteras de módulos y corrección de la carrera en pagos | Varios | Fusionado (23/11/2026) |
+| [#17](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/pull/17) | `test/unique-email-stamps` | Carga del dashboard sin competencia y correos de prueba únicos | E-06 | Fusionado (27/11/2026) |
 
-**Reglas implementadas**
+**1. Persistencia probada contra MySQL 8.0 en el CI (E-03, PR 8)**
 
-- **Prueba gratuita (EC-01):** la prueba se guarda como una suscripción con estado `trial` y fecha de fin a 14 días, sin crear una sesión de pago. Cada constructor puede usarla una sola vez. El vencimiento se aplica al consultar la prueba, por lo que no existe ningún cobro automático.
-- **Alertas (EC-03):** la alerta de consumo se dispara cuando la última lectura de un dispositivo supera el umbral; la de desconexión, cuando un dispositivo no envía señal por más de 10 minutos. Los dispositivos que nunca enviaron mediciones no se consideran desconectados, en coherencia con US23. Cada alerta tiene un enfriamiento de 1 hora para evitar notificaciones repetidas.
-- **Escenas (EC-05):** cada acción de la plantilla se envía mediante el servicio de comandos existente (`DeviceCommandService`), que valida la propiedad de la unidad y los rangos permitidos (por ejemplo, temperatura entre 16 y 30 °C).
+El job `build-and-test` del workflow `.github/workflows/ci.yml` ahora declara un servicio `mysql:8.0` y define `IOBUILD_TEST_MYSQL_CONNECTION`. El fixture de pruebas crea el esquema una sola vez y por el mismo camino que la API (`EfMigrationRunner` + `DataSeeder`), antes de que arranque cualquier host de prueba. Además, el job incluye el paso *Guard MySQL engine version (8.0)*, que verifica la versión del motor. Resultado: los 22 tests de persistencia corren de verdad en el CI y, en local, terminaron con 0 fallos en 25 corridas completas.
 
-**Resultados de la validación local**
+**2. Corrección de la carrera en la confirmación de pagos (E-03, PR 9)**
 
-Las llamadas se ejecutaron contra la API local con un constructor y un propietario creados para la prueba, una unidad asignada, una luz inteligente y un aire acondicionado.
+Al ejecutar las pruebas contra MySQL real, `Concurrent_confirms_of_one_session_leave_a_single_active` falló en el CI: con 6 confirmaciones simultáneas de una misma sesión de pago, las respuestas fueron `[200, 409, 200, 200, 200, 200]` y no quedó ninguna suscripción activa. El defecto se reprodujo en local limitando el proceso a 2 núcleos (1 fallo en 15 corridas) y se corrigió con un candado por constructor que serializa las confirmaciones. Después del cambio, la prueba pasó 30 de 30 corridas con 2 núcleos y el CI quedó en verde.
 
-| Escenario | Llamada | Resultado esperado | Resultado obtenido |
-|---|---|---|---|
-| Constructor inicia la prueba | `POST /subscriptions/trial` | 201, estado `trial`, 14 días | 201, `daysRemaining: 14` |
-| Prueba duplicada | `POST /subscriptions/trial` (segunda vez) | 409 | 409 |
-| Propietario intenta iniciar la prueba | `POST /subscriptions/trial` | 403 | 403 |
-| Consulta de la prueba | `GET /subscriptions/trial` | 200 con días restantes | 200, `showEndingNotice: false` |
-| Umbral inválido | `PUT /alerts/high_consumption` con umbral 0 | 400 | 400 |
-| Configuración de alertas | `PUT /alerts/high_consumption` (2.5 kWh) y `PUT /alerts/device_offline` | 200 | 200 |
-| Evaluación con consumo de 3.4 kWh y un dispositivo sin señal por 30 min | `POST /alerts/evaluate` | 2 notificaciones | 2 notificaciones (consumo elevado y dispositivo desconectado) |
-| Evaluación repetida inmediata | `POST /alerts/evaluate` | 0 notificaciones (enfriamiento) | 0 notificaciones |
-| Activación de "Modo noche" | `POST /scenes/night/activate` | 200, resultado por dispositivo | 200, 2 dispositivos `applied` |
-| Plantilla inexistente | `POST /scenes/party/activate` | 404 | 404 |
+**3. Fronteras entre módulos protegidas por pruebas de arquitectura (E-05, PR 7)**
 
-Además, se agregaron 9 pruebas unitarias (`backend/tests/Modules/Experiments/ToBeExperimentTests.cs`) para la política de prueba gratuita, el evaluador de alertas y las plantillas de escenas. La suite de módulos terminó con 195 pruebas superadas y la de arquitectura con 19.
+`ModuleDependencyTests` impide que un módulo de negocio (IAM, Devices, Profiles, Publishing, Subscriptions o Analytics) referencie el namespace de otro. Las 7 referencias que ya existían quedan registradas como deuda conocida, y la lista solo puede achicarse (*ratchet*). La nueva prueba detectó 6 de 6 violaciones inyectadas.
 
-**Evidencias en Swagger**
+**4. Dependencias del frontend sin vulnerabilidades (E-07, PR 5)**
 
-Las siguientes capturas muestran la documentación interactiva local con los grupos de endpoints To-Be junto a los bounded contexts sobre los que se apoyan.
+Las actualizaciones compatibles llevaron la auditoría de dependencias de 26 vulnerabilidades a 0, sin regresiones: 79/79 tests unitarios del frontend, E2E 27/27 y BDD 32/32 en verde.
 
-*Prueba gratuita del plan Professional (EC-01), junto a System & Cutover y Units.*
+**Estado del pipeline después de los cambios**
 
-<img src="assets/to-be-backend/swagger-trial.png" alt="Swagger - Subscriptions - Free Trial (EC-01)" width="90%">
+| Job de `ci.yml` | Función | Relación con las cards |
+|---|---|---|
+| `build-and-test` | Restore y build, Gate 1 (Tier A), Gate 2 (suite completa) con MySQL 8.0, builds de Docker y *smoke test* con `compose up` | E-01, E-02, E-03, E-05 |
+| `frontend-unit` | Tests unitarios del frontend (Vitest) | E-07 (verificación sin regresiones) |
+| `frontend-e2e` | E2E por rol con Playwright contra el stack levantado con Docker Compose, y BDD (US01–US10) solo en Pull Requests | E-06, E-08 |
+| `secret-scan` | TruffleHog sobre el historial | E-07 |
+| `dependency-audit` | Auditoría de dependencias | E-07 |
+| `codeql` | Análisis estático de seguridad | E-07 |
 
-*Alertas y notificaciones (EC-03), junto a Analytics.*
+**Endpoints de las propuestas de producto evaluadas en las entrevistas To-Be (sección 8.3.4)**
 
-<img src="assets/to-be-backend/swagger-alerts.png" alt="Swagger - Alerts & Notifications (EC-03)" width="90%">
+En paralelo a los experimentos, en la rama `feature/to-be-experiment-endpoints` se implementaron y validaron **en local** los endpoints de tres propuestas de producto que se usaron como apoyo de las entrevistas de validación (sección 8.3.4): la prueba gratuita del plan Professional, las alertas configurables y las plantillas de escenas. Estos endpoints no forman parte de las Experiment Cards E-01 a E-10 ni se integraron en `main`.
 
-*Devices: dispositivos, telemetría y comandos que consumen las alertas y las escenas.*
+| Método | Ruta | Descripción |
+|---|---|---|
+| POST | `/api/v1/subscriptions/trial` | Inicia la prueba gratuita de 14 días del plan Professional. Solo para constructores; rechaza una segunda prueba o a quien ya tiene un plan activo (409). |
+| GET | `/api/v1/subscriptions/trial` | Devuelve el estado y los días restantes. Al vencer, la prueba pasa a `trial_expired` sin generar cobro. |
+| PUT | `/api/v1/alerts/push-token` | Registra o actualiza el token FCM del dispositivo del usuario. |
+| GET | `/api/v1/alerts` | Lista las alertas predefinidas (`high_consumption`, `device_offline`) y su configuración. |
+| PUT | `/api/v1/alerts/{type}` | Activa o desactiva una alerta. La de consumo exige un umbral en kWh mayor que 0 (400 si no se cumple). |
+| POST | `/api/v1/alerts/evaluate` | Evalúa las alertas del propietario contra la última telemetría de sus dispositivos. |
+| GET | `/api/v1/scenes/templates` | Lista las plantillas "Modo noche", "Modo ahorro" y "Salir de casa". |
+| POST | `/api/v1/scenes/{templateId}/activate` | Aplica la plantilla a los dispositivos compatibles del propietario. 404 si la plantilla no existe. |
 
-<img src="assets/to-be-backend/swagger-devices.png" alt="Swagger - Devices" width="90%">
+<img src="assets/to-be-backend/swagger-trial.png" alt="Swagger - Prueba gratuita" width="90%">
 
-*IAM: registro e inicio de sesión que emiten el token JWT usado por los endpoints To-Be.*
+<img src="assets/to-be-backend/swagger-alerts.png" alt="Swagger - Alertas" width="90%">
 
-<img src="assets/to-be-backend/swagger-iam.png" alt="Swagger - IAM" width="90%">
+<img src="assets/to-be-backend/swagger-scenes.png" alt="Swagger - Escenas" width="90%">
 
-*Plans y Profiles.*
-
-<img src="assets/to-be-backend/swagger-plans-profiles.png" alt="Swagger - Plans y Profiles" width="90%">
-
-*Plantillas de escenas (EC-05).*
-
-<img src="assets/to-be-backend/swagger-scenes.png" alt="Swagger - Scenes (EC-05)" width="90%">
-
-**Alcance pendiente**
-
-- **Feature flags (TS06) y eventos (TS07):** se resuelven en los clientes con Firebase Remote Config, Google Analytics y Firebase Analytics, por lo que no requieren endpoints propios.
-- **Envío por FCM:** el evaluador registra cada notificación en el log del servidor. El envío real al dispositivo queda pendiente hasta configurar la cuenta de servicio de Firebase (TK04 del Sprint 5).
-- **Evaluación periódica:** las alertas se evalúan a demanda mediante `POST /api/v1/alerts/evaluate`. La ejecución programada queda como TK05 del Sprint 5.
-- **Despliegue:** los endpoints se validaron en el entorno local. Falta integrarlos a `main` y desplegarlos en producción.
+**Alcance pendiente:** estos endpoints se validaron solo en el entorno local; integrarlos a `main` y desplegarlos depende de que una futura Experiment Card de producto justifique construirlos.
 
 #### 8.3.3.6. Team Collaboration Insights
 
-Durante la etapa To-Be, el equipo organizó el trabajo a partir de los To-Be Sprint Backlogs (sección 8.3.3.1). Cada integrante tomó tareas de un componente (backend, aplicación web, aplicación móvil o informe) y trabajó en ramas por funcionalidad sobre los repositorios de la organización CcaritaTech-upc. Los cambios se integraron mediante pull requests hacia las ramas develop y main, acompañados de pruebas automatizadas. Las tareas que dependen de otros componentes, como las pantallas de alertas que consumen los endpoints de TS09, se coordinaron acordando primero el contrato publicado en Swagger.
+Durante la etapa To-Be, el equipo organizó el trabajo a partir de los To-Be Sprint Backlogs (sección 8.3.3.1) y trabajó en ramas por experimento y por corrección sobre los repositorios de la organización CcaritaTech-upc. Cada cambio se integró mediante Pull Requests hacia `develop` y `main`, con el CI en verde. Cuando una variante no cumplió su criterio, el Pull Request se cerró sin fusionar y la rama se conservó como evidencia (E-01 v2).
 
-**Backend**
+**Aplicación web y backend (`ccarita-tech.webapp`)**
 
-- Endpoints de la prueba gratuita del plan Professional (EC-01): inicio, consulta, rechazo de pruebas duplicadas y vencimiento sin cobro.
-- Alertas configurables (EC-03): registro del token FCM, configuración de umbral y evaluación de consumo elevado y desconexión con enfriamiento.
-- Plantillas de escenas (EC-05): catálogo de tres plantillas y activación sobre los dispositivos del propietario mediante el servicio de comandos existente.
-- Pruebas unitarias de las reglas de cada experimento y documentación de los endpoints en Swagger.
+- Ejecución de las diez Experiment Cards y registro de sus resultados en el README del repositorio (PR 4, PR 10 y PR 11).
+- Servicio MySQL 8.0 en el CI, corrección de la carrera en pagos y regla de dependencias entre módulos (PR 7, PR 8 y PR 9).
+- Actualización de las dependencias del frontend y estabilización del E2E (PR 5 y PR 17).
+- Corrección del diálogo "Add Device" señalado por la auditoría recibida y de los defectos del recorrido de demostración (PR 13 y PR 15).
 
-**Aplicación móvil**
+**Aplicación móvil (`ccarita-tech.mobileapp`)**
 
 - Distribución de la versión base de IoBuild Mobile mediante Firebase App Distribution (sección 8.3.3.4).
-- Planificación de la integración de Firebase Remote Config, Firebase Analytics y Firebase Cloud Messaging para las variantes de tratamiento.
 
-**Aplicación web y landing page**
+**Landing page (`ccarita-tech.website`)**
 
-- Correcciones de la auditoría recibida en la landing page y la aplicación web (sección 6.4.2.4).
-- Planificación de las variantes de tratamiento web: banner de prueba gratuita, asistente de vinculación, sección de alertas y sección de escenas.
+- Correcciones de la auditoría recibida en la landing page (sección 6.4.2.4).
 
-**Informe**
+**Informe (`ccarita-tech.report`)**
 
-- Redacción del Capítulo VIII: planificación, diseño de experimentos, To-Be User Stories, To-Be Product Backlog, Sprint Backlogs, evidencias y entrevistas de validación.
+- Redacción del Capítulo VIII: planificación, Experiment Cards, diseño de los experimentos, To-Be backlog, evidencias, análisis y aprendizaje continuo.
 
 **Insights de los repositorios**
 
@@ -5449,8 +5164,10 @@ Repositorio de la aplicación móvil: https://github.com/CcaritaTech-upc/ccarita
 Repositorio de la landing page: https://github.com/CcaritaTech-upc/ccarita-tech.website
 
 <img src="assets/to-be-insights/website-contributors.png" alt="Insights - Landing Page" width="90%">
-
 ### 8.3.4. To-Be Validation Interviews
+
+> **Nota:** las entrevistas de esta sección se realizaron para validar propuestas de producto (prueba gratuita del plan Professional, guía de vinculación, alertas, escenas y ayuda contextual), cuyos endpoints de apoyo se documentan en la sección 8.3.3.5. Las referencias EC-01 a EC-05 que aparecen en esta sección corresponden a esas propuestas de producto y no a las Experiment Cards E-01 a E-10 de la sección 8.1.5. Las entrevistas se conservan como evidencia cualitativa complementaria del ciclo.
+
 #### 8.3.4.1. Diseño de Entrevistas
 
 Las entrevistas de validación To-Be buscan comprobar, antes de lanzar los experimentos, que las variantes de tratamiento se entienden, se pueden completar sin ayuda y generan la intención de uso que suponen las hipótesis de la sección 8.2.1. No reemplazan a los experimentos: un participante no puede confirmar una diferencia entre proporciones, pero sí revelar fricciones que contaminarían la medición, como un banner que no se entiende o una alerta que genera rechazo.
@@ -5853,357 +5570,204 @@ Se realizaron cinco entrevistas de validación To-Be (ENT-07 a ENT-11): dos con 
 
 ### 8.4.1. Analysis and Interpretation of Results
 
-Esta sección analiza los resultados obtenidos para cada una de las diez hipótesis de la sección 8.2.1. La evidencia disponible proviene de las cinco entrevistas de validación To-Be (ENT-07 a ENT-11, sección 8.3.4): dos con arquitectos o ingenieros civiles (ENT-08 y ENT-09) y tres con propietarios de departamentos (ENT-07, ENT-10 y ENT-11). Para cada hipótesis se contrasta la retroalimentación cualitativa y las puntuaciones de escala (1 a 5) con el objetivo cuantificable definido en su Experiment Card (sección 8.1.5).
+Esta sección analiza los resultados de las diez Experiment Cards (sección 8.1.5) frente a su criterio de éxito. Antes de interpretarlos se deben considerar tres limitaciones:
 
-Antes de interpretar los resultados se deben considerar tres limitaciones:
+- **Origen de los datos.** Parte de las mediciones se hizo en una máquina local y parte con el historial del CI. Lo que mejora en local puede no mejorar en el CI (E-01 v2), por eso cada resultado declara su origen.
+- **Tamaño de las muestras.** Las corridas repetidas permiten detectar una diferencia visible o un comportamiento estable, pero varias mediciones se hicieron una sola vez por nivel (E-10) o con pocas corridas (E-01, E-04), y no son medianas estadísticas.
+- **Validez del contexto.** Las mediciones de rendimiento y carga se hicieron en un solo host; los resultados describen esa configuración, no el comportamiento en producción con tráfico real.
 
-- **Tamaño de muestra.** Con n = 5 (dos o tres participantes por experimento) no es posible realizar la prueba de diferencia de proporciones definida en la sección 8.2.5, que requiere entre 232 y 615 usuarios por grupo. Por lo tanto, **ninguna hipótesis nula (H0) puede rechazarse todavía**. Los resultados indican la dirección de la evidencia y revelan fricciones, pero no confirman ningún efecto.
-- **Intención frente a comportamiento.** Las puntuaciones miden la intención declarada por los participantes (por ejemplo, "qué tan probable es que vincules un dispositivo"), no el comportamiento observado durante 7, 14 o 30 días que miden las métricas principales.
-- **Mecanismo frente a forma de ejecución.** Las entrevistas evaluaron el mecanismo de cada experimento (guiar la vinculación, avisar sobre el consumo, ofrecer plantillas, etc.) sobre la variante descrita en la sección 8.3. Las conclusiones sobre el mecanismo aplican también a la versión *concierge* de las Experiment Cards, en la que el equipo ejecuta a mano ese mismo mecanismo; cuando un hallazgo exige ajustar esa versión, se indica en la interpretación.
+**Resultados por experimento**
 
-En las hipótesis 6 a 10 el guion de entrevista no incluyó un bloque específico, por lo que solo se dispone de evidencia indirecta (respuestas del bloque de cierre y de otros bloques) o de ninguna evidencia, y así se indica en cada caso.
+| Card | Resultado clave | ¿Cumple? | Interpretación | Decisión |
+|---|---|---|---|---|
+| **E-01** Gate 1 (Tier A) | Local: Gate 1 51.0 s contra 63.8 s (−20 %). CI: Gate 1 18 s y Gate 2 27 s; v2: 43 s contra 44.6 s. | No cumple (v1 y v2) | El costo fijo por test domina: filtrar tests mueve poco el total. El valor del Gate 1 es cortar el pipeline antes de las builds (48–54 s frente a 144–254 s del E2E). | Mantener el Gate 1 original; no adoptar la v2. |
+| **E-02** Convergent Testing | 10 de 10 fallos ubicados en un paso; 8 de 10 en una sola capa; capas bajas 3–5× más rápidas que el E2E. | Parcial | La estructura por capas indica dónde mirar primero, pero no se midió el tiempo humano de diagnóstico y 6 de los 10 fallos comparten fecha y paso. | Adoptar la metodología y cronometrar el diagnóstico (TS21). |
+| **E-03** MySQL 8.0 real | Sin base: 22/22 "verdes" en 67 ms sin probar nada. Con MySQL real: 0 fallos en 30 ejecuciones en base limpia. v2: carrera real en pagos detectada y corregida. | Cumple (v2) | Es el hallazgo de mayor valor: un defecto que dejaba al cliente sin suscripción activa con respuestas 200 solo apareció contra el motor real. | Adoptado (PR 8 y PR 9); pendientes TS16 y TS20. |
+| **E-04** Entrega del frontend | Login móvil 50 → 81 (repetición: 78), LCP 15.32 s → 3.91 s, 2.30 MB → 0.48 MB; escritorio 99. | Parcial | Las optimizaciones funcionan y se reprodujeron, pero el LCP móvil sigue sobre 2.5 s por el peso de PrimeVue (914 KB). | Adoptar; reducir PrimeVue (TS15). |
+| **E-05** Tests de arquitectura | v1: 4 de 4 contra microservicios y 0 de 1 acoplamientos. v2: 6 de 6. | Cumple (v2) | La v1 tenía un punto ciego; la v2 lo cierra y hace visibles 7 acoplamientos existentes. | Adoptado (PR 7) con *ratchet*. |
+| **E-06** E2E por rol | 27/27 escenarios en verde en 4 de 4 corridas, 0 reintentos; Builder y Owner con camino feliz propio. | Cumple | El E2E es el paso que más defectos reales detecta (8 de 10 fallos del historial). | Adoptar y extender a Devices y Analytics (TS17). |
+| **E-07** Seguridad en CI | 0 secretos en el historial; el secreto sembrado **no** se bloquea con la política "solo verificados"; `npm audit` habría fallado con 27 vulnerabilidades nuevas. | No cumple | Los gates de seguridad caducan sin que cambie el código, y la política de secretos es una decisión de riesgo. | Dependencias corregidas a 0 (PR 5); auditoría programada (TS13) y política de secretos (TS14). |
+| **E-08** BDD solo en PR | Pushes: 264 s → 153.5 s (−42 %). PR: 32 escenarios y 139 pasos en verde en 105 s. | Cumple | El costo del BDD se paga solo donde aporta; la contrapartida es detectar una historia rota recién en el PR. | Mantener la condición. |
+| **E-09** Evidence ledger | 25 de 25 riesgos con dueño y fecha; 6 de 6 contextos con ledger; varias fechas vencidas. | Cumple | El ledger mide la disciplina de registro, no la de seguimiento. | Mantener; chequeo de fechas vencidas (TS18). |
+| **E-10** Capacidad del login | p95: 182 ms (1), 301 ms (10), 2 051 ms (50) y 6 634 ms (100); 0 errores; techo de ~40 rps. v2: BCrypt aislado rinde ~36–40 verificaciones/s. | No cumple | El login no se cae, se degrada; la causa demostrada es el costo deliberado del hash de contraseñas. | No reducir el costo del hash; evaluar Argon2id y escalar (TS19). |
 
----
+**Resumen de resultados**
 
-#### **Hipótesis 1 (EC-01 / Q-03): Prueba gratuita del plan Professional**
+| Resultado | Cards | Cantidad |
+|---|---|---|
+| Cumple (incluye v2) | E-03, E-05, E-06, E-08, E-09 | 5 |
+| Parcial | E-02, E-04 | 2 |
+| No cumple | E-01, E-07, E-10 | 3 |
 
-**Resultados obtenidos:** Los dos constructores (ENT-08 y ENT-09) entendieron que la prueba otorga 14 días de acceso al plan Professional, y ambos valoraron que no se les pidieran datos bancarios para activarla. Sin embargo, ninguno tuvo claro qué ocurre al día 15: ENT-08 temía perder la configuración cargada, y ENT-09 no sabía si el servicio se corta de inmediato o si existe un periodo de gracia. ENT-09 añadió que en su empresa no se aprueba ningún cobro sin orden de compra y facturación con RUC. Ante el aviso de "te quedan 3 días", ambos describieron un proceso de aprobación interna: ENT-08 pasaría un resumen a su gerente de operaciones, y ENT-09 pediría una cotización formal con factura. La intención de contratar fue de 4/5 (ENT-08) y 3/5 (ENT-09), con un promedio de 3.5/5.
+**Hallazgos que conviene tener presentes**
 
-**Análisis:** La intención declarada es moderadamente favorable y compatible con la dirección de la hipótesis (conversión a pago del 10 % al 18 % en 30 días). No obstante, la evidencia revela dos riesgos para la métrica principal. El primero es la incertidumbre sobre el fin de la prueba, que reduce la confianza en la oferta. El segundo, más importante para el diseño del experimento, es que la decisión de compra en una empresa pasa por aprobaciones internas (gerencia, orden de compra, facturación). Esto puede hacer que una conversión real ocurra después de la ventana de 30 días definida en la métrica M-01 y que el experimento subestime el efecto de la prueba.
+1. **Los tests de MySQL no corrían contra MySQL en el CI** (E-03): pasaban en 67 ms sin base real. Corregido el 23/11/2026 (PR 8); al hacerlo apareció una carrera real en la confirmación de pagos, corregida en el PR 9.
+2. **El gate de `npm audit` habría fallado** (E-07) con 1 vulnerabilidad crítica y 18 altas. Corregido el 23/11/2026: la auditoría quedó en 0 vulnerabilidades, sin regresiones.
+3. **El acoplamiento entre módulos no tenía protección** (E-05). Corregido para lo nuevo el 23/11/2026 (PR 7); quedan 7 acoplamientos existentes como deuda visible.
+4. **El BDD limitado a Pull Requests funciona en el CI** (E-08): se ejecutó y pasó en un PR (32 escenarios, 105 s) y la condición ahorra 42 % del job en cada push.
+5. **El Gate 1 no acelera los tests tanto como se esperaba** (E-01): ahorra ~20 % en local; la variante v2 que lo aceleraba en local no mejoró el CI y se descartó.
+6. **El secreto falso no se bloquea con la configuración actual de TruffleHog** (E-07), porque solo falla con secretos verificados.
+7. **El login se estanca en ~40 solicitudes por segundo** (E-10): a 50 usuarios simultáneos el p95 es 2.05 s.
 
-**Interpretación:** La prueba gratuita reduce la barrera de entrada y genera interés en evaluar el producto, lo que sugiere una validación preliminar favorable de la creencia. Antes de ejecutar el experimento se recomienda explicar en el correo de la oferta qué pasa al día 15 con el acceso y con los datos cargados, aclarar que no hay cobro automático e indicar cómo se factura con RUC. También se recomienda evaluar si la ventana de conversión de 30 días debe ampliarse para el segmento B2B, o al menos registrar como medida secundaria las solicitudes de cotización formal.
+**Qué no se validó**
 
----
+- **CodeQL** (E-07): solo corre en GitHub; se usó el tiempo del historial.
+- **Tiempo humano de diagnóstico** (E-02): requiere cronometrar a personas.
+- **Los 5 defectos Tier A inyectados** (E-01): se sustituyeron por el historial real de fallos.
+- **Causa del fallo único de MySQL en base reutilizada** (E-03): no se reprodujo en base limpia.
+- **Carga completa con repeticiones** (E-10): se midió una corrida por nivel y no se probó Argon2id.
+- Se descartó una card anterior de A/B sobre los planes de suscripción porque requería usuarios reales; E-10 la reemplaza.
 
-#### **Hipótesis 2 (EC-02 / Q-01): Guía de vinculación del primer dispositivo**
+**Conclusiones generales del análisis**
 
-**Resultados obtenidos:** Los tres propietarios (ENT-07, ENT-10 y ENT-11) valoraron positivamente recibir la guía justo después del registro. ENT-10 señaló que evita la sensación de "entrar a una pantalla vacía", y ENT-07 indicó que sin ella buscaría un botón para agregar el dispositivo o le escribiría a la constructora para preguntar. Se identificaron tres fricciones: el término "unidad" generó dudas sobre si se refería al departamento o al equipo (ENT-07, y ENT-10 sugirió un ejemplo como "Ej. Dpto 504"); el tipo de dispositivo de la terma no figuraba con ese nombre (ENT-11); y dos participantes no tenían claro dónde retomar el proceso si lo posponían (ENT-07 y ENT-11). La probabilidad declarada de vincular un dispositivo en la primera semana fue de 4/5, 5/5 y 4/5, con un promedio de 4.3/5.
-
-**Análisis:** La evidencia es favorable y consistente con la dirección de la hipótesis (activación del 45 % al 57 % en 7 días). Las respuestas confirman el supuesto del que parte el experimento: sin una guía, el propietario no sabe por dónde empezar y puede recurrir a la constructora. Las dos puntuaciones de 4/5 se condicionaron a tener el equipo a la mano, lo que indica que parte de la no activación puede deberse a factores ajenos a la guía (por ejemplo, que el equipo aún no esté instalado).
-
-**Interpretación:** Guiar la vinculación del primer dispositivo reduce la incertidumbre inicial del propietario, lo que sugiere una validación preliminar favorable, sujeta a confirmación con la tasa de activación real a 7 días. Para la versión *concierge* se recomienda que la guía enviada por correo aclare que "unidad" se refiere al departamento (con un ejemplo), incluya cómo registrar termas e interruptores e indique cómo vincular más tarde desde el panel.
-
----
-
-#### **Hipótesis 3 (EC-03 / Q-02): Avisos personalizados y retorno semanal**
-
-**Resultados obtenidos:** Los tres propietarios afirmaron que abrirían la plataforma al recibir un aviso, sobre todo los de consumo alto o de dispositivo desconectado, para identificar el equipo y apagarlo a distancia. Ninguno supo qué umbral en kWh configurar: ENT-07 pidió que se le muestre su consumo promedio, ENT-10 pidió definirlo como un presupuesto mensual en soles y ENT-11 pidió un rango sugerido según el número de dormitorios. La tolerancia declarada fue de una alerta al día (ENT-11), una o dos (ENT-07) y dos o tres (ENT-10); por encima de ese límite, los tres las desactivarían. La utilidad percibida fue de 5/5, 5/5 y 4/5, con un promedio de 4.7/5, la más alta de todas las funcionalidades evaluadas.
-
-**Análisis:** La evidencia es la más favorable de todo el conjunto y apoya directamente el mecanismo de la hipótesis: el aviso es un motivo concreto para volver a la plataforma, lo que es compatible con el objetivo de elevar el retorno a 7 días del 40 % al 48 %. Las respuestas también confirman la necesidad del guardrail de desactivación de notificaciones (M-17), ya que los tres participantes fijaron un límite bajo de tolerancia.
-
-**Interpretación:** Los avisos sobre consumo y desconexión se perciben como la funcionalidad de mayor valor, lo que sugiere una validación preliminar favorable de la hipótesis, a la espera de confirmación con la tasa de retorno real. Para la versión *concierge* se recomienda que el formulario permita definir el umbral en soles o elegir un rango sugerido, y que el equipo no envíe más de un aviso diario por propietario.
-
----
-
-#### **Hipótesis 4 (EC-04 / Q-05): Guía de ayuda y solicitudes de soporte**
-
-**Resultados obtenidos:** Los cinco participantes vieron la guía. Cuatro consideraron que apareció en un buen momento (ENT-07, ENT-08, ENT-10 y ENT-11); ENT-10 y ENT-11 destacaron que llega justo cuando hay que poner el equipo en modo de emparejamiento. ENT-09 sintió que lo interrumpió mientras leía los precios y prefirió abrirla solo si la necesitaba. Sin embargo, solo ENT-07 indicó que, después de verla, no le quedaban dudas. Los otros cuatro escribirían a soporte: ENT-08 por los límites de dispositivos en proyectos de varias torres, ENT-09 por los tiempos de respuesta ante caídas y la capacitación, ENT-10 por la compatibilidad con routers de doble banda y ENT-11 por interruptores empotrados que no entran en modo de vinculación.
-
-**Análisis:** La evidencia es mixta. La guía resuelve las dudas sobre el procedimiento y su momento se percibe como adecuado, pero cuatro de cinco participantes mantuvieron una consulta para soporte. Esas consultas no tratan sobre cómo usar las pantallas, sino sobre casos técnicos particulares (routers, interruptores empotrados) o condiciones comerciales (proyectos de varias torres, SLA, capacitación). Esto pone en duda que una guía de procedimiento sea suficiente para reducir la tasa de solicitudes de soporte del 20 % al 14 %.
-
-**Interpretación:** La hipótesis no muestra una tendencia favorable clara: la guía mejora la comprensión, pero no elimina la necesidad de soporte, porque las dudas que persisten están fuera de su alcance. Se recomienda ampliar el contenido de la guía con una sección de problemas frecuentes de vinculación (bandas Wi-Fi, reinicio de interruptores) y separar las consultas comerciales, que deberían dirigirse a ventas y no contarse como solicitudes de soporte técnico en la métrica M-04.
-
----
-
-#### **Hipótesis 5 (EC-05 / Q-04): Plantillas de escenas predefinidas**
-
-**Resultados obtenidos:** Los tres propietarios prefirieron partir de plantillas antes que crear sus escenas desde cero. ENT-11 indicó que no tiene tiempo para programar reglas, y ENT-07 y ENT-11 usarían "Salir de casa" a diario. Sin embargo, los tres tuvieron dudas sobre qué cambia exactamente cada escena: ENT-07 no entendió qué hace "Modo ahorro" con el aire acondicionado, ENT-10 pidió una vista previa con los valores que se aplicarán y ENT-11 no sabía si "Modo noche" apagaría también las luces de los dormitorios de sus hijos. Además, solicitaron nuevas plantillas: "Llegar a casa" (ENT-07), "Modo trabajo" (ENT-10) y "Fin de semana fuera" (ENT-11). La probabilidad de usar una escena en el primer mes fue de 4/5 en los tres casos.
-
-**Análisis:** La preferencia unánime por las plantillas es consistente con la creencia del experimento (que partir de escenas ya armadas aumenta su adopción frente a crearlas desde cero) y con el objetivo de elevar la solicitud de escenas del 25 % al 37 %. La falta de claridad sobre el efecto de cada plantilla es un riesgo: si el propietario no sabe qué cambiará, puede no solicitarla, o desvincular dispositivos tras un resultado inesperado (guardrail M-21).
-
-**Interpretación:** Las plantillas reducen el esfuerzo de configuración y generan intención de uso, lo que sugiere una validación preliminar favorable. Para la versión *concierge* se recomienda que el correo describa, para cada plantilla, qué dispositivos y ambientes modifica y con qué valores, y que se evalúe incluir las plantillas solicitadas, en especial "Llegar a casa", que complementa a "Salir de casa".
-
----
-
-#### **Hipótesis 6 (EC-06 / Q-08): Correo de invitación y recordatorio para propietarios**
-
-**Resultados obtenidos:** Las entrevistas To-Be no incluyeron un bloque sobre el registro por invitación, por lo que no se dispone de evidencia directa. La única evidencia relacionada es previa: el hallazgo P11 de la evaluación heurística (sección 6.3.3), que identificó que la regla de registro por invitación no se explica en ningún momento y que permanece pendiente.
-
-**Análisis:** Sin datos, no es posible pronunciarse sobre la dirección de la hipótesis (registro de propietarios invitados del 55 % al 67 % en 14 días).
-
-**Interpretación:** La hipótesis queda pendiente de evaluación. Dado que el registro por invitación es la puerta de entrada de todo el segmento B2C, se recomienda incluir en la próxima ronda de entrevistas una tarea en la que el propietario reciba el correo de invitación y explique qué haría a continuación.
-
----
-
-#### **Hipótesis 7 (EC-07 / Q-09): Resumen semanal de consumo energético**
-
-**Resultados obtenidos:** No se evaluó un resumen semanal, pero hubo evidencia indirecta en otros bloques. Al preguntarles qué agregarían, ENT-10 pidió "un gráfico simple que compare mi consumo de esta semana contra la pasada", que es justamente el contenido del resumen. Además, los tres propietarios pidieron ver el consumo en soles en lugar de kWh (ENT-07, ENT-10 y ENT-11), y ENT-07 identificó como su principal problema que "el recibo llega a fin de mes y ya es tarde para hacer algo".
-
-**Análisis:** La evidencia indirecta apoya el supuesto de la hipótesis: los propietarios quieren conocer su consumo antes del recibo y compararlo en el tiempo. No permite, sin embargo, anticipar si esa información cambiará su comportamiento lo suficiente para reducir el consumo en al menos 10 % entre la semana 1 y la semana 4.
-
-**Interpretación:** La hipótesis queda pendiente de evaluación, aunque con una señal favorable sobre el interés en la información. Se recomienda que el resumen semanal de la versión *concierge* exprese el consumo en soles además de kWh.
-
----
-
-#### **Hipótesis 8 (EC-08 / Q-06, exploratoria): Punto de abandono en el onboarding de propietarios**
-
-**Resultados obtenidos:** Las entrevistas no midieron tasas de paso entre etapas, pero las tres fricciones del onboarding que identificaron los propietarios se concentran en el paso de vinculación del primer dispositivo: el término "unidad", el tipo de dispositivo de la terma y la falta de un acceso claro para retomar la vinculación. En las etapas de registro y creación de perfil no se reportaron dudas.
-
-**Análisis:** La evidencia cualitativa es consistente con la creencia de la Experiment Card, que ubica el mayor abandono entre la creación del perfil y la vinculación del dispositivo. Tres participantes no permiten estimar tasas de paso ni aplicar la prueba chi-cuadrado prevista.
-
-**Interpretación:** Hay una señal preliminar a favor de la creencia, que debe confirmarse con el análisis del embudo sobre los datos del backend y de Google Analytics (≈ 385 propietarios).
-
----
-
-#### **Hipótesis 9 (EC-09 / Q-10, exploratoria): Punto de abandono en el embudo B2B**
-
-**Resultados obtenidos:** Los dos constructores completaron sin dificultad el paso de la landing page al registro y notaron que el plan Professional quedaba preseleccionado. Sus dudas y objeciones se concentraron en la etapa de contratación: qué ocurre al terminar la prueba, la facturación con RUC, la ausencia de renovación automática y la necesidad de aprobación interna antes de pagar (ENT-08 y ENT-09).
-
-**Análisis:** La evidencia es consistente con la creencia de la Experiment Card, que ubica la mayor pérdida entre la consulta del catálogo de planes y la contratación. Con dos participantes no es posible estimar tasas de paso.
-
-**Interpretación:** Hay una señal preliminar a favor de la creencia. Si el análisis del embudo con datos reales la confirma, la principal barrera de conversión B2B sería administrativa (facturación y aprobación) y no la falta de conocimiento del producto, lo que debería considerarse al interpretar el resultado de la hipótesis 1.
-
----
-
-#### **Hipótesis 10 (EC-10 / Q-07, exploratoria): Módulos del panel más consultados**
-
-**Resultados obtenidos:** No se midió la frecuencia de uso por módulo. En el bloque de cierre, al preguntar qué fue lo más útil, los cinco participantes mencionaron el control centralizado o las alertas de consumo y desconexión; ninguno mencionó los módulos de temperatura o agua. Los tres propietarios pidieron ver el consumo energético en soles.
-
-**Análisis:** La evidencia indirecta es consistente con la creencia de que los módulos de energía son los más valorados. Sin embargo, el valor percibido en una entrevista no equivale a la frecuencia de consulta que mide la métrica M-23.
-
-**Interpretación:** Hay una señal preliminar a favor de la creencia, que debe confirmarse con los datos de uso por módulo de Google Analytics y Firebase Analytics (≈ 385 propietarios activos).
-
----
-
-#### **Resumen de resultados**
-
-| Hipótesis | Evidencia disponible | Participantes | Puntuación promedio | Dirección de la evidencia | Estado de H0 |
-|---|---|:---:|:---:|---|---|
-| H1 · Prueba gratuita (EC-01) | Directa | ENT-08, 09 | 3.5 / 5 | Favorable, con riesgos (fin de la prueba y aprobación interna) | No rechazada (pendiente de experimento) |
-| H2 · Guía de vinculación (EC-02) | Directa | ENT-07, 10, 11 | 4.3 / 5 | Favorable | No rechazada (pendiente de experimento) |
-| H3 · Avisos personalizados (EC-03) | Directa | ENT-07, 10, 11 | 4.7 / 5 | Favorable | No rechazada (pendiente de experimento) |
-| H4 · Guía de ayuda (EC-04) | Directa | Los cinco | — | Mixta: 4 de 5 aún escribirían a soporte | No rechazada (pendiente de experimento) |
-| H5 · Plantillas de escenas (EC-05) | Directa | ENT-07, 10, 11 | 4.0 / 5 | Favorable, con riesgo (efecto de cada escena poco claro) | No rechazada (pendiente de experimento) |
-| H6 · Correo de invitación (EC-06) | Ninguna | — | — | Sin evidencia | Pendiente de evaluación |
-| H7 · Resumen semanal (EC-07) | Indirecta | ENT-07, 10, 11 | — | Señal favorable sobre el interés | Pendiente de evaluación |
-| H8 · Abandono en el onboarding (EC-08) | Indirecta | ENT-07, 10, 11 | — | Consistente con la creencia | Pendiente de evaluación |
-| H9 · Abandono en el embudo B2B (EC-09) | Indirecta | ENT-08, 09 | — | Consistente con la creencia | Pendiente de evaluación |
-| H10 · Módulos más consultados (EC-10) | Indirecta | Los cinco | — | Consistente con la creencia | Pendiente de evaluación |
-
-**Probabilidad de recomendación.** Las respuestas a la pregunta de recomendación (0 a 10) fueron 8, 7, 8, 9 y 8, con un promedio de 8.0. Calculado como NPS (porcentaje de promotores con 9 o 10 menos porcentaje de detractores con 0 a 6), el resultado es **+20**: un promotor (ENT-10), cuatro pasivos y ningún detractor. Este valor sirve como referencia inicial para la métrica M-06, aunque con cinco respuestas no es representativo.
-
-#### **Conclusiones generales del análisis**
-
-En esta ronda preliminar de entrevistas, cuatro de las cinco hipótesis evaluadas directamente (H1, H2, H3 y H5) mostraron una tendencia cualitativa favorable y alineada con su Experiment Card; los avisos personalizados (H3) obtuvieron la valoración más alta (4.7/5). La guía de ayuda (H4) mostró una tendencia mixta, porque las dudas que persisten son técnicas o comerciales y quedan fuera de su alcance. De las hipótesis sin bloque propio en la entrevista, H7 a H10 cuentan con señales indirectas consistentes con sus creencias, y H6 no tiene evidencia.
-
-Ninguna hipótesis puede considerarse validada: con cinco participantes no es posible rechazar ninguna hipótesis nula, y las métricas principales (conversión a pago, activación, retorno, solicitudes de soporte, adopción de escenas, registro de invitados y reducción del consumo) solo podrán evaluarse al ejecutar los experimentos con la escala calculada en la sección 8.2.5.
-
-Se identificaron cuatro ajustes que deben incorporarse antes de ejecutar los experimentos:
-
-1. **Fin de la prueba gratuita (H1):** explicar qué ocurre al día 15 con el acceso y los datos, confirmar que no hay cobro automático e indicar la facturación con RUC. También conviene revisar si 30 días bastan para medir la conversión B2B, dados los procesos de aprobación interna.
-2. **Umbral de los avisos (H3):** permitir definirlo en soles o con un rango sugerido, y limitar los avisos a uno por día.
-3. **Alcance de la guía de ayuda (H4):** añadir problemas frecuentes de vinculación y separar las consultas comerciales de las solicitudes de soporte técnico.
-4. **Claridad de las escenas (H5):** describir qué dispositivos, ambientes y valores modifica cada plantilla.
-
-Además, se repite en tres hipótesis (H3, H7 y H10) una misma necesidad no contemplada en el Question Backlog: **expresar el consumo en soles**. Este hallazgo se considera como insumo para la re-priorización del Question Backlog en la sección 8.4.2.
+Cinco de las diez cards cumplen su criterio, dos lo cumplen parcialmente y tres no lo cumplen. Los criterios no cumplidos no son fallos del experimento: en cada caso el resultado explicó la causa (el costo fijo de los tests en E-01, la política de secretos y la caducidad de los advisories en E-07, y el costo del hash en E-10) y llevó a una decisión concreta. El ciclo dejó cuatro cambios fusionados en `main` (PR 5, 7, 8 y 9), una variante descartada con evidencia (PR 6) y un defecto real de pagos corregido antes de que llegara a un cliente.
 
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
 
-Con los resultados analizados en la sección 8.4.1, el equipo volvió a puntuar las diez preguntas del Question Backlog (sección 8.1.4) e incorporó las nuevas preguntas que surgieron de las entrevistas de validación. El objetivo es que el siguiente ciclo de experimentación se concentre en las preguntas donde la incertidumbre sigue siendo mayor y donde los hallazgos revelaron riesgos que no se habían previsto.
+Con los resultados de la sección 8.4.1, el equipo volvió a puntuar las diez preguntas del Question Backlog (sección 8.1.4) e incorporó las nuevas preguntas que surgieron de los insights de las cards. Se mantienen los mismos cuatro criterios (escala de 1 a 5) y la misma fórmula:
 
-#### **Metodología de re-priorización**
+> **Prioridad = (5 − Confianza) + Riesgo + Impacto + Interés.** En caso de empate, se prioriza la pregunta con mayor Riesgo y, si el empate persiste, la de mayor Impacto.
 
-Para que las puntuaciones nuevas sean comparables con las originales, se mantienen los mismos cuatro criterios (escala de 1 a 5) y la misma fórmula de la sección 8.1.4:
+Los hallazgos modifican las puntuaciones así: la **Confianza** sube cuando la card dio una respuesta clara y estable; el **Riesgo** sube cuando el experimento reveló una consecuencia no prevista; y el **Interés** sube cuando la respuesta quedó abierta y bloquea una decisión.
 
-> **Prioridad = (5 − Confianza) + Riesgo + Impacto + Interés.** En caso de empate, se prioriza la pregunta con mayor Riesgo y, si el empate persiste, la de mayor Impacto (este segundo criterio se añade porque el backlog ampliado produjo empates que el Riesgo no resolvía).
+**Re-puntuación de las preguntas originales**
 
-Los hallazgos de la sección 8.4.1 modifican las puntuaciones de la siguiente manera:
+| Pregunta | Puntuación original (C · R · I · In = P) | Puntuación nueva (C · R · I · In = P) | Cambio | Justificación |
+|---|:---:|:---:|:---:|---|
+| Q-03 — MySQL 8.0 real | 2 · 5 · 5 · 4 = 17 | 4 · 5 · 5 · 3 = 14 | −3 | La respuesta es clara y ya se adoptó; el riesgo sigue alto por el sembrado no atómico y los tests que reportan verde sin ejecutarse. |
+| Q-07 — Seguridad en CI | 2 · 5 · 4 · 4 = 16 | 2 · 5 · 4 · 5 = 17 | +1 | El criterio no se cumplió y la política de secretos sigue sin decidirse: el interés sube. |
+| Q-10 — Capacidad del login | 1 · 4 · 4 · 4 = 16 | 3 · 4 · 4 · 4 = 14 | −2 | La causa quedó demostrada (BCrypt), pero falta decidir cómo escalar con medianas. |
+| Q-06 — E2E por rol | 3 · 4 · 4 · 4 = 14 | 4 · 4 · 4 · 3 = 12 | −2 | Cumple para IAM; queda abierta la extensión a Devices y Analytics. |
+| Q-04 — Rendimiento del frontend | 2 · 3 · 4 · 4 = 14 | 3 · 3 · 4 · 4 = 13 | −1 | Se sabe que las optimizaciones funcionan; el LCP móvil sigue sobre la meta. |
+| Q-05 — Tests de arquitectura | 3 · 4 · 4 · 3 = 13 | 5 · 3 · 4 · 2 = 9 | −4 | Respondida y adoptada (6 de 6); el *ratchet* contiene la deuda. |
+| Q-01 — Gate 1 (Tier A) | 2 · 3 · 3 · 4 = 13 | 4 · 2 · 3 · 2 = 8 | −5 | Respondida: no acelera; su valor es cortar antes de las builds. |
+| Q-02 — Convergent Testing | 2 · 3 · 3 · 3 = 12 | 3 · 3 · 3 · 3 = 11 | −1 | La localización por capa se confirmó; falta el tiempo humano. |
+| Q-08 — BDD solo en Pull Requests | 3 · 3 · 3 · 3 = 11 | 5 · 2 · 3 · 2 = 7 | −4 | Respondida en el CI (−42 % por push y 32/32 en un PR). |
+| Q-09 — Evidence ledger | 3 · 2 · 3 · 3 = 10 | 4 · 3 · 3 · 3 = 10 | = | La Confianza sube (25 de 25 medidos), pero el Riesgo también, porque hay fechas de revisión vencidas sin seguimiento; ambos cambios se compensan. |
 
-- **Confianza:** sube cuando la evidencia fue favorable y consistente entre participantes, porque una pregunta de la que ya se tiene una idea de la respuesta necesita menos experimentación. Baja cuando la evidencia fue mixta o contradijo la creencia.
-- **Riesgo:** sube cuando las entrevistas revelaron una consecuencia negativa que no se había previsto (por ejemplo, que la ventana de medición sea demasiado corta o que una escena produzca cambios inesperados).
-- **Impacto:** se mantiene, salvo que un hallazgo cambie el valor de negocio de la pregunta.
-- **Interés:** sube cuando los participantes mencionaron el tema de forma espontánea o con especial énfasis.
+C = Confianza, R = Riesgo, I = Impacto, In = Interés, P = Prioridad.
 
-En todos los casos, una confianza mayor **no significa que la hipótesis esté validada**: con cinco entrevistas no se rechazó ninguna hipótesis nula, y las preguntas Belief-led siguen requiriendo su experimento.
+**Nuevas preguntas identificadas**
 
-#### **Re-puntuación de las preguntas originales**
+| ID | Nueva pregunta | Origen | C · R · I · In = P | Justificación |
+|---|---|---|:---:|---|
+| Q-11 | ¿Reportar como omitidos los tests opcionales que no se ejecutan evita que el CI muestre "verde" sin haber probado nada? | E-03 | 2 · 5 · 4 · 4 = 16 | Sin la variable de conexión, 22 tests pasaban en 67 ms sin tocar una base; el riesgo de una falsa seguridad es alto. |
+| Q-12 | ¿Una auditoría de dependencias programada detecta los advisories nuevos antes del siguiente push? | E-07 | 2 · 4 · 4 · 4 = 15 | El gate caducó entre octubre y noviembre sin cambios de código. |
+| Q-13 | ¿Importar solo los componentes usados de PrimeVue lleva el LCP móvil por debajo de 2.5 s? | E-04 | 2 · 3 · 4 · 4 = 14 | PrimeVue aporta 914 KB de JS inicial y es el responsable identificado del LCP móvil. |
+| Q-14 | ¿Compartir el host de prueba entre tests de API reduce el costo fijo de la suite? | E-01 | 1 · 2 · 3 · 3 = 12 | Cada test de API levanta su propio host (~60 hosts); es la palanca probable para acelerar el feedback, aún sin medir. |
 
-| Pregunta | Orden original | Puntuación original (C · R · I · In = P) | Puntuación nueva (C · R · I · In = P) | Cambio | Justificación del cambio |
-|---|:---:|:---:|:---:|:---:|---|
-| Q-03 — Prueba gratuita y conversión B2B | 1 | 2 · 5 · 5 · 5 = **18** | 3 · 5 · 5 · 5 = **17** | −1 | La intención de contratar fue moderadamente favorable (3.5/5), por lo que la Confianza sube a 3. El Riesgo se mantiene en 5: ambos constructores describieron procesos de aprobación interna que podrían hacer que la conversión ocurra después de los 30 días medidos. Sigue siendo la pregunta de mayor prioridad. |
-| Q-01 — Vinculación del primer dispositivo | 2 | 2 · 5 · 5 · 4 = **17** | 3 · 5 · 5 · 4 = **16** | −1 | Los tres propietarios valoraron la guía (4.3/5) y confirmaron que sin ella no sabrían por dónde empezar, por lo que la Confianza sube a 3. Se mantiene en los primeros puestos porque la activación es el evento del que dependen las demás métricas B2C. |
-| Q-02 — Avisos y retorno semanal | 3 | 2 · 4 · 5 · 4 = **16** | 3 · 4 · 5 · 5 = **16** | = | Fue la funcionalidad mejor valorada (4.7/5) y los tres propietarios dijeron que abrirían la plataforma al recibir un aviso, por lo que la Confianza sube a 3. El Interés sube a 5 porque los cinco participantes mencionaron las alertas como lo más útil. Ambos cambios se compensan. |
-| Q-08 — Invitación y registro de propietarios | 4 | 2 · 4 · 5 · 3 = **15** | 2 · 4 · 5 · 3 = **15** | = | Las entrevistas no incluyeron un bloque sobre el registro por invitación, por lo que no hay evidencia que modifique sus puntuaciones. |
-| Q-09 — Resumen semanal y reducción del consumo | 5 | 3 · 4 · 4 · 3 = **13** | 3 · 4 · 4 · 4 = **14** | +1 | Los tres propietarios pidieron conocer su consumo antes del recibo, y uno pidió comparar su consumo de una semana con la anterior. El Interés sube a 4. La Confianza no cambia, porque el interés en la información no demuestra que cambie el comportamiento de consumo. |
-| Q-06 — Punto de abandono en el onboarding | 6 | 2 · 3 · 4 · 3 = **13** | 3 · 3 · 4 · 3 = **12** | −1 | Las fricciones del onboarding que mencionaron los propietarios se concentraron en el paso de vinculación, lo que coincide con la creencia de la Experiment Card. La Confianza sube a 3. |
-| Q-05 — Guía de ayuda y soporte | 7 | 3 · 3 · 4 · 3 = **12** | 2 · 3 · 4 · 3 = **13** | +1 | Fue el único resultado mixto: cuatro de cinco participantes seguirían escribiendo a soporte después de ver la guía, porque sus dudas eran técnicas o comerciales. La evidencia contradice en parte la creencia, por lo que la Confianza baja a 2. |
-| Q-10 — Punto de abandono en el embudo B2B | 8 | 2 · 3 · 3 · 2 = **11** | 3 · 3 · 3 · 3 = **11** | = | Las objeciones de los constructores se concentraron en la contratación (fin de la prueba, facturación y aprobación interna), lo que coincide con la creencia; la Confianza sube a 3. El Interés también sube a 3, porque su resultado ayudará a interpretar el de Q-03. Ambos cambios se compensan. |
-| Q-04 — Plantillas de escenas | 9 | 3 · 2 · 3 · 4 = **11** | 3 · 3 · 3 · 4 = **12** | +1 | Los tres propietarios prefirieron las plantillas (4.0/5), pero ninguno tuvo claro qué cambiaba exactamente cada escena. El Riesgo sube a 3, porque una escena con efectos inesperados puede llevar a desvincular dispositivos (guardrail M-21). |
-| Q-07 — Módulos del panel más consultados | 10 | 3 · 2 · 3 · 3 = **10** | 4 · 2 · 3 · 3 = **9** | −1 | Los cinco participantes señalaron el control centralizado y las alertas de consumo como lo más útil, y ninguno mencionó los módulos de temperatura o agua. La Confianza sube a 4. |
+**Question Backlog re-priorizado**
 
-*C = Confianza, R = Riesgo, I = Impacto, In = Interés, P = Prioridad.*
+| Nuevo orden | Pregunta | C | R | I | In | Prioridad | Orden anterior | Movimiento |
+|:---:|---|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| 1 | Q-07 — Seguridad en CI | 2 | 5 | 4 | 5 | **17** | 2 | ▲ 1 |
+| 2 | Q-11 — Tests opcionales reportados como omitidos | 2 | 5 | 4 | 4 | **16** | Nueva | ▲ Nueva |
+| 3 | Q-12 — Auditoría programada de dependencias | 2 | 4 | 4 | 4 | **15** | Nueva | ▲ Nueva |
+| 4 | Q-03 — MySQL 8.0 real | 4 | 5 | 5 | 3 | **14** | 1 | ▼ 3 |
+| 5 | Q-10 — Capacidad del login | 3 | 4 | 4 | 4 | **14** | 3 | ▼ 2 |
+| 6 | Q-13 — Importación selectiva de PrimeVue | 2 | 3 | 4 | 4 | **14** | Nueva | ▲ Nueva |
+| 7 | Q-04 — Rendimiento del frontend | 3 | 3 | 4 | 4 | **13** | 5 | ▼ 2 |
+| 8 | Q-06 — E2E por rol | 4 | 4 | 4 | 3 | **12** | 4 | ▼ 4 |
+| 9 | Q-14 — Host de prueba compartido | 1 | 2 | 3 | 3 | **12** | Nueva | ▲ Nueva |
+| 10 | Q-02 — Convergent Testing | 3 | 3 | 3 | 3 | **11** | 8 | ▼ 2 |
+| 11 | Q-09 — Evidence ledger | 4 | 3 | 3 | 3 | **10** | 10 | ▼ 1 |
+| 12 | Q-05 — Tests de arquitectura | 5 | 3 | 4 | 2 | **9** | 6 | ▼ 6 |
+| 13 | Q-01 — Gate 1 (Tier A) | 4 | 2 | 3 | 2 | **8** | 7 | ▼ 6 |
+| 14 | Q-08 — BDD solo en Pull Requests | 5 | 2 | 3 | 2 | **7** | 9 | ▼ 5 |
 
-#### **Nuevas preguntas identificadas**
+> **Desempates aplicados:** Q-03, Q-10 y Q-13 suman 14; Q-03 va primero por mayor Riesgo (5) y Q-10 antes que Q-13 por mayor Riesgo (4 frente a 3). Q-06 y Q-14 suman 12, y Q-06 va primero por mayor Riesgo (4 frente a 2).
 
-Las entrevistas revelaron necesidades que el backlog original no contemplaba. Se incorporan como nuevas preguntas, redactadas para poder responderse sin modificar las aplicaciones (en versión *concierge* o con datos ya existentes), igual que las Experiment Cards de la sección 8.1.5:
+**Conclusión de la re-priorización**
 
-| ID | Nueva pregunta | Tipo | Origen | C · R · I · In = P | Justificación |
-|---|---|---|---|:---:|---|
-| Q-11 | ¿Permitir que el propietario defina el umbral de los avisos de consumo en soles, o que elija un rango sugerido según el tamaño de su departamento, incrementa el porcentaje de propietarios que configuran su umbral? | Belief-led | ENT-07, ENT-10, ENT-11 (H3, H7 y H10) | 2 · 2 · 4 · 5 = **14** | Ningún propietario supo qué umbral en kWh configurar, y los tres pidieron ver el consumo en soles. Es la necesidad que más se repitió en las entrevistas, por lo que su Interés es 5. Su Riesgo es bajo (2), porque equivocarse solo implica volver a expresar el consumo en kWh. |
-| Q-12 | ¿Explicar en la oferta de prueba gratuita qué ocurre al día 15 con el acceso y con los datos cargados, confirmar que no hay cobro automático e indicar cómo se factura con RUC incrementa el porcentaje de constructores que aceptan la prueba? | Belief-led | ENT-08, ENT-09 (H1) | 3 · 5 · 3 · 3 = **13** | Los dos constructores entendieron la prueba, pero no supieron qué pasaba al terminar, y uno condicionó la compra a la facturación con RUC. Como ambos señalaron las mismas dudas, la Confianza en que aclararlas ayuda es media (3). Su Riesgo es 5 porque, si la desconfianza impide aceptar la prueba, el experimento EC-01 no alcanzaría su muestra. |
-| Q-13 | ¿Cuánto tiempo transcurre entre el fin de la prueba gratuita y el pago efectivo de un constructor, considerando los procesos de aprobación interna de su empresa? | Exploratoria | ENT-08, ENT-09 (H1 y H9) | 1 · 4 · 4 · 3 = **15** | Ambos constructores describieron aprobaciones internas antes de pagar (gerencia, orden de compra, cotización formal). Se desconoce por completo su duración (Confianza 1), y de ella depende que la ventana de 30 días de la métrica M-01 sea válida. |
-| Q-14 | ¿Añadir a la guía de ayuda una sección de problemas frecuentes de vinculación (redes Wi-Fi de doble banda, interruptores que no entran en modo de vinculación) reduce el porcentaje de usuarios que abren una solicitud de soporte técnico frente a la guía de procedimiento sola? | Belief-led | ENT-10, ENT-11 (H4) | 2 · 4 · 3 · 3 = **13** | Las dudas que persistieron después de la guía fueron casos técnicos de vinculación que esta no cubre. La pregunta pone a prueba la explicación del resultado mixto de Q-05. |
-
-Para Q-04 no se crea una pregunta nueva: la falta de claridad sobre el efecto de cada escena se corrige como un ajuste de la Experiment Card EC-05 (describir los dispositivos, ambientes y valores que modifica cada plantilla), como se indicó en la sección 8.4.1.
-
-#### **Question Backlog re-priorizado**
-
-| Nuevo orden | Pregunta | Tipo | C | R | I | In | Prioridad | Orden anterior | Movimiento |
-|:---:|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | Q-03 — Prueba gratuita y conversión B2B | Belief-led | 3 | 5 | 5 | 5 | **17** | 1 | = |
-| 2 | Q-01 — Vinculación del primer dispositivo | Belief-led | 3 | 5 | 5 | 4 | **16** | 2 | = |
-| 3 | Q-02 — Avisos y retorno semanal | Belief-led | 3 | 4 | 5 | 5 | **16** | 3 | = |
-| 4 | Q-08 — Invitación y registro de propietarios | Belief-led | 2 | 4 | 5 | 3 | **15** | 4 | = |
-| 5 | Q-13 — Tiempo entre el fin de la prueba y el pago | Exploratoria | 1 | 4 | 4 | 3 | **15** | Nueva | ▲ Nueva |
-| 6 | Q-09 — Resumen semanal y reducción del consumo | Belief-led | 3 | 4 | 4 | 4 | **14** | 5 | ▼ 1 |
-| 7 | Q-11 — Umbral de avisos en soles | Belief-led | 2 | 2 | 4 | 5 | **14** | Nueva | ▲ Nueva |
-| 8 | Q-12 — Claridad de la oferta de prueba y facturación | Belief-led | 3 | 5 | 3 | 3 | **13** | Nueva | ▲ Nueva |
-| 9 | Q-14 — Problemas frecuentes de vinculación en la guía | Belief-led | 2 | 4 | 3 | 3 | **13** | Nueva | ▲ Nueva |
-| 10 | Q-05 — Guía de ayuda y soporte | Belief-led | 2 | 3 | 4 | 3 | **13** | 7 | ▼ 3 |
-| 11 | Q-06 — Punto de abandono en el onboarding | Exploratoria | 3 | 3 | 4 | 3 | **12** | 6 | ▼ 5 |
-| 12 | Q-04 — Plantillas de escenas | Belief-led | 3 | 3 | 3 | 4 | **12** | 9 | ▼ 3 |
-| 13 | Q-10 — Punto de abandono en el embudo B2B | Exploratoria | 3 | 3 | 3 | 3 | **11** | 8 | ▼ 5 |
-| 14 | Q-07 — Módulos del panel más consultados | Exploratoria | 4 | 2 | 3 | 3 | **9** | 10 | ▼ 4 |
-
-> **Desempates aplicados:** Q-01 y Q-02 suman 16, y Q-01 va primero por mayor Riesgo (5 frente a 4). Q-08 y Q-13 suman 15, empatan en Riesgo (4) y Q-08 va primero por mayor Impacto (5 frente a 4). Q-09 y Q-11 suman 14, y Q-09 va primero por mayor Riesgo (4 frente a 2). Q-12, Q-14 y Q-05 suman 13 y se ordenan por Riesgo (5, 4 y 3). Q-06 y Q-04 suman 12, empatan en Riesgo (3) y Q-06 va primero por mayor Impacto (4 frente a 3).
-
-Algunas preguntas originales bajan de posición aunque su puntuación casi no cambió: las nuevas preguntas, que tienen una puntuación igual o mayor, pasan a ocupar los puestos intermedios del backlog.
-
-#### **Preguntas despriorizadas**
-
-| Pregunta | Razón de la despriorización |
-|---|---|
-| Q-07 — Módulos del panel más consultados | Queda en el último lugar del backlog (9 puntos). Las entrevistas ya ofrecen una señal clara de que los módulos de energía y las alertas son los más valorados, y la pregunta no es urgente para la viabilidad del producto. Se responderá con los datos de uso que Google Analytics y Firebase Analytics ya registran, sin dedicarle un ciclo de experimentación propio. |
-| Q-10 — Punto de abandono en el embudo B2B | Baja del puesto 8 al 13. Las objeciones de los constructores ya ubican la principal barrera en la contratación, y la pregunta más específica sobre esa etapa (Q-13) pasa a tener prioridad. |
-| Q-06 — Punto de abandono en el onboarding | Baja del puesto 6 al 11. Las fricciones observadas ya apuntan al paso de vinculación, que se aborda directamente con Q-01. |
-
-#### **Ideas registradas para el siguiente ciclo**
-
-Algunos participantes propusieron ideas que todavía no justifican una pregunta propia, porque las mencionó una sola persona. Se registran como materia prima (sección 8.1.2) para el siguiente ciclo de experimentación:
-
-- Compartir el acceso a la cuenta con otro integrante del hogar (ENT-11).
-- Generar, al terminar la vinculación de un departamento, una ficha PDF con código QR para entregar al propietario (ENT-08).
-- Exportar reportes mensuales de consumo en Excel para la junta de propietarios y pagar con factura y RUC (ENT-09).
-- Nuevas plantillas de escenas: "Llegar a casa" (ENT-07), "Modo trabajo" (ENT-10) y "Fin de semana fuera" (ENT-11).
-
-#### **Conclusión de la re-priorización**
-
-Las tres preguntas de mayor prioridad (Q-03, Q-01 y Q-02) se mantienen en los primeros puestos y conforman el siguiente ciclo de experimentación, ya que siguen ligadas a la generación de ingresos, la activación y la retención de IoBuild. Su Confianza subió por la evidencia favorable de las entrevistas, pero continúan por encima del resto porque su Riesgo y su Impacto son los más altos del backlog y porque ninguna de sus hipótesis nulas ha sido rechazada todavía.
-
-El cambio más relevante del backlog es la entrada de la nueva pregunta exploratoria Q-13 en el quinto puesto. Su respuesta determina si la ventana de 30 días con la que se mide la conversión B2B es adecuada, por lo que conviene obtenerla en paralelo con el experimento EC-01 y no después. Los resultados mixtos de Q-05 explican además la entrada de Q-14, mientras que las preguntas exploratorias Q-06, Q-07 y Q-10 bajan de prioridad porque las entrevistas ya ofrecieron señales sobre sus respuestas.
+La seguridad de la cadena de entrega y la confiabilidad del propio CI pasan al frente: la pregunta más prioritaria es Q-07 y la segunda es la nueva Q-11, porque ambas tratan de evitar que el pipeline muestre "verde" sin proteger realmente al producto. Las preguntas ya respondidas y adoptadas (Q-01, Q-05 y Q-08) bajan al final del backlog. Estas prioridades ordenan el Sprint Backlog 6 (sección 8.3.3.1).
 
 ## 8.5. Continuous Learning
 
 ### 8.5.1. Shareback Session Artifacts: Learning Workflow
 
-El aprendizaje continuo de IoBuild se organiza mediante sesiones de *shareback*: reuniones al cierre de cada ciclo de experimentación en las que el equipo comparte la evidencia obtenida, la interpreta en conjunto y decide qué cambia en el producto y en el Question Backlog. Su propósito es que lo aprendido en un experimento no quede en manos de quien lo ejecutó, sino que se convierta en decisiones documentadas que orienten el siguiente ciclo. Esta sección describe el flujo de trabajo de aprendizaje y los artefactos que produce, aplicados a los resultados del primer ciclo (secciones 8.4.1 y 8.4.2).
+El aprendizaje continuo de IoBuild se organiza mediante sesiones de *shareback*: reuniones al cierre de cada ciclo de experimentación en las que el equipo comparte la evidencia, la interpreta en conjunto y decide qué cambia en el sistema y en el Question Backlog. Su propósito es que lo aprendido en un experimento no quede en manos de quien lo ejecutó, sino que se convierta en decisiones documentadas.
 
-#### **Flujo de trabajo de aprendizaje**
+**Flujo de trabajo de aprendizaje**
 
-Cada sesión de shareback sigue cuatro fases. Participan los cinco integrantes del equipo CcaritaTech, y en cada ciclo uno de ellos asume el rol de facilitador y otro el de responsable de documentar.
+Cada sesión de shareback sigue cuatro fases:
 
 **Fase 1: Recopilación de evidencia**
 
-- Consolidar, por cada Experiment Card, el valor esperado de la métrica principal frente al valor obtenido. En experimentos aún no ejecutados se registra que la métrica está pendiente.
-- Reunir la evidencia cualitativa: puntuaciones, citas y fricciones de las entrevistas de validación To-Be (sección 8.3.4).
-- Extraer de las fuentes existentes los datos que alimentan las métricas: la base de datos del backend (cuentas, dispositivos vinculados, suscripciones e inicios de sesión), Google Analytics y Firebase Analytics.
-- Registrar las observaciones del equipo durante la ejecución de las versiones *concierge* (correos enviados, respuestas recibidas, incidencias).
+- Consolidar, por cada Experiment Card, el criterio de éxito frente al resultado medido, indicando si el dato proviene de la máquina local o del CI.
+- Reunir los enlaces a las ejecuciones del CI, los Pull Requests y los ledgers que respaldan cada resultado.
 
 **Fase 2: Análisis y síntesis**
 
-- Comparar el resultado obtenido con la hipótesis de cada Experiment Card y decidir si se rechaza H0 o si la evidencia solo indica una dirección.
-- Identificar patrones que se repiten entre participantes y entre experimentos (por ejemplo, la petición de ver el consumo en soles, que apareció en tres hipótesis distintas).
-- Documentar las limitaciones de la evidencia: tamaño de la muestra, intención declarada frente a comportamiento observado y diferencias entre lo evaluado y la versión que se ejecutará.
+- Decidir si el criterio se cumple, se cumple parcialmente o no se cumple, y explicar la causa.
+- Identificar patrones que se repiten entre cards (por ejemplo, "verde" sin evidencia en E-03 y en E-09).
+- Documentar los límites de cada medición: número de corridas, una sola máquina y lo que no se validó.
 
 **Fase 3: Documentación de artefactos**
 
-- Actualizar el Reporte de Resultados y la Matriz de Aprendizajes.
+- Actualizar las Experiment Cards con sus resultados, su decisión, sus insights y, si corresponde, la v2.
 - Re-puntuar el Question Backlog e incorporar las nuevas preguntas.
-- Registrar los ajustes a las Experiment Cards antes de su ejecución.
-- Actualizar la Guía de Buenas Prácticas de experimentación.
+- Registrar en el To-Be Product Backlog las historias que derivan de cada decisión.
 
 **Fase 4: Difusión y aplicación**
 
-- Acordar qué experimentos se ejecutan en el siguiente ciclo, según el Question Backlog re-priorizado.
-- Aplicar los ajustes a las versiones *concierge* de las Experiment Cards (textos de los correos, formularios y guías).
-- Registrar en el Product Backlog las funcionalidades que solo se construirán si su experimento rechaza H0.
-- Compartir los aprendizajes con los stakeholders del curso y con los usuarios que participaron en las entrevistas, cuando corresponda.
+- Fusionar en `main` los cambios cuyo criterio se cumplió y cerrar con evidencia los que no.
+- Acordar qué preguntas se abordan en el siguiente ciclo, según el Question Backlog re-priorizado.
 
-```text
+```
 Evidencia ──► Análisis y síntesis ──► Artefactos ──► Difusión y aplicación
-(entrevistas,    (resultado vs.          (reporte, matriz,   (siguiente ciclo,
- backend, GA)     hipótesis, patrones)    backlog, guía)      ajustes a las cards)
+(CI, local,     (criterio vs.           (cards, backlog,   (PR fusionados,
+ PR, ledgers)    resultado, causa)       ledgers)           siguiente ciclo)
      ▲                                                                │
      └──────────────────── nuevo ciclo de experimentación ◄──────────┘
 ```
 
-#### **Artefactos generados en el primer ciclo**
+**Artefactos generados en el primer ciclo**
 
-**1. Reporte de Resultados de Experimentos**
-
-Corresponde a la sección 8.4.1. Para cada una de las diez hipótesis (EC-01 a EC-10) registra los resultados obtenidos, su análisis, su interpretación y el estado de su hipótesis nula, junto con una tabla resumen y las limitaciones de la evidencia. Su conclusión principal es que cuatro de las cinco hipótesis evaluadas directamente mostraron una tendencia favorable, que la guía de ayuda (EC-04) mostró un resultado mixto y que ninguna hipótesis nula puede rechazarse todavía.
+**1. Experiment Cards con resultados (sección 8.1.5).** Diez cards con su criterio de éxito, su resultado, su decisión y sus insights; cuatro de ellas con una iteración v2 (E-01, E-03, E-05 y E-10).
 
 **2. Matriz de Aprendizajes**
 
 | Categoría | Aprendizaje | Evidencia | Impacto | Acción derivada |
-|---|---|---|:---:|---|
-| Conversión B2B | La principal barrera para que un constructor pague no es conocer el producto, sino el proceso administrativo de su empresa: qué pasa al terminar la prueba, la facturación con RUC y la aprobación interna. | ENT-08, ENT-09 (H1, H9) | Alto | Aclarar el fin de la prueba y la facturación en la oferta de EC-01; nuevas preguntas Q-12 y Q-13. |
-| Medición | Una ventana de 30 días puede ser demasiado corta para medir la conversión B2B, porque las empresas necesitan aprobaciones internas antes de pagar. | ENT-08, ENT-09 (H1) | Alto | Investigar la duración real del ciclo de aprobación (Q-13) en paralelo con EC-01 antes de sacar conclusiones de la métrica M-01. |
-| Activación | Guiar la vinculación del primer dispositivo evita que el propietario se quede ante un panel vacío, pero la guía debe usar los términos del usuario: "unidad" se confunde con el equipo. | ENT-07, ENT-10, ENT-11 (H2) | Alto | Ajustar la guía de EC-02: ejemplo para "unidad" ("Ej. Dpto 504"), cómo registrar termas e interruptores y cómo vincular más tarde. |
-| Retención | Un aviso relevante es un motivo concreto para volver a la plataforma, pero la tolerancia es baja: entre uno y tres avisos al día. | ENT-07, ENT-10, ENT-11 (H3) | Alto | Limitar los avisos de EC-03 a uno por día y vigilar el guardrail de desactivación de notificaciones (M-17). |
-| Información de consumo | Los propietarios piensan su consumo en soles, no en kWh, y no saben qué umbral elegir. | ENT-07, ENT-10, ENT-11 (H3, H7, H10) | Alto | Ofrecer el umbral de EC-03 en soles o con un rango sugerido; expresar el resumen de EC-07 en soles; nueva pregunta Q-11. |
-| Autonomía y soporte | Una guía de procedimiento resuelve cómo usar las pantallas, pero no los casos técnicos (Wi-Fi de doble banda, interruptores empotrados) ni las consultas comerciales. | Los cinco participantes (H4) | Medio | Añadir problemas frecuentes de vinculación a la guía de EC-04, separar consultas comerciales de solicitudes de soporte y nueva pregunta Q-14. |
-| Confianza y transparencia | Antes de aceptar una acción, el usuario quiere saber exactamente qué va a pasar: qué cambia una escena y qué ocurre al terminar la prueba. | ENT-07, ENT-10, ENT-11 (H5); ENT-08, ENT-09 (H1) | Medio | Describir en EC-05 los dispositivos, ambientes y valores que modifica cada plantilla; aclarar el fin de la prueba en EC-01. |
+|---|---|---|---|---|
+| Medición | Lo que mejora en local puede no mejorar en el CI. | E-01 v2: −76 % en local y 0 % en el CI | Alto | Validar toda optimización de tiempos en el CI. |
+| Confiabilidad de las pruebas | "Verde" no es "probado": un test que retorna temprano o una base falsa dan seguridad aparente. | E-03: 22/22 en 67 ms sin base de datos | Alto | Servicio MySQL en el CI (PR 8); tests opcionales como omitidos (TS20). |
+| Integridad de los datos | Las operaciones de dinero necesitan exclusión explícita ante la concurrencia. | E-03 v2: 6 confirmaciones simultáneas y ninguna suscripción activa | Alto | Candado por constructor (PR 9). |
+| Seguridad | Los gates de seguridad caducan aunque el código no cambie. | E-07: CI verde en octubre y 27 vulnerabilidades en noviembre | Alto | Dependencias a 0 (PR 5); auditoría programada (TS13). |
+| Seguridad | La política "solo secretos verificados" deja pasar secretos reales no verificables. | E-07: secreto sembrado no bloqueado (exit 0) | Alto | Decidir la política de secretos (TS14). |
+| Arquitectura | Una regla de arquitectura se prueba inyectando la violación y se introduce como *ratchet* si ya hay deuda. | E-05: v1 0 de 1 acoplamientos; v2 6 de 6 | Medio | `ModuleDependencyTests` (PR 7). |
+| Rendimiento | La librería de UI fija un piso de rendimiento en móvil. | E-04: LCP móvil 3.91 s con 914 KB de PrimeVue | Medio | Importación selectiva (TS15). |
+| Capacidad | El costo del hash de contraseñas fija el techo del login. | E-10 v2: ~36–40 verificaciones/s, igual al techo de ~40 rps | Medio | Evaluar Argon2id y escalar (TS19). |
+| Proceso | Que un dato exista no significa que esté vigente. | E-09: 25 de 25 con fecha, varias vencidas | Bajo | Chequeo de fechas vencidas (TS18). |
 
-**3. Question Backlog actualizado**
+**3. Question Backlog re-priorizado (sección 8.4.2)** con cuatro preguntas nuevas (Q-11 a Q-14).
 
-Corresponde a la sección 8.4.2. Incluye la re-puntuación de las diez preguntas originales, cuatro nuevas preguntas (Q-11 a Q-14) derivadas de los aprendizajes de la matriz y tres preguntas despriorizadas (Q-06, Q-07 y Q-10). Las tres preguntas de mayor prioridad (Q-03, Q-01 y Q-02) conforman el siguiente ciclo, y Q-13 se investiga en paralelo con EC-01.
+**4. To-Be Product Backlog actualizado (sección 8.3.2)** con las historias del Sprint 6, cada una con el experimento que la origina.
 
-**4. Registro de ajustes a las Experiment Cards**
+**Lecciones aprendidas clave**
 
-Los aprendizajes no se traducen en cambios en las aplicaciones, sino en ajustes a las versiones *concierge* de las Experiment Cards, que se aplican antes de ejecutarlas:
+1. **Medir donde corre.** Lo que mejora en la máquina local puede no mejorar en el CI (E-01).
+2. **Verde no es probado.** Un test que retorna temprano o una base falsa dan una seguridad aparente (E-03).
+3. **Los gates caducan.** Un CI en verde hoy no garantiza verde mañana si las dependencias cambian (E-07).
+4. **Una regla de arquitectura se prueba inyectando la violación**, y se introduce como *ratchet* cuando ya hay deuda (E-05).
+5. **Un criterio no cumplido es información, no un fallo del experimento.** Cuando se itera, la v1 queda visible y la v2 justifica su cambio con datos, no con el resultado (E-01, E-03, E-05 y E-10).
 
-| Experiment Card | Ajuste | Origen |
-|---|---|---|
-| EC-01 — Prueba gratuita | El correo de la oferta explica qué pasa al día 15 con el acceso y los datos, confirma que no hay cobro automático e indica cómo se factura con RUC. | H1 |
-| EC-02 — Guía de vinculación | La guía aclara que "unidad" es el departamento, incluye termas e interruptores y explica cómo vincular más tarde desde el panel. | H2 |
-| EC-03 — Avisos personalizados | El formulario permite definir el umbral en soles o elegir un rango sugerido; el equipo envía como máximo un aviso por día. | H3 |
-| EC-04 — Guía de ayuda | La guía incluye problemas frecuentes de vinculación; las consultas comerciales se derivan a ventas y no se cuentan en la métrica M-04. | H4 |
-| EC-05 — Plantillas de escenas | El correo describe qué dispositivos, ambientes y valores modifica cada plantilla. | H5 |
-| EC-07 — Resumen semanal | El resumen expresa el consumo en soles, además de kWh. | H7 |
-
-Las funcionalidades que sugieren estos aprendizajes (por ejemplo, mostrar el consumo en soles en el panel) solo se registrarán en el Product Backlog si el experimento correspondiente rechaza H0, de acuerdo con la regla de la sección 8.3.
-
-**5. Guía de Buenas Prácticas de experimentación**
-
-- **Probar el mecanismo antes de construirlo.** Ejecutar primero una versión *concierge* o *Wizard of Oz* que ponga a prueba el mecanismo con el menor esfuerzo posible, y construir la funcionalidad solo si el experimento rechaza H0.
-- **Usar el lenguaje y las unidades del usuario.** Expresar los valores en las unidades con las que el usuario decide (soles, no kWh) y evitar términos internos ("unidad") sin un ejemplo.
-- **Decir qué va a pasar antes de pedir una acción.** Toda oferta o acción automática (prueba gratuita, escena, aviso) debe explicar de antemano su efecto y cómo revertirla.
-- **Comprobar que la ventana de medición se ajusta al ciclo real del usuario.** En el segmento B2B, considerar los tiempos de aprobación interna antes de fijar el periodo de la métrica principal.
-- **Separar las métricas de las causas ajenas al experimento.** Distinguir, por ejemplo, las consultas comerciales de las solicitudes de soporte técnico, para que la métrica refleje solo lo que la intervención puede cambiar.
-- **No confundir intención con comportamiento.** Las entrevistas revelan fricciones y dirección, pero ninguna hipótesis se considera validada hasta medir el comportamiento con la escala calculada.
-- **Checklist mínimo antes de ejecutar un experimento:** (1) hipótesis con H0 y métrica principal definida; (2) fuente de datos existente para cada medida; (3) guion de entrevista ligado a la hipótesis; (4) tamaño de muestra calculado; (5) guardrails y regla de detención acordados.
-
-#### **Métricas de efectividad del aprendizaje continuo**
+**Métricas de efectividad del aprendizaje continuo**
 
 | Métrica | Definición | Valor en el primer ciclo |
 |---|---|---|
-| Tasa de incorporación de aprendizajes | % de aprendizajes de la matriz que derivaron en una acción concreta (ajuste de una Experiment Card o nueva pregunta). | 7 de 7 (100 %) |
-| Cobertura del análisis | % de hipótesis del Question Backlog con un resultado documentado (evidencia directa, indirecta o ausencia de evidencia registrada). | 10 de 10 (100 %) |
-| Cobertura de evidencia directa | % de hipótesis evaluadas directamente en las entrevistas de validación. | 5 de 10 (50 %) |
-| Tiempo de ciclo de aprendizaje | Tiempo entre la identificación de un aprendizaje y su incorporación como ajuste o nueva pregunta. | Se medirá a partir del segundo ciclo. |
+| Cards con decisión documentada | % de cards con resultado, criterio evaluado y decisión | 10 de 10 (100 %) |
+| Cards iteradas con v2 | Cards cuyo resultado llevó a una segunda versión medida | 4 de 10 (E-01, E-03, E-05 y E-10) |
+| Cambios adoptados | Pull Requests fusionados en `main` como resultado de una card | 4 (PR 5, 7, 8 y 9) |
+| Variantes descartadas con evidencia | Pull Requests cerrados porque la variante no cumplió su criterio | 1 (PR 6) |
+| Defectos reales encontrados | Defectos del producto descubiertos por un experimento | 1 (carrera en la confirmación de pagos, E-03) |
+| Aprendizajes con acción | % de aprendizajes de la matriz que derivaron en un cambio o en una historia | 9 de 9 (100 %) |
 
-La cobertura de evidencia directa del 50 % indica la principal mejora para el siguiente ciclo: incluir en el guion de entrevistas un bloque para cada Experiment Card, en particular para EC-06 (correo de invitación), que hoy no tiene ninguna evidencia.
+**Cómo se hizo (reproducibilidad)**
 
-#### **Lecciones aprendidas clave**
-
-1. **Las barreras pueden no estar en el producto.** En el segmento B2B, la decisión de compra depende de procesos administrativos (facturación, aprobaciones) que ninguna mejora de la interfaz resuelve por sí sola.
-2. **El valor se percibe en las unidades del usuario.** La misma información de consumo resulta más útil en soles que en kWh, y esta necesidad apareció en tres experimentos distintos sin que el guion la preguntara.
-3. **La transparencia genera confianza.** En la prueba gratuita y en las escenas, la principal duda no fue si la funcionalidad servía, sino qué iba a ocurrir al usarla.
-4. **Una intervención solo mueve lo que está a su alcance.** La guía de ayuda mejoró la comprensión, pero no podía reducir las consultas técnicas o comerciales que estaban fuera de su contenido.
-5. **La validación cualitativa no reemplaza a la cuantitativa.** Las entrevistas revelaron fricciones que las métricas no habrían detectado, pero todas las hipótesis requieren todavía la medición del comportamiento real con la escala calculada.
-
-Estas lecciones se incorporan al siguiente ciclo de experimentación a través del Question Backlog re-priorizado y de los ajustes a las Experiment Cards, de modo que cada ciclo parta del conocimiento obtenido en el anterior.
+- Todo se ejecutó sin leer `.env` ni `appsettings`; los contenedores y las bases fueron desechables y se eliminaron al terminar.
+- El stack de Docker se levantó como proyecto aislado (`-p e06cards`) y sin los `container_name` fijos, para no tocar contenedores existentes en la máquina.
+- Las inyecciones de E-05 y el secreto falso de E-07 se hicieron en copias descartables, fuera del repositorio.
+- No se editó ningún archivo del repositorio durante las mediciones de la v1; los cambios se hicieron después, mediante los Pull Requests documentados en la sección 8.3.3.5.
 
 ## 8.6. To-Be Software Platform Pre-launch
 
@@ -6274,12 +5838,13 @@ Estos criterios coinciden con los aprendizajes de la Matriz de Aprendizajes (sec
 3. **Automatización de entregas y cultura DevOps:** La adopción de un flujo colaborativo basado en GitFlow, estándares de *Conventional Commits* y canales de despliegue continuo (GitHub Pages para el sitio web promocional, despliegue cloud para servicios web/API y **Firebase App Distribution** para las compilaciones APK de *IoBuild Mobile*) redujo drásticamente los tiempos de integración, facilitando validaciones tempranas en entornos reales y emulados.
 4. **Aseguramiento de calidad centrado en el comportamiento:** La especificación de criterios de aceptación mediante escenarios **Gherkin** (*Given-When-Then*), sumada a la ejecución de pruebas unitarias, de integración y validaciones *end-to-end* sobre flujos críticos (autenticación con JWT, carga multimedia con Cloudinary, gestión de suscripciones con Stripe e internacionalización en tiempo real inglés/español), aseguró la estabilidad operativa de la línea base entregada.
 5. **Valor práctico del monitoreo IoT en el sector construcción:** La solución propuesta responde a una necesidad concreta de transparencia y control preventivo en obras civiles, centralizando la telemetría estructural y la gestión documental de proyectos, clientes y dispositivos en una plataforma accesible tanto en oficina como en campo.
+6. **Decisiones técnicas basadas en evidencia:** El ciclo de experimentación del Capítulo VIII sometió a prueba diez prácticas de calidad, seguridad y rendimiento de **IoBuild** (Experiment Cards E-01 a E-10). Cinco cumplieron su criterio, dos lo cumplieron parcialmente y tres no lo cumplieron; en todos los casos el resultado explicó la causa y llevó a una decisión documentada. El experimento de persistencia contra MySQL 8.0 real reveló una carrera en la confirmación de pagos que dejaba a un cliente sin suscripción activa, corregida antes de llegar a producción, y el ciclo dejó cuatro cambios fusionados en `main` y una variante descartada con evidencia.
 
 ### Recomendaciones
 
-1. **Ejecución priorizada del *To-Be Product Backlog*:** Se recomienda abordar en los siguientes sprints las historias experimentales y las observaciones derivadas de la auditoría técnica que quedaron registradas como pendientes en la sección 8.3.2 y 6.4.2.4, priorizando aquellas de mayor impacto en la experiencia móvil y en la analítica predictiva de sensores.
+1. **Ejecución priorizada del *To-Be Product Backlog*:** Se recomienda abordar en los siguientes sprints las historias técnicas del Sprint 6 derivadas de las Experiment Cards, en el orden del Question Backlog re-priorizado (sección 8.4.2): la política de secretos no verificados, el reporte de los tests opcionales como omitidos y la auditoría programada de dependencias; y, a continuación, las mejoras derivadas de la auditoría recibida que quedaron pendientes en las secciones 6.4.2.4 y 8.3.2 (Sprint 7).
 2. **Incorporación de alertas en tiempo real mediante WebSockets / Push Notifications:** Para fortalecer la respuesta ante anomalías estructurales detectadas por los dispositivos IoT, se sugiere complementar el consumo REST actual con notificaciones *push* mediante Firebase Cloud Messaging (FCM) en la aplicación móvil nativa y canales WebSocket en el panel web.
-3. **Ampliación de la cobertura de pruebas automatizadas en CI/CD:** Se recomienda integrar la ejecución automática de pruebas unitarias y análisis estático de código (*linters* y cobertura) directamente dentro de los *workflows* de GitHub Actions antes de aprobar *Pull Requests* hacia la rama `main` en todos los repositorios.
+3. **Sostener la confiabilidad del pipeline de CI/CD:** Los experimentos mostraron que un pipeline en verde no garantiza protección: los gates de seguridad caducan cuando aparecen advisories nuevos y un test opcional puede aprobarse sin ejecutarse. Se recomienda programar auditorías periódicas de dependencias, verificar cada regla inyectando su violación (como en E-05), medir toda optimización de tiempos en el CI y no solo en local (E-01), y extender el E2E por rol a los módulos Devices y Analytics (E-06).
 4. **Validación en campo con hardware IoT físico:** Como siguiente etapa de madurez tecnológica (TRL), se sugiere ejecutar pruebas piloto con microcontroladores y sensores físicos (acelerómetros, galgas extensiométricas y sensores de humedad/temperatura) conectados al entorno de producción para calibrar los umbrales de alerta en condiciones reales de obra.
 
 ## Video About-The-Team

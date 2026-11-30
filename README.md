@@ -140,6 +140,7 @@ U20231A810      Panta Castro, Fabrizio Martín
 | 3.9 | 06/07/2026 | Fabrizio Panta Castro | Se completaron las correcciones finales del informe, verificando la consistencia entre capítulos, referencias, figuras, tablas y anexos, asegurando la calidad del documento antes de su presentación. |
 | 4.0 | 06/07/2026 | Equipo CcaritaTech | Se integraron todos los avances correspondientes al Sprint 3. El equipo consolidó la versión final de la aplicación móvil en Flutter, las correcciones del informe y la documentación del proyecto, verificando la coherencia entre los entregables funcionales, las evidencias técnicas y la documentación académica para la entrega final del Trabajo Final. |
 | 4.1 | 28/11/2026 | Axel Ordóñez Ricaldi | Se incorporaron las secciones 6.4.1 (Auditoría realizada al grupo Nurse Pulse conforme al Anexo D y al Enunciado del Trabajo Final) y 8.3.3.4 (Implemented To-Be Native-Mobile Application Evidence) junto con la estructura base de 8.3.3 en el Capítulo VIII. |
+| 4.2 | 29/11/2026 | Mateo Loechle Arias | Se desarrollaron las secciones 8.3.3.1 (To-Be Sprint Backlogs de los Sprints 4 a 7), 8.3.3.5 (endpoints To-Be de prueba gratuita, alertas y escenas, validados localmente en Swagger), 8.3.3.6 (Team Collaboration Insights) 8.3.4.1 (diseño de las entrevistas de validación To-Be) y 8.3.4.2 (registro y transcripción de las entrevistas ENT-07 a ENT-11). |
 
 <div style="page-break-before: always;"></div>
 
@@ -340,6 +341,9 @@ Panta Castro, Fabrizio Martin trabajó junto con Axel Ordoñez en el desarrollo 
 [8.3.3.4. Implemented To-Be Native-Mobile Application Evidence](#8334-implemented-to-be-native-mobile-application-evidence)
 [8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence](#8335-implemented-to-be-restful-api-andor-serverless-backend-evidence)
 [8.3.3.6. Team Collaboration Insights](#8336-team-collaboration-insights)
+[8.3.4. To-Be Validation Interviews](#834-to-be-validation-interviews)
+[8.3.4.1. Diseño de Entrevistas](#8341-diseño-de-entrevistas)
+[8.3.4.2. Registro de Entrevistas](#8342-registro-de-entrevistas)
 
 <div style="page-break-before: always;"></div>
 
@@ -4695,7 +4699,74 @@ Se usa la misma escala de story points de la sección 3.3 (1/2/3/5/8). Los sprin
 
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
-#### 8.3.3.1. To-Be Sprint Backlogs
+#### **8.3.3.1. To-Be Sprint Backlogs**
+
+Los To-Be Sprint Backlogs descomponen en tareas las historias del To-Be Product Backlog (sección 8.3.2). Se mantiene el formato de los Sprint Backlogs del Capítulo V (sección 5.2.1) y la división por oleadas: cada sprint construye las variantes de tratamiento de una oleada, y su feature flag permanece apagado hasta que la oleada inicia (regla 4 de la sección 8.3.2). Las tareas se separan por componente (backend, aplicación web y aplicación móvil) para que cada una pueda asignarse y verificarse de forma independiente.
+
+El estado refleja el avance real al cierre de esta entrega: las tareas de backend de TS08, TS09 y TS10 están implementadas y validadas localmente (sección 8.3.3.5); el resto queda planificado.
+
+##### **Sprint Backlog 4 — Base de experimentación + Oleada 1 (EC-01, EC-02)**
+
+**Sprint Goal:** habilitar la infraestructura de experimentación (feature flags y eventos) y construir las variantes de tratamiento de la prueba gratuita (EC-01) y del asistente de vinculación (EC-02).
+
+| Story ID | ID Task | Titulo | Descripción | Estimación (Horas) | Assigned To | Status |
+|---|---|---|---|---|---|---|
+| TS06 | TK01 | Configurar feature flags por experimento | Como desarrollador, quiero definir en Firebase Remote Config un flag por experimento (ec01_trial, ec02_wizard, ec03_alerts, ec04_help, ec05_scenes), para activar o apagar cada variante sin desplegar. | 6 | Brayan Roberto Ccarita Cruz | To Do |
+| TS06 | TK02 | Asignación aleatoria y estable de variantes | Como desarrollador, quiero asignar a cada usuario elegible una variante 50/50 que se conserve entre sesiones y registre el evento experiment_assigned, para ejecutar las pruebas A/B. | 5 | Axel Randall Ordonez Ricaldi | To Do |
+| TS07 | TK03 | Instrumentar eventos en la aplicación web | Como desarrollador, quiero enviar a Google Analytics los eventos del Tracking Plan (sección 8.2.8) con rol, plataforma y variante, para calcular las métricas de cada experimento. | 5 | Fabrizio Martin Panta Castro | To Do |
+| TS07 | TK04 | Instrumentar eventos en la aplicación móvil | Como desarrollador, quiero enviar a Firebase Analytics los mismos eventos desde la aplicación móvil, para medir ambos canales con una sola definición. | 5 | Brayan Roberto Ccarita Cruz | To Do |
+| TS08 | TK05 | Endpoint para iniciar la prueba gratuita | Como desarrollador, quiero exponer POST /api/v1/subscriptions/trial, que crea una suscripción en estado trial del plan Professional por 14 días y rechaza una segunda prueba, para soportar US11. | 4 | Mateo Italo Loechle Arias | Done |
+| TS08 | TK06 | Consulta y vencimiento de la prueba | Como desarrollador, quiero exponer GET /api/v1/subscriptions/trial con días restantes, aviso de fin y vencimiento automático sin cobro, para soportar US12. | 3 | Mateo Italo Loechle Arias | Done |
+| TS08 | TK07 | Pruebas unitarias de la política de prueba | Como desarrollador, quiero cubrir con pruebas la duración, el rechazo de pruebas duplicadas, el aviso de 3 días y el vencimiento, para evitar regresiones. | 2 | Mateo Italo Loechle Arias | Done |
+| US11 | TK08 | Banner de prueba gratuita en la web | Como constructor, quiero ver en Gestión de Suscripciones un banner que active la prueba de 14 días, para evaluar el plan Professional antes de pagar. | 4 | Jhosep Jamil Argomedo Camacho | To Do |
+| US11 | TK09 | Banner de prueba gratuita en la aplicación móvil | Como constructor, quiero activar la prueba desde la vista Planes y Suscripción de la aplicación móvil, para tener la misma oferta en ambos canales. | 4 | Axel Randall Ordonez Ricaldi | To Do |
+| US12 | TK10 | Aviso de fin de prueba | Como constructor, quiero ver un aviso cuando me queden 3 días de prueba y confirmar si contrato un plan, para evitar cobros que no autoricé. | 4 | Fabrizio Martin Panta Castro | To Do |
+| US13 | TK11 | Asistente guiado de vinculación en la web | Como propietario nuevo, quiero un asistente de tres pasos al terminar el registro que reutilice el modal Add Device, para vincular mi primer dispositivo sin ayuda. | 6 | Jhosep Jamil Argomedo Camacho | To Do |
+| US13 | TK12 | Asistente guiado de vinculación en la aplicación móvil | Como propietario nuevo, quiero el mismo asistente en la aplicación móvil, para vincular mi primer dispositivo desde el celular. | 6 | Brayan Roberto Ccarita Cruz | To Do |
+| US14 | TK13 | Omitir y retomar el asistente | Como propietario, quiero elegir "Hacerlo más tarde" y retomar el asistente desde el panel vacío, registrando wizard_skipped, para configurar cuando tenga tiempo. | 3 | Axel Randall Ordonez Ricaldi | To Do |
+| US20 | TK14 | Panel de resultados de experimentos | Como miembro del equipo de producto, quiero un panel con muestra alcanzada frente a requerida, métrica principal por variante y guardrails, para decidir cuándo cerrar cada experimento. | 5 | Fabrizio Martin Panta Castro | To Do |
+
+##### **Sprint Backlog 5 — Oleada 2 (EC-03)**
+
+**Sprint Goal:** construir las alertas personalizables y las notificaciones push que pondrán a prueba el retorno semanal de los propietarios (EC-03).
+
+| Story ID | ID Task | Titulo | Descripción | Estimación (Horas) | Assigned To | Status |
+|---|---|---|---|---|---|---|
+| TS09 | TK01 | Persistencia de alertas y token de notificaciones | Como desarrollador, quiero las tablas owner_alerts y push_tokens y el endpoint PUT /api/v1/alerts/push-token, para guardar la configuración de cada propietario y su token FCM. | 3 | Mateo Italo Loechle Arias | Done |
+| TS09 | TK02 | Evaluador de alertas | Como desarrollador, quiero evaluar las alertas contra la última telemetría (consumo sobre umbral y dispositivo sin señal por más de 10 minutos) con un enfriamiento de 1 hora, expuesto en POST /api/v1/alerts/evaluate, para no enviar notificaciones repetidas. | 5 | Mateo Italo Loechle Arias | Done |
+| TS09 | TK03 | Pruebas unitarias del evaluador | Como desarrollador, quiero cubrir con pruebas el umbral, la desconexión, las alertas desactivadas y el enfriamiento, para asegurar la regla del experimento. | 2 | Mateo Italo Loechle Arias | Done |
+| TS09 | TK04 | Envío real por Firebase Cloud Messaging | Como desarrollador, quiero conectar el evaluador con la cuenta de servicio de Firebase, para que la notificación llegue al dispositivo en lugar de solo registrarse en el log. | 4 | Brayan Roberto Ccarita Cruz | To Do |
+| TS09 | TK05 | Ejecución periódica del evaluador | Como desarrollador, quiero programar la evaluación de alertas cada 5 minutos, para que los propietarios reciban la alerta sin acción manual. | 3 | Mateo Italo Loechle Arias | To Do |
+| US15 | TK06 | Sección Alertas en la web | Como propietario, quiero activar las alertas de consumo y de desconexión y fijar el umbral en kWh, para enterarme de situaciones relevantes. | 5 | Jhosep Jamil Argomedo Camacho | To Do |
+| US15 | TK07 | Sección Alertas en la aplicación móvil | Como propietario, quiero configurar las mismas alertas desde el celular, para ajustarlas donde recibo las notificaciones. | 5 | Axel Randall Ordonez Ricaldi | To Do |
+| US16 | TK08 | Recepción y apertura de notificaciones push | Como propietario, quiero que la aplicación registre su token FCM y que al tocar la notificación se abra el dispositivo afectado, registrando alert_received y alert_opened. | 5 | Brayan Roberto Ccarita Cruz | To Do |
+
+##### **Sprint Backlog 6 — Oleada 3 (EC-04, EC-05)**
+
+**Sprint Goal:** construir la ayuda contextual (EC-04), las plantillas de escenas (EC-05) y la encuesta NPS que mide su métrica secundaria.
+
+| Story ID | ID Task | Titulo | Descripción | Estimación (Horas) | Assigned To | Status |
+|---|---|---|---|---|---|---|
+| US17 | TK01 | Ayuda contextual en la web | Como usuario nuevo, quiero tooltips y una guía de tres pasos en Add Device y Gestión de Suscripciones, para completar esas tareas sin abrir una solicitud de soporte. | 5 | Fabrizio Martin Panta Castro | To Do |
+| US17 | TK02 | Ayuda contextual en la aplicación móvil | Como usuario nuevo, quiero la misma ayuda en las pantallas equivalentes de la aplicación móvil. | 5 | Axel Randall Ordonez Ricaldi | To Do |
+| TS10 | TK03 | Endpoints de plantillas de escenas | Como desarrollador, quiero exponer GET /api/v1/scenes/templates y POST /api/v1/scenes/{templateId}/activate, que aplica la plantilla a los dispositivos compatibles del propietario y devuelve el resultado por dispositivo. | 4 | Mateo Italo Loechle Arias | Done |
+| TS10 | TK04 | Pruebas unitarias de las plantillas | Como desarrollador, quiero comprobar que existen las tres plantillas y que una plantilla inexistente se rechaza. | 1 | Mateo Italo Loechle Arias | Done |
+| US18 | TK05 | Sección Escenas en la web | Como propietario, quiero ver las tres plantillas con los dispositivos que modifican y activarlas con un toque. | 5 | Jhosep Jamil Argomedo Camacho | To Do |
+| US18 | TK06 | Sección Escenas en la aplicación móvil | Como propietario, quiero activar las escenas desde el celular. | 5 | Brayan Roberto Ccarita Cruz | To Do |
+| US19 | TK07 | Encuesta NPS in-app | Como propietario, quiero responder a los 30 días una pregunta de 0 a 10 con comentario opcional, para compartir mi satisfacción. | 4 | Fabrizio Martin Panta Castro | To Do |
+
+##### **Sprint Backlog 7 — Mejoras de auditoría y heurística**
+
+**Sprint Goal:** corregir los hallazgos pendientes de la auditoría recibida (sección 6.4.2.4) y de la evaluación heurística (sección 6.3.3).
+
+| Story ID | ID Task | Titulo | Descripción | Estimación (Horas) | Assigned To | Status |
+|---|---|---|---|---|---|---|
+| US21 | TK01 | Endpoint de recuperación de contraseña | Como desarrollador, quiero generar un enlace de restablecimiento de un solo uso que expire, sin revelar si el correo está registrado. | 6 | Mateo Italo Loechle Arias | To Do |
+| US21 | TK02 | Pantallas de recuperación de contraseña | Como usuario, quiero la opción "¿Olvidaste tu contraseña?" en el inicio de sesión web y móvil. | 5 | Axel Randall Ordonez Ricaldi | To Do |
+| US22 | TK03 | Dashboard móvil en un solo idioma | Como propietario, quiero que todos los textos del dashboard móvil sigan el idioma de la sesión. | 4 | Brayan Roberto Ccarita Cruz | To Do |
+| US23 | TK04 | Estados sin datos explicativos | Como propietario, quiero que la tarjeta de consumo indique si se espera la primera medición o si falló la carga, y qué hacer. | 3 | Brayan Roberto Ccarita Cruz | To Do |
+| US24 | TK05 | Condiciones y ayuda en la landing page | Como visitante, quiero acceder a Términos de Uso, Política de Privacidad y ayuda desde el pie de página. | 3 | Fabrizio Martin Panta Castro | To Do |
+| US25 | TK06 | Conservar el plan elegido al registrarse | Como visitante, quiero que el plan elegido en la landing page quede preseleccionado al registrarme como constructor. | 3 | Jhosep Jamil Argomedo Camacho | To Do |
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
@@ -4736,4 +4807,525 @@ Con el objetivo de mantener trazabilidad honesta entre la planificación del Cap
 
 #### **8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence**
 
+Esta sección documenta los servicios de backend que dan soporte a los experimentos del Capítulo VIII. Se implementaron sobre el backend monolítico de IoBuild (ASP.NET Core 9, Entity Framework Core y MySQL), en los bounded contexts existentes: la prueba gratuita en **Subscriptions, Plans & Payments** y las alertas y escenas en **Devices**. Así, los experimentos reutilizan la autenticación JWT, los permisos por rol y el control de dispositivos ya implementados, en lugar de crear servicios nuevos.
+
+- **Repositorio:** [CcaritaTech-upc/ccarita-tech.webapp](https://github.com/CcaritaTech-upc/ccarita-tech.webapp), rama `feature/to-be-experiment-endpoints`.
+- **Ejecución local:** `docker compose up -d --build iobuild-api mysql-monolith mosquitto` desde la raíz del repositorio.
+- **Documentación interactiva (Swagger):** http://localhost:8080/swagger
+- **Verificación de disponibilidad:** `GET http://localhost:8080/health` → `{"status":"ready"}`
+
+**Endpoints desarrollados**
+
+| Método | Ruta | Historia | Experimento | Descripción |
+|---|---|---|---|---|
+| POST | `/api/v1/subscriptions/trial` | TS08 / US11 | EC-01 | Inicia la prueba gratuita de 14 días del plan Professional. Solo para constructores; rechaza una segunda prueba o a quien ya tiene un plan activo (409). |
+| GET | `/api/v1/subscriptions/trial` | TS08 / US12 | EC-01 | Devuelve estado, días restantes y `showEndingNotice` (últimos 3 días). Al vencer, la prueba pasa a `trial_expired` sin generar cobro. |
+| PUT | `/api/v1/alerts/push-token` | TS09 / US16 | EC-03 | Registra o actualiza el token FCM del dispositivo del usuario. |
+| GET | `/api/v1/alerts` | TS09 / US15 | EC-03 | Lista las dos alertas predefinidas (`high_consumption`, `device_offline`) y su configuración. |
+| PUT | `/api/v1/alerts/{type}` | TS09 / US15 | EC-03 | Activa o desactiva una alerta. La de consumo exige un umbral en kWh mayor que 0 (400 si no se cumple). |
+| POST | `/api/v1/alerts/evaluate` | TS09 / US16 | EC-03 | Evalúa las alertas del propietario contra la última telemetría de sus dispositivos y despacha las notificaciones. |
+| GET | `/api/v1/scenes/templates` | TS10 / US18 | EC-05 | Lista las plantillas "Modo noche", "Modo ahorro" y "Salir de casa" con las acciones que aplican por tipo de dispositivo. |
+| POST | `/api/v1/scenes/{templateId}/activate` | TS10 / US18 | EC-05 | Aplica la plantilla a los dispositivos compatibles del propietario y devuelve el resultado por dispositivo (`applied` o `failed`). 404 si la plantilla no existe. |
+
+**Reglas implementadas**
+
+- **Prueba gratuita (EC-01):** la prueba se guarda como una suscripción con estado `trial` y fecha de fin a 14 días, sin crear una sesión de pago. Cada constructor puede usarla una sola vez. El vencimiento se aplica al consultar la prueba, por lo que no existe ningún cobro automático.
+- **Alertas (EC-03):** la alerta de consumo se dispara cuando la última lectura de un dispositivo supera el umbral; la de desconexión, cuando un dispositivo no envía señal por más de 10 minutos. Los dispositivos que nunca enviaron mediciones no se consideran desconectados, en coherencia con US23. Cada alerta tiene un enfriamiento de 1 hora para evitar notificaciones repetidas.
+- **Escenas (EC-05):** cada acción de la plantilla se envía mediante el servicio de comandos existente (`DeviceCommandService`), que valida la propiedad de la unidad y los rangos permitidos (por ejemplo, temperatura entre 16 y 30 °C).
+
+**Resultados de la validación local**
+
+Las llamadas se ejecutaron contra la API local con un constructor y un propietario creados para la prueba, una unidad asignada, una luz inteligente y un aire acondicionado.
+
+| Escenario | Llamada | Resultado esperado | Resultado obtenido |
+|---|---|---|---|
+| Constructor inicia la prueba | `POST /subscriptions/trial` | 201, estado `trial`, 14 días | 201, `daysRemaining: 14` |
+| Prueba duplicada | `POST /subscriptions/trial` (segunda vez) | 409 | 409 |
+| Propietario intenta iniciar la prueba | `POST /subscriptions/trial` | 403 | 403 |
+| Consulta de la prueba | `GET /subscriptions/trial` | 200 con días restantes | 200, `showEndingNotice: false` |
+| Umbral inválido | `PUT /alerts/high_consumption` con umbral 0 | 400 | 400 |
+| Configuración de alertas | `PUT /alerts/high_consumption` (2.5 kWh) y `PUT /alerts/device_offline` | 200 | 200 |
+| Evaluación con consumo de 3.4 kWh y un dispositivo sin señal por 30 min | `POST /alerts/evaluate` | 2 notificaciones | 2 notificaciones (consumo elevado y dispositivo desconectado) |
+| Evaluación repetida inmediata | `POST /alerts/evaluate` | 0 notificaciones (enfriamiento) | 0 notificaciones |
+| Activación de "Modo noche" | `POST /scenes/night/activate` | 200, resultado por dispositivo | 200, 2 dispositivos `applied` |
+| Plantilla inexistente | `POST /scenes/party/activate` | 404 | 404 |
+
+Además, se agregaron 9 pruebas unitarias (`backend/tests/Modules/Experiments/ToBeExperimentTests.cs`) para la política de prueba gratuita, el evaluador de alertas y las plantillas de escenas. La suite de módulos terminó con 195 pruebas superadas y la de arquitectura con 19.
+
+**Evidencias en Swagger**
+
+Las siguientes capturas muestran la documentación interactiva local con los grupos de endpoints To-Be junto a los bounded contexts sobre los que se apoyan.
+
+*Prueba gratuita del plan Professional (EC-01), junto a System & Cutover y Units.*
+
+<img src="assets/to-be-backend/swagger-trial.png" alt="Swagger - Subscriptions - Free Trial (EC-01)" width="90%">
+
+*Alertas y notificaciones (EC-03), junto a Analytics.*
+
+<img src="assets/to-be-backend/swagger-alerts.png" alt="Swagger - Alerts & Notifications (EC-03)" width="90%">
+
+*Devices: dispositivos, telemetría y comandos que consumen las alertas y las escenas.*
+
+<img src="assets/to-be-backend/swagger-devices.png" alt="Swagger - Devices" width="90%">
+
+*IAM: registro e inicio de sesión que emiten el token JWT usado por los endpoints To-Be.*
+
+<img src="assets/to-be-backend/swagger-iam.png" alt="Swagger - IAM" width="90%">
+
+*Plans y Profiles.*
+
+<img src="assets/to-be-backend/swagger-plans-profiles.png" alt="Swagger - Plans y Profiles" width="90%">
+
+*Plantillas de escenas (EC-05).*
+
+<img src="assets/to-be-backend/swagger-scenes.png" alt="Swagger - Scenes (EC-05)" width="90%">
+
+**Alcance pendiente**
+
+- **Feature flags (TS06) y eventos (TS07):** se resuelven en los clientes con Firebase Remote Config, Google Analytics y Firebase Analytics, por lo que no requieren endpoints propios.
+- **Envío por FCM:** el evaluador registra cada notificación en el log del servidor. El envío real al dispositivo queda pendiente hasta configurar la cuenta de servicio de Firebase (TK04 del Sprint 5).
+- **Evaluación periódica:** las alertas se evalúan a demanda mediante `POST /api/v1/alerts/evaluate`. La ejecución programada queda como TK05 del Sprint 5.
+- **Despliegue:** los endpoints se validaron en el entorno local. Falta integrarlos a `main` y desplegarlos en producción.
+
 #### **8.3.3.6. Team Collaboration Insights**
+
+Durante la etapa To-Be, el equipo organizó el trabajo a partir de los To-Be Sprint Backlogs (sección 8.3.3.1). Cada integrante tomó tareas de un componente (backend, aplicación web, aplicación móvil o informe) y trabajó en ramas por funcionalidad sobre los repositorios de la organización CcaritaTech-upc. Los cambios se integraron mediante pull requests hacia las ramas develop y main, acompañados de pruebas automatizadas. Las tareas que dependen de otros componentes, como las pantallas de alertas que consumen los endpoints de TS09, se coordinaron acordando primero el contrato publicado en Swagger.
+
+**Backend**
+
+- Endpoints de la prueba gratuita del plan Professional (EC-01): inicio, consulta, rechazo de pruebas duplicadas y vencimiento sin cobro.
+- Alertas configurables (EC-03): registro del token FCM, configuración de umbral y evaluación de consumo elevado y desconexión con enfriamiento.
+- Plantillas de escenas (EC-05): catálogo de tres plantillas y activación sobre los dispositivos del propietario mediante el servicio de comandos existente.
+- Pruebas unitarias de las reglas de cada experimento y documentación de los endpoints en Swagger.
+
+**Aplicación móvil**
+
+- Distribución de la versión base de IoBuild Mobile mediante Firebase App Distribution (sección 8.3.3.4).
+- Planificación de la integración de Firebase Remote Config, Firebase Analytics y Firebase Cloud Messaging para las variantes de tratamiento.
+
+**Aplicación web y landing page**
+
+- Correcciones de la auditoría recibida en la landing page y la aplicación web (sección 6.4.2.4).
+- Planificación de las variantes de tratamiento web: banner de prueba gratuita, asistente de vinculación, sección de alertas y sección de escenas.
+
+**Informe**
+
+- Redacción del Capítulo VIII: planificación, diseño de experimentos, To-Be User Stories, To-Be Product Backlog, Sprint Backlogs, evidencias y entrevistas de validación.
+
+**Insights de los repositorios**
+
+Repositorio del informe: https://github.com/CcaritaTech-upc/ccarita-tech.report
+
+<img src="assets/to-be-insights/report-contributors.png" alt="Insights - Report" width="90%">
+
+Repositorio de la aplicación web y del backend: https://github.com/CcaritaTech-upc/ccarita-tech.webapp
+
+<img src="assets/to-be-insights/webapp-contributors.png" alt="Insights - Web App y Backend" width="90%">
+
+Repositorio de la aplicación móvil: https://github.com/CcaritaTech-upc/ccarita-tech.mobileapp
+
+<img src="assets/to-be-insights/mobileapp-contributors.png" alt="Insights - Mobile App" width="90%">
+
+Repositorio de la landing page: https://github.com/CcaritaTech-upc/ccarita-tech.website
+
+<img src="assets/to-be-insights/website-contributors.png" alt="Insights - Landing Page" width="90%">
+
+### **8.3.4. To-Be Validation Interviews**
+
+#### **8.3.4.1. Diseño de Entrevistas**
+
+Las entrevistas de validación To-Be buscan comprobar, antes de lanzar los experimentos, que las variantes de tratamiento se entienden, se pueden completar sin ayuda y generan la intención de uso que suponen las hipótesis de la sección 8.2.1. No reemplazan a los experimentos: un participante no puede confirmar una diferencia entre proporciones, pero sí revelar fricciones que contaminarían la medición, como un banner que no se entiende o una alerta que genera rechazo.
+
+**Muestra y modalidad.** Se entrevista a integrantes de los dos segmentos objetivo: arquitectos o ingenieros civiles (constructores) y propietarios de departamentos. Cada sesión dura entre 15 y 20 minutos, se realiza de forma remota por Microsoft Teams o Google Meet y se graba con el consentimiento del participante.
+
+**Material.** El participante recorre las pantallas de la variante de tratamiento de cada experimento (prototipo navegable o capturas en secuencia) mientras el moderador describe la situación. Para el segmento de constructores se usa una cuenta sin plan de pago; para el de propietarios, una cuenta nueva sin dispositivos y otra con una luz inteligente y un aire acondicionado vinculados.
+
+**Protocolo.** El moderador solicita permiso para grabar, explica que se evalúa la aplicación y no a la persona, e invita a pensar en voz alta. Por cada tarea registra si se completó sola, con ayuda o no se completó, el punto donde surgió la duda y la puntuación de las preguntas de escala (1 = nada probable o nada útil, 5 = muy probable o muy útil).
+
+| Bloque | Experimento / historia | Segmento | Objetivo del bloque |
+|---|---|---|---|
+| Apertura | — | Ambos | Conocer el contexto y las herramientas actuales del participante. |
+| Prueba gratuita | EC-01 · US11, US12 | Constructores | Validar que la oferta de 14 días se entiende y genera confianza para contratar. |
+| Plan preseleccionado | US25 | Constructores | Validar que el plan elegido en la landing page se conserva al registrarse. |
+| Asistente de vinculación | EC-02 · US13, US14 | Propietarios | Validar que el primer dispositivo se vincula sin ayuda y que omitir el asistente no bloquea. |
+| Alertas | EC-03 · US15, US16 | Propietarios | Validar que el umbral se entiende y que la notificación motiva a volver a la aplicación. |
+| Escenas | EC-05 · US18 | Propietarios | Validar que el efecto de cada plantilla es claro antes de activarla. |
+| Ayuda contextual | EC-04 · US17 | Ambos | Validar que la guía y los tooltips resuelven las dudas que llevarían a soporte. |
+| Mejoras de auditoría | US21, US22, US23 | Ambos | Confirmar que la recuperación de contraseña, el idioma y los estados sin datos ya no generan dudas. |
+| Cierre | Q-06, Q-07 | Ambos | Priorizar las funcionalidades y recoger mejoras para el Question Backlog. |
+
+**Apertura (ambos segmentos)**
+
+1. ¿A qué te dedicas y cómo se relaciona tu trabajo o tu vivienda con proyectos inmobiliarios o dispositivos inteligentes?
+2. ¿Qué herramientas usas hoy para gestionar tus proyectos o controlar los dispositivos de tu casa?
+3. ¿Qué es lo que más tiempo o esfuerzo te quita de esa tarea?
+
+**Segmento 1 · Constructores**
+
+*Prueba gratuita del plan Professional (EC-01).* Tarea: ingresa a Gestión de Suscripciones y activa la prueba gratuita.
+
+4. Antes de activarla, ¿qué entiendes que obtienes con la prueba y qué pasa al terminar los 14 días?
+5. ¿Te preocupa que te cobren automáticamente al final? ¿Qué te da o te quita confianza en esta pantalla?
+6. ¿Qué tendrías que comprobar durante esos 14 días para decidir pagar el plan?
+7. Al ver el aviso de "te quedan 3 días", ¿qué harías a continuación?
+8. Del 1 al 5, ¿qué tan probable es que contrates un plan de pago después de la prueba?
+
+*Plan preseleccionado (US25).* Tarea: desde la landing page, elige "Continuar con Professional" y completa el registro.
+
+9. ¿Notaste que el plan que elegiste ya aparecía seleccionado? ¿Lo esperabas?
+
+**Segmento 2 · Propietarios**
+
+*Asistente guiado de vinculación (EC-02).* Tarea: termina el registro y vincula tu primer dispositivo con el asistente.
+
+10. Al ver el asistente justo después del registro, ¿qué fue lo primero que pensaste?
+11. ¿Algún paso (tipo de dispositivo, nombre y unidad, confirmación) te generó dudas? ¿Cuál?
+12. Si eliges "Hacerlo más tarde", ¿sabrías dónde retomarlo?
+13. Si el asistente no hubiera aparecido, ¿qué habrías hecho al entrar a un panel vacío?
+14. Del 1 al 5, ¿qué tan probable es que vincules un dispositivo en tu primera semana gracias al asistente?
+
+*Alertas personalizables (EC-03).* Tarea: activa la alerta de consumo con un umbral y la de dispositivo desconectado; luego observa la notificación de ejemplo.
+
+15. ¿Qué umbral de consumo pondrías y cómo lo decidirías?
+16. Al recibir esta notificación, ¿abrirías la aplicación? ¿Qué harías después?
+17. ¿Cada cuánto aceptarías recibir alertas antes de desactivarlas?
+18. Del 1 al 5, ¿qué tan útil te parece recibir estas alertas?
+
+*Plantillas de escenas (EC-05).* Tarea: activa "Modo noche" y comprueba qué dispositivos cambiaron.
+
+19. Antes de activarla, ¿te quedó claro qué dispositivos iba a modificar la escena?
+20. ¿Usarías estas plantillas o preferirías crear tus propias escenas? ¿Qué escena te falta?
+21. Del 1 al 5, ¿qué tan probable es que uses una escena en tu primer mes?
+
+**Ambos segmentos**
+
+*Ayuda contextual (EC-04).* Tarea: abre Add Device (propietarios) o el comparador de planes (constructores) y consulta la guía y un tooltip.
+
+22. ¿La guía apareció en el momento correcto o te interrumpió?
+23. Después de verla, ¿te quedó alguna duda por la que escribirías a soporte?
+
+*Mejoras de auditoría (US21, US22, US23).* Tarea: recupera tu contraseña desde el inicio de sesión y revisa una tarjeta de consumo sin datos.
+
+24. ¿Encontraste la opción de recuperar la contraseña donde la esperabas?
+25. ¿Entiendes por qué la tarjeta no muestra consumo y qué deberías hacer?
+
+**Cierre (ambos segmentos)**
+
+26. De lo que viste hoy, ¿qué te pareció más útil y qué menos útil?
+27. ¿Hubo algo que te generó dudas, incomodidad o que no entendiste?
+28. ¿Qué agregarías o cambiarías antes de usar IoBuild en tu proyecto o departamento?
+29. Del 0 al 10, ¿qué tan probable es que recomiendes IoBuild a un colega o familiar?
+
+#### **8.3.4.2. Registro de Entrevistas**
+
+Se realizaron cinco entrevistas de validación To-Be (ENT-07 a ENT-11): dos con arquitectos o ingenieros civiles del segmento de constructores y tres con propietarios de departamentos. Cada participante recorrió la aplicación en el entorno local mientras el moderador describía las variantes de tratamiento de los experimentos que corresponden a su segmento, siguiendo el guion de la sección 8.3.4.1.
+
+##### Segmento 1 · Arquitectos e ingenieros civiles
+
+**ENT-08 · Valeria Mendoza, 34 años, Miraflores.** Arquitecta y jefa de proyectos inmobiliarios en una constructora mediana que entrega edificios multifamiliares con preinstalación domótica. Hoy gestiona las entregas y el seguimiento postventa con hojas de Excel, correo y grupos de WhatsApp, lo que le quita tiempo porque «cada residente reporta incidencias por separado y no tenemos visibilidad centralizada de qué equipos quedaron operativos». Al registrarse desde la landing, notó que el plan Professional ya venía preseleccionado («me pareció súper lógico, te ahorra pasos»). Entiende bien los 14 días de prueba, aunque le inquieta que le pidan tarjeta por adelantado o que al terminar se pierda la configuración cargada. Durante la prueba validaría la carga masiva de departamentos y los permisos para su residente de obra; ante el aviso de 3 días restantes, descargaría avances y pediría aprobación a gerencia. En el comparador de planes la guía apareció bien, pero el tooltip sobre límites por unidad le dejó dudas respecto a proyectos de varias torres. Lo más útil para ella es estandarizar la entrega digital por edificio y propone generar una ficha PDF con QR para el propietario.
+
+- **Puntuaciones:** prueba gratuita (EC-01) 4/5 · recomendación 8/10.
+
+<img src="assets/to-be-interviews/ent-08.png" alt="ENT-08 - Entrevista de validación To-Be" width="60%">
+
+[Link de entrevista 8](https://upcedupe-my.sharepoint.com/personal/u202215004_upc_edu_pe/_layouts/15/stream.aspx?sw=bypass&bypassReason=abandoned&id=%2Fpersonal%2Fu202215004_upc_edu_pe%2FDocuments%2FEntrevista%20Propietafdgbdfgdf3324cHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp.Web&referrerScenario=AddressBarCopied.view.d1c0b703-dafd-4fa1-bcbc-e40e4f79f2e4&startedResponseCatch=true
+) 
+
+**Transcripción completa de ENT-08**
+
+**Entrevistador:** Mateo Loechle · **Entrevistado:** Valeria Mendoza
+
+| # | Hablante | Intervención |
+|:---:|---|---|
+| 01 | Mateo | Hola Valeria, gracias por darte el tiempo para probar IoBuild. Para arrancar, cuéntame un poco a qué te dedicas y cómo se cruza tu chamba con proyectos inmobiliarios o equipos inteligentes. |
+| 01 | Valeria | Hola Mateo, ¿qué tal? Soy Valeria Mendoza, tengo 34 años, vivo en Miraflores y trabajo como jefa de proyectos en una constructora. Hacemos edificios multifamiliares y desde el año pasado empezamos a entregar los depas con cerraduras y luminarias inteligentes de fábrica. |
+| 02 | Mateo | Buenazo. Y hoy por hoy, ¿con qué herramientas gestionan esos proyectos o el control de los equipos que dejan instalados? |
+| 02 | Valeria | Súper manual todavía: usamos Excel para el inventario de equipos por departamento, MS Project para los hitos de obra y WhatsApp con los proveedores de domótica cuando algo falla en la entrega. |
+| 03 | Mateo | De todo ese flujo, ¿qué es lo que más tiempo o dolor de cabeza te consume? |
+| 03 | Valeria | La postventa en las primeras semanas. Cada residente reporta incidencias por separado, no sabemos si un equipo quedó sin vincular antes de entregar las llaves y se pierde muchísimo tiempo coordinando visitas técnicas. |
+| 04 | Mateo | Entiendo totalmente. Pasando a la plataforma: antes de activar la prueba gratuita del plan Professional, ¿qué entendiste que incluye exactamente y qué crees que pasa cuando se cumplen los 14 días? |
+| 04 | Valeria | Entiendo que tengo acceso completo a las funciones del plan Professional durante dos semanas para probarlo en un proyecto real. Al día 14 asumo que la cuenta se pausa o baja a un plan básico si no ingreso un método de pago. |
+| 05 | Mateo | ¿Te generó alguna preocupación de que te vayan a cobrar en automático al terminar? ¿Qué elemento de esa pantalla te dio o te quitó confianza? |
+| 05 | Valeria | Siempre da un poco de recelo cuando ves «prueba gratuita», porque una piensa que te van a pedir tarjeta y cobrarte de frente al día 15. Me dio confianza que no me pidiera datos bancarios para activarla, pero pondría en negrita «no se realizará ningún cobro automático» para que quede clarísimo. |
+| 06 | Mateo | Buena observación. En esos 14 días de prueba, ¿qué necesitarías comprobar sí o sí para convencerte de pagar el plan? |
+| 06 | Valeria | Dos cosas: qué tan rápido puedo dar de alta un edificio completo con sus unidades, y si puedo darle acceso a mi ingeniero residente para que él cargue los dispositivos en obra sin tocar la configuración de cuenta. |
+| 07 | Mateo | Imagina que ya llevas once días usándola y te salta el aviso de «te quedan 3 días». ¿Qué harías en ese momento? |
+| 07 | Valeria | Entraría a revisar que toda la información que cargué esté respaldada y le pasaría el resumen al gerente de operaciones para que apruebe la suscripción antes de que se bloquee el acceso. |
+| 08 | Mateo | Del 1 al 5, ¿qué tan probable ves que contrates un plan de pago después de pasar por esa prueba? |
+| 08 | Valeria | Un 4. Si me ordena la entrega de al menos un proyecto piloto en esas dos semanas, se justifica solo. |
+| 09 | Mateo | Retrocediendo un poquito al momento en que venías desde la landing page: ¿notaste que el plan Professional ya aparecía seleccionado al registrarte? ¿Lo esperabas así? |
+| 09 | Valeria | Sí, lo noté al toque. Como le di clic al botón de ese plan en la página inicial, esperaba que me llevara directo ahí sin hacérmelo elegir de nuevo. Me ahorró un clic. |
+| 10 | Mateo | Genial. Luego, cuando abriste el comparador de planes y viste la guía contextual con el tooltip, ¿sentiste que salió en buen momento o te cortó el flujo? |
+| 10 | Valeria | Salió en buen momento porque justo estaba mirando las diferencias entre planes. No me estorbó para nada. |
+| 11 | Mateo | Y después de leer esa guía y el tooltip, ¿te quedó alguna duda por la que igual tendrías que escribirle a soporte? |
+| 11 | Valeria | Sí, el tooltip mencionaba límites de dispositivos por unidad, pero no me quedó claro qué pasa si manejamos tres torres en paralelo bajo una misma empresa. Ahí sí escribiría para preguntar por un paquete corporativo. |
+| 12 | Mateo | Pasando a los detalles de la auditoría: cuando probaste recuperar tu contraseña desde el inicio de sesión, ¿encontraste la opción donde esperabas? |
+| 12 | Valeria | Sí, estaba justo debajo del campo de clave, bien visible y directo. |
+| 13 | Mateo | Y al revisar la tarjeta de consumo que todavía no mostraba datos, ¿entendiste por qué estaba en blanco y qué tocaba hacer? |
+| 13 | Valeria | Sí, decía que estaba esperando la primera medición, así que asumí que el medidor o equipo aún no estaba energizado en obra. Está bastante claro. |
+| 14 | Mateo | Ya para ir cerrando, Valeria: de todo lo que viste hoy, ¿qué te pareció lo más útil y qué sentiste menos necesario? |
+| 14 | Valeria | Lo más útil es tener centralizado el inventario inteligente por edificio y las alertas tempranas antes de entregar. Lo menos útil fue la guía inicial; para alguien que ya usa software de gestión, es bastante intuitivo. |
+| 15 | Mateo | ¿Hubo algo en todo el recorrido que te generara duda, incomodidad o ruido? |
+| 15 | Valeria | Solo el tema de la transparencia sobre qué pasa con mis datos si no pago al día 14, y el alcance multi-torre en el comparador de planes. |
+| 16 | Mateo | ¿Qué le agregarías o cambiarías a IoBuild antes de llevarlo a uno de tus proyectos reales? |
+| 16 | Valeria | Me encantaría que al terminar de vincular los equipos de un depa, el sistema genere una ficha PDF con un código QR para entregársela al propietario el día de la firma. |
+| 17 | Mateo | Finalmente, del 0 al 10, ¿qué tan probable es que recomiendes IoBuild a otro colega del rubro inmobiliario? |
+| 17 | Valeria | Un 8. Se lo comentaría de todas maneras a otros jefes de proyecto que están metiendo domótica en edificios nuevos. |
+| 18 | Mateo | Muchísimas gracias por tu tiempo y por todo el feedback, Valeria. Nos sirve un montón. |
+| 18 | Valeria | Gracias a ti, Mateo, éxitos con la plataforma. |
+
+**ENT-09 · Rodrigo Salazar, 24 años, Santiago de Surco.** Gerente de operaciones en una desarrolladora inmobiliaria que incorpora sensores de consumo energético en áreas comunes y departamentos de estreno. Actualmente consolida los reportes de medidores en hojas de cálculo y depende de los portales cerrados de cada proveedor, lo que le demanda mucho tiempo manual para detectar anomalías antes de transferir la administración al edificio. Al probar la plataforma, notó el plan Professional preseleccionado desde la landing, pero se mostró cauteloso con la prueba gratuita: le preocupa cualquier cargo automático sin orden de compra ni facturación con RUC («en empresa nadie te aprueba un cobro sorpresa en tarjeta»). Durante los 14 días probaría la estabilidad de lectura con medidores reales y los permisos por rol; ante el aviso de «te quedan 3 días», contactaría al equipo comercial para pedir cotización formal. Sintió que la guía del comparador de planes lo interrumpió ligeramente mientras leía precios, y escribiría a soporte para consultar por acuerdos de nivel de servicio (SLA). Valora la visibilidad centralizada de consumos, aunque pide facturación local con RUC y exportación contable.
+
+- **Puntuaciones:** prueba gratuita (EC-01) 3/5 · recomendación 7/10.
+
+<img src="assets/to-be-interviews/ent-09.png" alt="ENT-09 - Entrevista de validación To-Be" width="60%">
+
+[Link de entrevista 9](https://upcedupe-my.sharepoint.com/personal/u202215004_upc_edu_pe/_layouts/15/stream.aspx?sw=bypass&bypassReason=abandoned&id=%2Fpersonal%2Fu2022loaiddhoiwhja987231%20Propietafdgbdfgdf3324cHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVfp%C3%B1aioshjdopijdaw9iIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp.Web&referrerScenario=AddressBarCopied.view.d1c0b703-dafd-4fa1-bcbc-e40e4f79f2e4&startedResponseCatch=true
+) <!-- PENDIENTE: link de video verificado -->
+
+**Transcripción completa de ENT-09**
+
+**Entrevistador:** Mateo Loechle · **Entrevistado:** Rodrigo Salazar
+
+| # | Hablante | Intervención |
+|:---:|---|---|
+| 01 | Mateo | Buenas tardes Rodrigo, gracias por sumarte a esta sesión. Para empezar, cuéntame un poco sobre tu rol y cómo se vincula tu trabajo con proyectos inmobiliarios o soluciones inteligentes. |
+| 01 | Rodrigo | ¿Qué tal, Mateo? Soy Rodrigo Salazar, tengo 24 años, vivo en Surco y soy gerente de operaciones en una desarrolladora inmobiliaria. Nosotros vemos desde la habilitación técnica hasta la puesta en marcha de edificios, incluyendo sensores de consumo eléctrico y automatización de áreas comunes. |
+| 02 | Mateo | Perfecto. Hoy en día, ¿qué herramientas utilizan para gestionar esos proyectos y monitorear los equipos que instalan? |
+| 02 | Rodrigo | Usamos nuestro ERP interno para presupuestos, Excel para el control de entregas y los portales web que nos da cada fabricante de sensores, que lamentablemente no conversan entre sí. |
+| 03 | Mateo | ¿Y qué parte de todo ese proceso es la que más horas o esfuerzo operativo les quita? |
+| 03 | Rodrigo | Consolidar los consumos de prueba antes de entregar el edificio a la junta de propietarios. Si un equipo de bombeo o aire acondicionado de área común está consumiendo de más, hoy nos enteramos tarde revisando archivo por archivo. |
+| 04 | Mateo | Clarísimo. Ahora, respecto a lo que viste en IoBuild: antes de darle clic a activar la prueba gratuita del plan Professional, ¿qué entendiste que te daba y qué sucedía al acabar los 14 días? |
+| 04 | Rodrigo | Entendí que era un periodo de evaluación de dos semanas con las capacidades del plan Professional. Lo que no me quedó cien por ciento claro es si al día 15 se corta el servicio en seco o si entra en algún periodo de gracia mientras gestionamos el pago. |
+| 05 | Mateo | Justo por ese lado iba mi siguiente duda: ¿te preocupó que hubiera un cobro automático al finalizar? ¿Qué sentiste que te daba o te quitaba confianza en esa pantalla? |
+| 05 | Rodrigo | Sí me generó algo de desconfianza al inicio porque en empresas no manejamos pagos automáticos sin orden de compra aprobada. Ayuda que no te pida tarjeta al arrancar, pero falta indicar cómo se factura después —si emiten factura con RUC— y asegurar por escrito que no hay renovación automática sin consentimiento. |
+| 06 | Mateo | Súper válido ese punto B2B. Durante esos 14 días de prueba, ¿qué tendrías que validar en cancha para decidir aprobar la compra del plan? |
+| 06 | Rodrigo | Que la lectura de datos sea estable en tiempo real con al menos cinco dispositivos reales en un edificio piloto, y que las alertas de consumo anómalo lleguen sin retraso. |
+| 07 | Mateo | Si estuvieras en ese piloto y te aparece el aviso de «te quedan 3 días», ¿cuál sería tu siguiente paso? |
+| 07 | Rodrigo | Buscaría un botón para contactar a ventas o pedir una cotización formal con factura, porque en tres días necesito pasarle el sustento a administración para que genere el pago. |
+| 08 | Mateo | Con lo visto hasta ahora, del 1 al 5, ¿qué tan probable es que contraten un plan de pago tras la prueba? |
+| 08 | Rodrigo | Un 3. El producto tiene mucho potencial, pero la decisión depende de que el flujo de facturación y soporte empresarial esté bien resuelto. |
+| 09 | Mateo | Cuando entraste desde la landing page y elegiste «Continuar con Professional», ¿te diste cuenta de que el plan ya estaba preseleccionado en el registro? ¿Era lo que esperabas? |
+| 09 | Rodrigo | Sí, me di cuenta porque salía resaltado arriba. Es lo que uno espera en cualquier plataforma moderna, aunque igual revisé si podía cambiar de plan ahí mismo por si me equivocaba. |
+| 10 | Mateo | Pasando al comparador de planes: cuando abriste la pantalla y saltó la guía contextual junto con el tooltip, ¿sentiste que apareció en el momento adecuado o te interrumpió? |
+| 10 | Rodrigo | Sinceramente me interrumpió un poquito. Yo ya estaba leyendo la tabla comparativa de precios y la ventana encima me tapó las columnas. Preferiría un ícono discreto para abrirla si la necesito. |
+| 11 | Mateo | Y después de revisar esa guía y el tooltip, ¿quedó alguna duda por la que igual escribirías a soporte? |
+| 11 | Rodrigo | Sí, les escribiría para preguntar qué tiempos de respuesta tienen ante caídas del sistema y si ofrecen capacitación para nuestro equipo técnico. |
+| 12 | Mateo | Sobre los ajustes de auditoría que probaste: al buscar recuperar contraseña en el login, ¿estaba donde la esperabas? |
+| 12 | Rodrigo | Sí, sin problemas. Es el estándar de siempre y funcionó rápido. |
+| 13 | Mateo | Y cuando viste la tarjeta de consumo sin datos, ¿entendiste el motivo por el cual salía vacía y qué correspondía hacer? |
+| 13 | Rodrigo | Sí, indicaba que aún no se registraba la primera lectura, así que se entiende que el equipo recién fue vinculado y toca esperar el primer envío de datos. |
+| 14 | Mateo | Para cerrar, Rodrigo: de todo el recorrido de hoy, ¿qué rescatas como lo más útil y qué te pareció menos útil? |
+| 14 | Rodrigo | Lo más útil es centralizar el monitoreo de dispositivos de distintas marcas en un solo panel y recibir alertas tempranas. Lo menos útil, el tour guiado automático que salta sin pedirlo. |
+| 15 | Mateo | ¿Algo más que te haya generado incomodidad o confusión durante la prueba? |
+| 15 | Rodrigo | La incertidumbre sobre el cierre de los 14 días y la falta de mención a facturación corporativa en la pantalla de suscripción. |
+| 16 | Mateo | ¿Qué cambiarías o sumarías antes de implementar IoBuild en uno de tus desarrollos? |
+| 16 | Rodrigo | Agregaría opción de pago con factura y RUC, y un módulo para exportar reportes mensuales en Excel para la junta de propietarios. |
+| 17 | Mateo | Del 0 al 10, ¿qué tan probable es que recomiendes IoBuild a un colega del sector? |
+| 17 | Rodrigo | Un 7. Se lo recomendaría a colegas que estén buscando ordenar la entrega tecnológica de sus proyectos, sobre todo cuando pulan la parte administrativa. |
+| 18 | Mateo | Muchas gracias por tu sinceridad y tu tiempo, Rodrigo. Tus comentarios nos ayudan bastante. |
+| 18 | Rodrigo | De nada, Mateo. Quedo atento a cómo evoluciona. |
+
+##### Segmento 2 · Propietarios de departamentos
+
+**ENT-07 · Andrés Torres, 20 años, San Miguel.** Analista contable que se mudó hace unos meses a un departamento nuevo donde la constructora dejó una luz inteligente y un aire acondicionado. Hoy usa una aplicación distinta por cada equipo y el recibo mensual para conocer su consumo, que considera su principal problema porque «el recibo llega a fin de mes y ya es tarde para hacer algo». Valora que el asistente de vinculación aparezca justo después del registro, pero duda en el paso de la unidad: «¿unidad es mi departamento o el equipo?». No sabe qué umbral de consumo configurar y pide una referencia («me ayudaría que diga "tu promedio es X"»). Aceptaría una o dos alertas al día como máximo. Entiende «Modo noche», pero no qué hace «Modo ahorro» con el aire, y echa en falta una escena para cuando llega a casa. Lo más útil para él son las alertas de consumo y propone mostrar el consumo en soles.
+
+- **Puntuaciones:** asistente (EC-02) 4/5 · alertas (EC-03) 5/5 · escenas (EC-05) 4/5 · recomendación 8/10.
+
+<img src="assets/to-be-interviews/ent-07.png" alt="ENT-07 - Entrevista de validación To-Be" width="80%">
+
+[Link de entrevista 7](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215004_upc_edu_pe/IQBw94bGPw87TIoHl-z9K8miASEw0u7N3HH0r3UeG7hwwzg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=2SdrrJ)
+
+**Transcripción completa de ENT-07**
+
+**Entrevistador:** Mateo Loechle · **Entrevistado:** Andrés Torres
+
+| # | Hablante | Intervención |
+|:---:|---|---|
+| 01 | Mateo | Hola, muchas gracias por participar en esta entrevista. El objetivo es conocer tu opinión sobre IoBuild. Para comenzar, ¿podrías presentarte e indicarnos tu nombre, edad, distrito, ocupación y contarnos un poco sobre ti? |
+| 01 | Andrés | Sí, ¿qué tal? Buenas tardes, mi nombre es Andrés Torres, tengo 20 años, vivo en el distrito de San Miguel, soy analista contable y hace un par de meses me mudé a un departamento nuevo y la constructora dejó algunos equipos inteligentes: una luz y el aire del dormitorio. |
+| 02 | Mateo | ¿Qué herramientas usas hoy para gestionar tus proyectos o controlar los dispositivos de tu casa? |
+| 02 | Andrés | Uso la app que vino con cada equipo, una para la luz y otra para el aire, y el recibo de luz para ver el consumo. Nada centralizado. |
+| 03 | Mateo | ¿Qué es lo que más tiempo o esfuerzo te quita de esa tarea? |
+| 03 | Andrés | Saber cuánto estoy gastando. El recibo llega a fin de mes y ya es tarde para hacer algo. También es molesto tener una app por cada aparato. |
+| 04 | Mateo | Al ver el asistente justo después del registro, ¿qué fue lo primero que pensaste? |
+| 04 | Andrés | Me pareció bien que apareciera de frente. Si entro y veo todo vacío, no sabría por dónde empezar. |
+| 05 | Mateo | ¿Algún paso (tipo de dispositivo, nombre y unidad, confirmación) te generó dudas? ¿Cuál? |
+| 05 | Andrés | El paso de elegir la unidad me hizo dudar un poco. Pensé: ¿unidad es mi departamento o el equipo? Pondría «tu departamento» para que quede claro. |
+| 06 | Mateo | Si eliges «Hacerlo más tarde», ¿sabrías dónde retomarlo? |
+| 06 | Andrés | Creo que en el panel, porque decía «aún no tienes dispositivos»… pero no estoy 100 % seguro. Un botón grande ahí ayudaría. |
+| 07 | Mateo | Si el asistente no hubiera aparecido, ¿qué habrías hecho al entrar a un panel vacío? |
+| 07 | Andrés | Probablemente buscaría un botón de agregar, o le escribiría a la constructora para preguntar. |
+| 08 | Mateo | Del 1 al 5, ¿qué tan probable es que vincules un dispositivo en tu primera semana gracias al asistente? |
+| 08 | Andrés | Un 4. Lo haría la primera semana, sí, pero depende de tener el equipo a la mano. |
+| 09 | Mateo | ¿Qué umbral de consumo pondrías y cómo lo decidirías? |
+| 09 | Andrés | No tengo idea de cuántos kWh es mucho. Pondría lo que sugiera la app. Me ayudaría que diga «tu promedio es X». |
+| 10 | Mateo | Al recibir esta notificación, ¿abrirías la aplicación? ¿Qué harías después? |
+| 10 | Andrés | Sí la abriría, sobre todo la de consumo alto, para ver qué equipo es. Y si es el aire, lo apagaría desde ahí. |
+| 11 | Mateo | ¿Cada cuánto aceptarías recibir alertas antes de desactivarlas? |
+| 11 | Andrés | Una o dos al día como máximo. Si me llega cada hora, las desactivo. |
+| 12 | Mateo | Del 1 al 5, ¿qué tan útil te parece recibir estas alertas? |
+| 12 | Andrés | Un 5. Es lo que más me interesa, enterarme antes del recibo. |
+| 13 | Mateo | Antes de activarla, ¿te queda claro qué dispositivos modificaría cada escena? |
+| 13 | Andrés | En «Modo noche» sí, porque dice luces y aire. En «Modo ahorro» no me quedó claro qué le hace al aire. |
+| 14 | Mateo | ¿Usarías estas plantillas o preferirías crear tus propias escenas? ¿Qué escena te falta? |
+| 14 | Andrés | Usaría «Salir de casa» seguro, siempre me olvido de apagar el aire. Me faltaría una para cuando llego, que prenda la luz. |
+| 15 | Mateo | Del 1 al 5, ¿qué tan probable es que uses una escena en tu primer mes? |
+| 15 | Andrés | Un 4. «Salir de casa» la usaría casi diario. |
+| 16 | Mateo | ¿La guía apareció en el momento correcto o te interrumpió? |
+| 16 | Andrés | Me apareció en buen momento, la primera vez que entré. Pero si sale cada vez, molestaría. |
+| 17 | Mateo | Después de verla, ¿te quedó alguna duda por la que escribirías a soporte? |
+| 17 | Andrés | No, con eso entendí. Lo único sería qué pasa si el equipo no aparece en la lista. |
+| 18 | Mateo | ¿Encontraste la opción de recuperar la contraseña donde la esperabas? |
+| 18 | Andrés | Sí, está debajo de la contraseña, donde siempre está. |
+| 19 | Mateo | ¿Entiendes por qué la tarjeta no muestra consumo y qué deberías hacer? |
+| 19 | Andrés | Dice que está esperando la primera medición, entonces entiendo que el equipo es nuevo y hay que esperar. Está claro. |
+| 20 | Mateo | De lo que viste hoy, ¿qué te pareció más útil y qué menos útil? |
+| 20 | Andrés | Lo más útil, las alertas de consumo. Lo menos, la ayuda con la guía; está bien, pero no la necesitaría mucho. |
+| 21 | Mateo | ¿Hubo algo que te generó dudas, incomodidad o que no entendiste? |
+| 21 | Andrés | Lo de «unidad» en el asistente y qué hace exactamente el modo ahorro. |
+| 22 | Mateo | ¿Qué agregarías o cambiarías antes de usar IoBuild en tu proyecto o departamento? |
+| 22 | Andrés | Que me muestre cuánto equivale en soles el consumo. Eso me importa más que los kWh. |
+| 23 | Mateo | Del 0 al 10, ¿qué tan probable es que recomiendes IoBuild a un colega o familiar? |
+| 23 | Andrés | Un 8. Se lo recomendaría a mis vecinos del edificio. |
+| 24 | Mateo | Perfecto, muchas gracias por tu tiempo y por compartir tu experiencia con nosotros. Tus comentarios nos ayudarán a mejorar IoBuild. Que tengas un buen día. |
+| 24 | Andrés | Gracias a ustedes. |
+
+**ENT-10 · Camila Ríos, 29 años, Jesús María.** Diseñadora UX/UI que trabaja en modalidad remota desde su departamento de estreno, equipado con cerradura inteligente, luminarias Wi-Fi en sala y estudio, y aire acondicionado. Hoy controla cada equipo con una aplicación distinta y revisa su gasto recién cuando llega el recibo mensual, lo que le frustra porque trabaja todo el día en casa y no identifica qué aparato dispara su consumo. Valora mucho el asistente de vinculación post-registro («te evita el síndrome de la pantalla en blanco»); entendió el campo «unidad», aunque sugiere poner un placeholder como `Ej. Dpto 504`. Para configurar el umbral de consumo pide poder fijar un presupuesto mensual en soles y que la app calcule los kWh equivalentes. Aceptaría hasta tres alertas diarias diferenciando urgentes de informativas. Entiende «Modo noche», pero le gustaría ver una vista previa de los valores exactos que aplica, y pide una plantilla de «Modo trabajo» para regular luz y clima durante su jornada. Lo más útil para ella es combinar escenas con alertas de consumo.
+
+- **Puntuaciones:** asistente (EC-02) 5/5 · alertas (EC-03) 5/5 · escenas (EC-05) 4/5 · recomendación 9/10.
+
+<img src="assets/to-be-interviews/ent-10.png" alt="ENT-10 - Entrevista de validación To-Be" width="60%">
+
+[Link de entrevista 10](https://upcedupe-my.sharepoint.com/personal/u202215004_upc_edu_pe/_layouts/15/stream.aspx?sw=bypass&bypassReason=abandoned&id=%2Fpersonal%2Fu202215004_upc_edu_pe%2FDocuments%2FEntrevista%20Propietafdgbdfgdf3324cHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcadwouhwad987213987123UZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp.Web&referrerScenario=AddressBarCopied.view.d1c0b703-dafd-4fa1-bcbc-e40e4f79f2e4&startedResponseCatch=true
+) 
+
+**Transcripción completa de ENT-10**
+
+**Entrevistador:** Mateo Loechle · **Entrevistado:** Camila Ríos
+
+| # | Hablante | Intervención |
+|:---:|---|---|
+| 01 | Mateo | Hola Camila, gracias por participar en esta prueba de IoBuild. Para arrancar, cuéntame un poco a qué te dedicas y cómo se relaciona tu depa con dispositivos inteligentes. |
+| 01 | Camila | Hola Mateo, ¿qué tal? Soy Camila Ríos, tengo 29 años, vivo en Jesús María y soy diseñadora UX/UI. Trabajo remoto casi todos los días desde mi departamento nuevo, que vino con cerradura inteligente, luces conectadas en la sala y el estudio, y un aire acondicionado. |
+| 02 | Mateo | Qué chévere setup. Hoy por hoy, ¿qué apps o métodos usas para manejar esos equipos en tu día a día? |
+| 02 | Camila | Tengo una carpeta en el celular con tres apps distintas: una para la cerradura, otra para los focos y otra para el aire. Y para ver cuánto gasto, espero el recibo digital de Luz del Sur a fin de mes. |
+| 03 | Mateo | De todo eso, ¿qué es lo que más flojera o esfuerzo te genera? |
+| 03 | Camila | Cambiar de app para cada cosa hace que al final ni use las automatizaciones, y como paro todo el día en casa trabajando, mi recibo subió un montón pero no sé si es por el aire o por tener todo prendido. |
+| 04 | Mateo | Te entiendo perfectamente. Ahora cuéntame: apenas terminaste el registro y te saltó el asistente de vinculación, ¿qué fue lo primero que pensaste? |
+| 04 | Camila | Me encantó que apareciera de frente. Evita esa sensación de entrar a una pantalla vacía y no saber dónde hacer clic primero; te lleva súper de la mano. |
+| 05 | Mateo | En los pasos del asistente —tipo de dispositivo, nombre y unidad, y confirmación—, ¿hubo algo que te hiciera dudar o detenerte? |
+| 05 | Camila | Yo sí entendí que «unidad» se refería al número de departamento porque en mi edificio lo llaman así, pero creo que alguien nuevo podría confundirse con «unidad» del aparato. Le pondría un texto de ejemplo adentro tipo «Ej. Dpto 504». |
+| 06 | Mateo | Buen tip de UX. Si en ese momento hubieras elegido «Hacerlo más tarde», ¿sabrías dónde volver para vincular tu dispositivo? |
+| 06 | Camila | Asumiría que en el inicio debería quedar una tarjeta grande o un botón «+ Agregar dispositivo» bien visible arriba a la derecha. |
+| 07 | Mateo | ¿Y qué habrías hecho si el asistente no hubiera aparecido al entrar y te topabas con el panel en blanco? |
+| 07 | Camila | Habría empezado a explorar el menú o a hacer clic en los espacios vacíos buscando algún botón de agregar, aunque con menos entusiasmo. |
+| 08 | Mateo | Del 1 al 5, ¿qué tan probable es que vincules tu primer equipo en la primera semana gracias a este asistente? |
+| 08 | Camila | Un 5 cerrado. Lo haría el mismo día que me dan las llaves. |
+| 09 | Mateo | Pasando a las alertas: cuando te tocó configurar el umbral de consumo, ¿qué valor pondrías en la vida real y cómo lo decidirías? |
+| 09 | Camila | La verdad no tengo idea de cuántos kWh consume un aire al día. Yo lo decidiría por plata: si quiero gastar máximo 180 soles al mes, me gustaría poner ese monto y que la app lo traduzca sola a kWh. |
+| 10 | Mateo | Cuando viste la notificación de ejemplo, ¿abrirías la aplicación si te llega al celular? ¿Qué harías adentro? |
+| 10 | Camila | Si es la de consumo alto o la de dispositivo desconectado, la abro al toque. Sobre todo si estoy fuera de casa y se desconecta la cerradura o se quedó prendido el aire para apagarlo remoto. |
+| 11 | Mateo | ¿Cuántas alertas al día tolerarías antes de terminar silenciándolas? |
+| 11 | Camila | Máximo dos o tres al día, siempre que sean relevantes. Si me avisa cada veinte minutos por cosas menores, les quito los permisos. |
+| 12 | Mateo | Del 1 al 5, ¿qué tan útil te parece contar con estas alertas personalizadas? |
+| 12 | Camila | Un 5. Poder frenar un gasto antes de que cierre el ciclo de facturación es clave. |
+| 13 | Mateo | Ahora sobre las escenas: antes de activar «Modo noche», ¿te quedó claro qué dispositivos iba a modificar exactamente? |
+| 13 | Camila | Sí se entiende qué equipos entran, pero antes de darle activar me gustaría ver un mini resumen tipo «apagará 3 luces y pondrá el aire en 24 °C», para no llevarme sorpresas. |
+| 14 | Mateo | ¿Te quedarías usando estas plantillas o preferirías armar tus propias escenas? ¿Qué escena sentiste que faltaba? |
+| 14 | Camila | Partiría de las plantillas para no empezar de cero y luego las ajustaría. Me faltaría una escena «Modo trabajo» o «Home Office» que encienda solo la luz del escritorio y regule el clima en horario laboral. |
+| 15 | Mateo | Del 1 al 5, ¿qué tan probable es que uses al menos una escena durante tu primer mes? |
+| 15 | Camila | Un 4. La de salir de casa y la de noche las usaría casi todos los días. |
+| 16 | Mateo | Cuando entraste a «Add Device» y viste la ayuda contextual con el tooltip, ¿sentiste que salió en el momento preciso o te interrumpió? |
+| 16 | Camila | Salió en el momento justo, justo cuando tienes que poner el equipo en modo emparejamiento, que siempre es la parte más confusa. |
+| 17 | Mateo | Después de leer esa guía, ¿te quedó alguna duda por la que igual escribirías a soporte? |
+| 17 | Camila | Solo preguntaría qué pasa si mi router tiene red de 5 GHz y 2.4 GHz juntas, porque muchos equipos inteligentes fallan ahí al vincularse. |
+| 18 | Mateo | Respecto a las mejoras que revisamos al final: ¿encontraste la opción de recuperar contraseña donde la esperabas? |
+| 18 | Camila | Sí, súper estándar, debajo del formulario de inicio de sesión. |
+| 19 | Mateo | ¿Y entendiste por qué la tarjeta de consumo aparecía sin datos y qué tenías que hacer? |
+| 19 | Camila | Sí, explica que está esperando la primera lectura del dispositivo, así que se entiende que es cuestión de esperar unos minutos a que reporte. |
+| 20 | Mateo | De todo lo que probaste hoy, Camila, ¿qué te pareció lo más útil y qué sentiste menos útil? |
+| 20 | Camila | Lo más útil es tener las escenas y las alertas de consumo en un solo lugar. Lo menos útil fue tener que adivinar un número en kWh para el umbral sin referencia previa. |
+| 21 | Mateo | ¿Hubo algo más que te hiciera ruido o te generara incomodidad en el flujo? |
+| 21 | Camila | Solo el detalle de no ver el estado exacto al que pasarán los equipos antes de activar una escena y el término «unidad» sin ejemplo. |
+| 22 | Mateo | Si pudieras pedir un cambio o agregado antes de usar IoBuild en tu depa, ¿cuál sería? |
+| 22 | Camila | La conversión automática de kWh a soles y un gráfico simple que compare mi consumo de esta semana contra la pasada. |
+| 23 | Mateo | Del 0 al 10, ¿qué tan probable es que recomiendes IoBuild a un amigo o vecino? |
+| 23 | Camila | Un 9. De hecho en el grupo de WhatsApp de mi edificio varios se quejan de tener tres apps distintas para lo que dejó la constructora. |
+| 24 | Mateo | Buenazo, Camila. Mil gracias por tu tiempo y por el ojo tan detallado que le pusiste. |
+| 24 | Camila | De nada, Mateo, quedó súper interesante. |
+
+**ENT-11 · Jorge Luis Paredes, 47 años, Magdalena del Mar.** Ingeniero industrial y padre de familia que compró un departamento de estreno con iluminación inteligente en sala-comedor y terma eléctrica controlada por Wi-Fi. No suele usar aplicaciones domóticas complejas y le molesta que en casa dejen la terma o las luces encendidas sin que nadie lo note hasta que llega el recibo mensual. El asistente de vinculación le resultó práctico, aunque dudó al elegir el tipo de dispositivo porque su terma/interruptor inteligente no figuraba con ese nombre exacto, y no está seguro de dónde retomaría el proceso si pulsa «Hacerlo más tarde». Configurar el umbral de consumo le costó porque no maneja kWh de memoria y sugiere una tabla guía según tamaño de departamento. Aceptaría como máximo una alerta diaria para no saturarse. En «Modo noche» dudó si apagaría también las luces de los dormitorios de sus hijos, y pide una escena «Fin de semana fuera». Valora sobre todo el control centralizado y la alerta de desconexión, y solicita poder compartir el acceso con su esposa.
+
+- **Puntuaciones:** asistente (EC-02) 4/5 · alertas (EC-03) 4/5 · escenas (EC-05) 4/5 · recomendación 8/10.
+
+<img src="assets/to-be-interviews/ent-11.png" alt="ENT-11 - Entrevista de validación To-Be" width="60%">
+
+[Link de entrevista 11](https://upcedupe-my.sharepoint.com/personal/u202215004_upc_edu_pe/_layouts/15/stream.aspx?sw=bypass&bypassReason=abandoned&id=%2Fpersonal%2Fu202215004_upc_edu_pe%2FDocuments%2FEntrevista%20Propietafdgbdfgdf3324cdascdscdc213134t13er1sGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcadwouhwad987213987123UZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp.Web&referrerScenario=AddressBarCopied.view.d1c0b703-dafd-4fa1-bcbc-e40e4f79f2e4&startedResponseCatc
+) <!-- PENDIENTE: link de video verificado -->
+
+**Transcripción completa de ENT-11**
+
+**Entrevistador:** Mateo Loechle · **Entrevistado:** Jorge Luis Paredes
+
+| # | Hablante | Intervención |
+|:---:|---|---|
+| 01 | Mateo | Hola Jorge Luis, muchas gracias por apoyarnos con esta entrevista. Para comenzar, cuéntame un poco sobre ti, a qué te dedicas y qué equipos inteligentes tienes en tu departamento. |
+| 01 | Jorge Luis | Buenas tardes, Mateo. Me llamo Jorge Luis Paredes, tengo 47 años, vivo en Magdalena del Mar y soy ingeniero industrial. Hace poco nos mudamos con mi esposa y mis dos hijos a un departamento nuevo que vino con interruptores inteligentes en sala-comedor y un control Wi-Fi para la terma eléctrica. |
+| 02 | Mateo | Qué buen dato lo de la terma, porque eso suele consumir bastante. ¿Qué herramientas usas actualmente para controlar esos equipos o revisar el consumo? |
+| 02 | Jorge Luis | Uso la aplicación genérica que nos configuró el técnico el día de la entrega para prender o apagar la terma desde el celular, y para ver el gasto reviso el recibo físico o el correo del banco cuando llega el cargo. |
+| 03 | Mateo | De todo eso, ¿qué es lo que más tiempo o dolor de cabeza te da en la semana? |
+| 03 | Jorge Luis | Que en la casa se olvidan la terma prendida toda la mañana o las luces de la sala cuando salen, y yo no tengo cómo enterarme hasta que llega el recibo inflado a fin de mes. |
+| 04 | Mateo | Tal cual. Cuando terminaste de registrarte en IoBuild y apareció el asistente de vinculación, ¿qué fue lo primero que se te vino a la mente? |
+| 04 | Jorge Luis | Me pareció práctico y ordenado. Al principio pensé que era un mensaje de bienvenida normal, pero cuando vi que me guiaba paso a paso para agregar mi primer equipo me dio buena impresión. |
+| 05 | Mateo | En esos pasos del asistente —elegir tipo, poner nombre y unidad, y confirmar—, ¿hubo alguno donde dudaste? |
+| 05 | Jorge Luis | Sí, en el tipo de dispositivo. Yo quería agregar el controlador de la terma y no sabía si ponerlo como «enchufe» o como «climatización». Sería bueno tener una categoría de «terma / calentador» o «interruptor general». |
+| 06 | Mateo | Muy buen punto. Si hubieras hecho clic en «Hacerlo más tarde», ¿sabrías dónde volver después para completar esa vinculación? |
+| 06 | Jorge Luis | La verdad no estoy muy seguro. Supongo que cerrando y volviendo a entrar o buscando en algún menú de configuración, pero no me quedó grabado dónde estaría el botón. |
+| 07 | Mateo | ¿Y qué habría pasado si ese asistente no salía al inicio y te encontrabas con el panel vacío? |
+| 07 | Jorge Luis | Probablemente habría cerrado la aplicación pensando que falta que la constructora active mi cuenta, y lo habría dejado para verlo el fin de semana con calma. |
+| 08 | Mateo | Del 1 al 5, ¿qué tan probable es que vincules un dispositivo en tu primera semana gracias al asistente? |
+| 08 | Jorge Luis | Un 4. Si estoy en el departamento con el manual a la mano, lo hago ese mismo día. |
+| 09 | Mateo | Pasando a las alertas: cuando te pidió definir un umbral de consumo, ¿cómo decidirías qué número poner? |
+| 09 | Jorge Luis | Tendría que agarrar mi último recibo, dividir los kWh entre 30 días y tantear un aproximado. Ayudaría bastante que la app te sugiera un rango según cuántos dormitorios tiene tu depa. |
+| 10 | Mateo | Si te llega al celular esa notificación de ejemplo, ¿abrirías la app? ¿Qué harías después? |
+| 10 | Jorge Luis | Sí la abriría, sobre todo si me avisa que un dispositivo se desconectó, porque ahí sé al toque si se fue la luz en el edificio o se cayó el internet de la casa. Y si es por consumo alto, reviso si quedó prendida la terma para apagarla. |
+| 11 | Mateo | ¿Con qué frecuencia aceptarías recibir estas alertas antes de apagarlas? |
+| 11 | Jorge Luis | Una al día como máximo, o solo cuando realmente pase el límite. Si el teléfono empieza a sonar cada dos horas, lo silencio y me olvido de la app. |
+| 12 | Mateo | Del 1 al 5, ¿qué tan útil te parece tener este sistema de alertas? |
+| 12 | Jorge Luis | Un 4. Para controlar el gasto de la terma me cae como anillo al dedo. |
+| 13 | Mateo | Sobre las escenas: antes de activar «Modo noche», ¿te quedó claro qué dispositivos iba a modificar? |
+| 13 | Jorge Luis | Me quedó claro que apagaba luces, pero dudé si apagaba solo las de la sala o también las de los cuartos de mis hijos. Me gustaría poder marcar qué ambientes entran antes de activarla. |
+| 14 | Mateo | ¿Usarías estas plantillas listas o preferirías armar las tuyas desde cero? ¿Qué escena sentiste que te falta? |
+| 14 | Jorge Luis | Prefiero las plantillas porque no tengo tiempo para estar programando reglas desde cero. Agregaría una que sea «Fin de semana fuera», para dejar todo apagado cuando salimos de viaje. |
+| 15 | Mateo | Del 1 al 5, ¿qué tan probable es que uses una escena en tu primer mes? |
+| 15 | Jorge Luis | Un 4. La de salir de casa la usaría todas las mañanas antes de irme a trabajar. |
+| 16 | Mateo | Cuando abriste «Add Device» y consultaste la guía contextual con el tooltip, ¿sentiste que apareció en buen momento o te interrumpió? |
+| 16 | Jorge Luis | Apareció en buen momento porque justo ahí uno no sabe qué botón mantener presionado en el interruptor para que lo detecte el celular. |
+| 17 | Mateo | Y después de ver esa ayuda, ¿te quedó alguna duda por la que igual escribirías a soporte? |
+| 17 | Jorge Luis | Sí, preguntaría qué hacer si el interruptor está empotrado en la pared y no parpadea la luz de vinculación, porque a veces el maestro de obra los deja mal reseteados. |
+| 18 | Mateo | Ya en la recta final: cuando probaste recuperar contraseña desde el login, ¿la encontraste donde esperabas? |
+| 18 | Jorge Luis | Sí, ahí mismo debajo de donde pones la clave, bien claro. |
+| 19 | Mateo | ¿Y entendiste por qué la tarjeta de consumo no mostraba información y qué tocaba hacer? |
+| 19 | Jorge Luis | Sí, dice que está esperando la primera medición. Se entiende que recién se conectó, aunque sería bueno que diga más o menos cuánto demora en aparecer el primer dato. |
+| 20 | Mateo | De todo lo que viste hoy, ¿qué te pareció lo más útil y qué menos útil? |
+| 20 | Jorge Luis | Lo más útil es poder apagar equipos desde afuera y que te avise si algo se desconecta o consume de más. Lo menos útil, ver los datos solo en kWh sin saber cuánto representa en soles. |
+| 21 | Mateo | ¿Hubo algo que te generara incomodidad o confusión en la prueba? |
+| 21 | Jorge Luis | La duda con el tipo de dispositivo para la terma y no saber bien qué luces abarcaba el Modo noche antes de presionarlo. |
+| 22 | Mateo | ¿Qué agregarías o cambiarías antes de usar IoBuild en tu departamento? |
+| 22 | Jorge Luis | Que se pueda compartir la cuenta fácilmente con mi esposa para que los dos manejemos el depa desde nuestros celulares, y mostrar el consumo en soles. |
+| 23 | Mateo | Para cerrar, del 0 al 10, ¿qué tan probable es que recomiendes IoBuild a un colega o familiar? |
+| 23 | Jorge Luis | Un 8. Se lo recomendaría a varios conocidos que acaban de comprar departamento en edificios modernos. |
+| 24 | Mateo | Excelente, Jorge Luis. Muchas gracias por tu tiempo y por todos los aportes, nos ayudan mucho. |
+| 24 | Jorge Luis | A ustedes, Mateo, que les vaya muy bien. |
+
+##### Resumen de resultados
+
+| Funcionalidad | Experimento | Participantes | Promedio | Hallazgo principal |
+|---|---|:---:|:---:|---|
+| Prueba gratuita | EC-01 | ENT-08, 09 | 3.5 / 5 | No queda claro qué pasa al día 15 ni con los datos cargados; las empresas piden facturación con RUC, sin cobro automático y con acceso para su equipo. |
+| Asistente de vinculación | EC-02 | ENT-07, 10, 11 | 4.3 / 5 | El campo «unidad» necesita un ejemplo; falta un acceso visible para retomar el asistente y una categoría para termas o interruptores. |
+| Alertas personalizables | EC-03 | ENT-07, 10, 11 | 4.7 / 5 | Nadie sabe qué umbral en kWh elegir: se pide definirlo en soles o con un rango sugerido; tolerancia de una a tres alertas al día. |
+| Plantillas de escenas | EC-05 | ENT-07, 10, 11 | 4.0 / 5 | Falta una vista previa de lo que cambia cada escena; se piden «llegar a casa», «modo trabajo» y «fin de semana fuera». |
+| Ayuda contextual | EC-04 | Todos | — | Útil en Add Device y en el comparador la primera vez; un constructor la percibió como interrupción y prefiere abrirla a demanda. |
+| Recomendación (NPS) | Q-06, Q-07 | Todos | 8.0 / 10 | Lo más valorado son las alertas de consumo y la centralización; se pide mostrar el consumo en soles y compartir el acceso. |

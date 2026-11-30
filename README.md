@@ -3450,8 +3450,271 @@ De manera adicional a la evaluación heurística, se verificó el cumplimiento d
 ---
 
 ### 6.4.2. Auditoría recibida
+Auditoría de experiencia de usuario de **IoBuild**, producto de **Ccarita Tech**, realizada por **Festora**, equipo responsable de **NextHappen**, el **26 de noviembre de 2026**.
 
-#### **6.4.2.4. Resumen de modificaciones para subsanar hallazgos**
+#### 6.4.2.1. Información del grupo auditor
+| Dato | Información |
+|---|---|
+| Startup auditora | Festora |
+| Producto del equipo auditor | NextHappen |
+| NRC | 9095 |
+| Carrera | Ingeniería de Software |
+| Curso | 1ASI0732 - Diseño de Experimentos de Ingeniería de Software |
+| Modalidad | Evaluación asíncrona mediante navegación de la landing page y revisión de las evidencias de aplicación web y móvil disponibles en los enlaces oficiales de IoBuild. No se realizó una entrevista ni una sesión con usuarios del equipo auditado. |
+
+#### 6.4.2.2. Cronograma de auditoría recibida
+| Orden | Fecha, zona America/Lima | Actividad realizada | Evidencia o resultado |
+|---|---|---|---|
+| 1 | 26/11/2026 | Lectura de las disposiciones de auditoría y del Anexo D del statement. | Identificación de la estructura de la sección 6.4 y del formato de evaluación heurística. |
+| 2 | 26/11/2026 | Identificación del equipo, producto y flujos documentados en el informe AV2. | Portada y secciones 5.2.3 y 5.2.5 del enlace oficial del informe. |
+| 3 | 26/11/2026 | Recorrido de inicio, planes, Nosotros y FAQ de la landing page; interacción con idioma, categorías y preguntas. | Observaciones de navegación, capturas y comprobación de destinos y atributos de accesibilidad. |
+| 4 | 26/11/2026 | Revisión de las evidencias oficiales de la aplicación web, sección 5.2.3. | Evidencia oficial del modal Add Device y contraste del idioma del formulario con el selector ES visible. |
+| 5 | 26/11/2026 | Revisión de las evidencias oficiales de la aplicación móvil, sección 5.2.5. | Evidencias oficiales del inicio de sesión y del dashboard publicadas por Ccarita Tech. |
+| 6 | 26/11/2026 | Clasificación de hallazgos y elaboración del informe de auditoría. | Tabla resumen, severidades, evidencia, recomendaciones y estado de subsanación. |
+
+El cronograma registra actividades efectivamente realizadas. No atribuye reuniones, entrevistas, pruebas con usuarios ni modificaciones al producto.
+
+#### 6.4.2.3. Contenido de auditoría recibida
+#### UX Heuristics & Principles Evaluation
+
+**Usability - Inclusive Design - Information Architecture**
+
+| Campo del Anexo D | Contenido |
+|---|---|
+| CARRERA | Ingeniería de Software |
+| CURSO | Diseño de Experimentos de Ingeniería de Software |
+| NRC | 9095 |
+| PROFESORES | Todos, conforme al encabezado del Anexo D. |
+| AUDITOR | Festora - equipo responsable del producto NextHappen. |
+| CLIENTE(S) | Ccarita Tech, equipo responsable de IoBuild. Evaluación asíncrona, sin participantes entrevistados ni asistencia individual acreditada. |
+
+#### SITE o APP A EVALUAR
+
+**IoBuild: landing page y aplicaciones web y móvil, con evidencias obtenidas de sus enlaces oficiales.** La auditoría examina usabilidad, diseño inclusivo y arquitectura de información. No constituye una auditoría de seguridad, una calificación académica ni una certificación de accesibilidad.
+
+Se aplicó la estructura de la sección 6.4 del statement y del **Anexo D, “Formato para Evaluación de User Experience según Heurísticas”**, ubicado en las páginas 52 y 53 del archivo PDF proporcionado; los pies de página del anexo muestran 50/53 y 51/53. Se sustituyó el contenido de ejemplo por observaciones de IoBuild. El contenedor de este documento solicita texto azul en visores que admiten estilos HTML, según la indicación del formato.
+
+**Criterio de evidencia.** Todas las evidencias del producto IoBuild se obtuvieron de los enlaces oficiales proporcionados para esta auditoría: la landing page, la organización CcaritaTech-upc y la información oficial de sus aplicaciones. “Confirmado con fuente” identifica una observación respaldada por una evidencia oficial citada. Las conclusiones se refieren a los elementos y la versión visibles en cada evidencia enlazada. Una recomendación expresa una mejora propuesta; no acredita que se haya implementado. Las severidades, la asociación con heurísticas y los posibles impactos son valoraciones del auditor fundamentadas en los hechos descritos; no son mediciones de comportamiento de usuarios ni conclusiones emitidas por el equipo auditado. Los datos de Festora, NextHappen y su NRC proceden de la información suministrada por el solicitante.
+
+**Cobertura y dictamen por recurso**
+
+| Recurso | Dictamen | Cobertura y límite de la comprobación |
+|---|---|---|
+| Landing page publicada | **Confirmado con fuente:** accesible y navegable durante la revisión. | Se recorrieron inicio, planes, Nosotros y FAQ. Se comprobaron el selector de idioma, categorías, acordeón, enlaces y atributos concretos descritos en los hallazgos. |
+| Aplicación web | **Confirmado con fuente oficial:** la sección 5.2.3 publica evidencias de las interfaces web. | El hallazgo 1 se sustenta en la evidencia oficial [image-9.png](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/image-9.png). Se evalúa el contenido visible del modal publicado en el enlace oficial citado. |
+| Organización de GitHub | **Confirmado con fuente:** organización pública accesible. | Permitió identificar repositorios de sitio, móvil, web e informe. Su existencia no acredita el funcionamiento de las aplicaciones. |
+| Informe identificado por el solicitante como AV2 | **Confirmado con fuente:** contenido y evidencias oficiales accesibles. | Se utilizó como fuente oficial de identificación y evidencia del producto. La denominación AV2 procede del material recibido; no se acredita su entrega o evaluación en el aula virtual. |
+| Aplicación móvil | **Confirmado con fuente oficial:** la sección 5.2.5 publica evidencias del inicio de sesión y del dashboard. | Los hallazgos 7, 8 y 9 se sustentan en [mobile2.jpeg](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/mobile2.jpeg) y [mobile1.jpeg](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/mobile1.jpeg). La evaluación se sustenta en las interfaces visibles de los enlaces oficiales citados. |
+| Evidencias oficiales de la aplicación móvil | **Confirmado con fuente:** el enlace oficial publica imágenes de login, dashboard, perfil y proyectos. Se inspeccionaron visualmente las de login y dashboard. | Los hallazgos 7 y 8 corresponden al dashboard y el hallazgo 9 al inicio de sesión, según las evidencias de los enlaces oficiales citados. |
+
+**Evidencias de las aplicaciones utilizadas**
+
+| Aplicación | Sección del enlace oficial | Evidencia revisada |
+|---|---|---|
+| Web | [5.2.3. Implemented Frontend-Web Application Evidence](https://github.com/CcaritaTech-upc/ccarita-tech.report/blob/4f4e0a848513eaf27753cfebb9b74cc67800f83d/README.md#L2306) | [Modal Add Device: image-9.png](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/image-9.png). |
+| Móvil | [5.2.5. Implemented Native-Mobile Application Evidence](https://github.com/CcaritaTech-upc/ccarita-tech.report/blob/4f4e0a848513eaf27753cfebb9b74cc67800f83d/README.md#L2433) | [Inicio de sesión: mobile1.jpeg](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/mobile1.jpeg) y [dashboard: mobile2.jpeg](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/mobile2.jpeg). |
+
+La evaluación de las aplicaciones se sustenta en las evidencias publicadas en los enlaces oficiales de IoBuild. Los hallazgos describen los elementos visibles en las interfaces citadas.
+
+#### TAREAS A EVALUAR
+
+El alcance de esta evaluación incluye la revisión de las siguientes tareas:
+
+1. Comprender la propuesta de valor de IoBuild y consultar beneficios y características en la landing page.
+2. Encontrar y comparar los planes Starter, Professional y Enterprise, e identificar cómo continuar desde esa sección.
+3. Cambiar el idioma de inglés a español y navegar entre las páginas conservando una experiencia coherente.
+4. Encontrar información sobre el equipo en Nosotros y contrastar una alternativa textual de imagen con su tarjeta visible.
+5. Consultar las categorías General y Precios de FAQ y expandir sus respuestas.
+6. Buscar contacto, soporte, documentación, estado del sistema y condiciones mediante los enlaces anunciados.
+7. Examinar el idioma del modal Add Device y su correspondencia con el selector ES visible en la evidencia oficial de la aplicación web.
+8. Examinar la comprensión del idioma y del estado sin datos en el dashboard móvil mostrado en sus evidencias oficiales.
+9. Examinar la presencia de una opción visible de recuperación de contraseña en el inicio de sesión móvil mostrado en sus evidencias oficiales.
+
+No están incluidas en esta versión de la evaluación las siguientes tareas:
+
+1. Completar registro, inicio de sesión, recuperación de cuenta o gestión de proyectos, clientes, unidades y dispositivos en las aplicaciones: el alcance de estas tareas se refiere a la revisión de sus evidencias oficiales.
+2. Contratar suscripciones, efectuar pagos, cancelar servicios o ejecutar comandos sobre dispositivos IoT.
+3. Realizar pruebas de penetración, carga, rendimiento, cumplimiento legal o una revisión integral de accesibilidad, teclado o adaptación a todos los tamaños de pantalla.
+4. Considerar los resultados de entrevistas y autoevaluaciones anteriores del informe como pruebas ejecutadas por Festora. Se utilizaron únicamente como contexto; no se adoptaron como hallazgos propios sin evidencia específica.
+
+#### ESCALA DE SEVERIDAD
+
+Se emplea la escala de **1 a 4 del Anexo D**. La severidad expresa el impacto estimado de cada problema en la tarea evaluada; no representa una nota del equipo ni una medición estadística de frecuencia.
+
+| Nivel | Descripción |
+|---|---|
+| **1** | **Problema superficial:** el usuario puede superarlo fácilmente o sucede con muy poca frecuencia. Se corrige si existe disponibilidad de tiempo. |
+| **2** | **Problema menor:** puede aparecer con mayor frecuencia o requerir más esfuerzo para superarlo. Debe asignársele prioridad baja para la siguiente versión. |
+| **3** | **Problema mayor:** ocurre frecuentemente o los usuarios no pueden resolverlo. Es importante corregirlo con prioridad alta. |
+| **4** | **Problema muy grave:** tiene gran impacto e impide continuar usando la herramienta. Debe corregirse antes del lanzamiento. |
+
+#### TABLA RESUMEN
+
+| # | Problema | Escala de severidad | Heurística/Principio violada(o) |
+|---|---|:---:|---|
+| 1 | El modal Add Device mostrado en la evidencia oficial web conserva textos en inglés con ES seleccionado. **Respaldado por evidencia oficial de IoBuild.** | **2** | **Usability:** consistencia y estándares; relación entre el sistema y el mundo real. |
+| 2 | El pie de página anuncia recursos, ayuda y condiciones cuyos enlaces apuntan a `#`. | **3** | **Information Architecture:** Is it usable? / Is it findable? **Usability:** ayuda y documentación. |
+| 3 | “Contactar Soporte”, “Solicitar Demo” y “Contactar Equipo” comparten el destino genérico de la aplicación. | **3** | **Usability:** consistencia y estándares. **Information Architecture:** correspondencia entre etiqueta y destino. |
+| 4 | Al restaurar el español en otra página, el contenido se traduce pero el documento declara inglés. | **2** | **Inclusive Design:** proporcionar experiencias comparables; ser consistente. |
+| 5 | La imagen de la tarjeta de Iker Barturen anuncia a Roberto Ccarita en su texto alternativo. | **2** | **Inclusive Design:** proporcionar experiencias comparables. |
+| 6 | Las tarjetas de planes no ofrecen una acción contextual para elegir o continuar con un plan. | **2** | **Usability:** flexibilidad y eficiencia de uso. **Information Architecture:** Is it usable? |
+| 7 | El dashboard móvil mostrado en la evidencia oficial combina textos de interfaz en inglés y español. **Respaldado por evidencia oficial de IoBuild.** | **2** | **Usability:** consistencia y estándares; relación entre el sistema y el mundo real. |
+| 8 | El estado sin datos de consumo del dashboard móvil mostrado en la evidencia oficial no explica la causa ni el siguiente paso. **Respaldado por evidencia oficial de IoBuild.** | **2** | **Usability:** visibilidad del estado del sistema; ayuda y documentación. |
+| 9 | La evidencia oficial del inicio de sesión móvil no muestra una opción para recuperar la contraseña. **Respaldado por evidencia oficial de IoBuild.** | **2** | **Usability:** ayuda y documentación; control y libertad del usuario. |
+
+Todos los hallazgos se sustentan en los enlaces oficiales de IoBuild proporcionados para la auditoría. Los problemas 2 a 6 corresponden a la landing page; el problema 1, a la aplicación web; y los problemas 7, 8 y 9, a la aplicación móvil. Las respectivas fuentes oficiales se enlazan en la comprobación de respaldo y en la descripción de cada hallazgo.
+
+**Comprobación adicional de respaldo, realizada el 26/11/2026**
+
+| # | Hecho comprobado y método | Fuente que permite sustentarlo | Dictamen y límite |
+|---|---|---|---|
+| 1 | Se inspeccionó la evidencia oficial image-9.png: el selector ES está visible y el modal muestra Add Device, Device Type, Device Name y Assign to Unit. | [Evidencia del enlace oficial](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/image-9.png). | **Confirmado con evidencia del enlace oficial de la aplicación web.** El hallazgo corresponde al idioma visible en el modal. |
+| 2 | En el inicio se leyeron 15 enlaces del pie con destino `#`. En FAQ se activaron Documentación, Contacto y Términos de Uso: permanecieron en `faq.html#`, sin abrir el contenido anunciado. | [FAQ publicada](https://ccaritatech-upc.github.io/ccarita-tech.website/faq.html) y [HTML original del pie](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.website/4c8362dfccfa180f90686039940fd35d5b10fcfc/faq.html). | **Confirmado con fuente.** No se afirma la inexistencia de los recursos fuera de esos enlaces. |
+| 3 | Se inspeccionaron las URLs de Contactar Soporte, Solicitar Demo y Contactar Equipo: las tres apuntan a la raíz del dominio de la aplicación. | [FAQ](https://ccaritatech-upc.github.io/ccarita-tech.website/faq.html) y [Nosotros](https://ccaritatech-upc.github.io/ccarita-tech.website/about-us.html). | **Confirmado con fuente** para las etiquetas y destinos. No se evalúa aquí el funcionamiento del destino. |
+| 4 | Se seleccionó EN y luego ES: `lang` pasó a `es`. Después se abrió FAQ: el título era “Preguntas Frecuentes” y `lang` era `en`. | [FAQ publicada](https://ccaritatech-upc.github.io/ccarita-tech.website/faq.html) y [código de internacionalización](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.website/4c8362dfccfa180f90686039940fd35d5b10fcfc/scripts/script.js). | **Confirmado con fuente.** El defecto se reproduce al cargar otra página con la preferencia; no en todo cambio directo del selector. |
+| 5 | En el DOM de Nosotros se contrastaron encabezado `Iker Barturen`, rol `Frontend Developer`, imagen `member-4.png` y alternativa `Roberto Ccarita, Fullstack Developer`. | [Nosotros publicada](https://ccaritatech-upc.github.io/ccarita-tech.website/about-us.html) y [traducción española del miembro 4](https://github.com/CcaritaTech-upc/ccarita-tech.website/blob/4c8362dfccfa180f90686039940fd35d5b10fcfc/assets/translations.json#L162). | **Confirmado con fuente.** Se acredita una discrepancia de etiquetas; no se determina la identidad real de la persona retratada. |
+| 6 | En la sección `#pricing` se obtuvieron cero enlaces y cero botones. Se comprobó la presencia de las tres tarjetas y de llamados genéricos fuera de ellas. | [Planes publicados](https://ccaritatech-upc.github.io/ccarita-tech.website/index.html#pricing) y [HTML de inicio](https://github.com/CcaritaTech-upc/ccarita-tech.website/blob/4c8362dfccfa180f90686039940fd35d5b10fcfc/index.html#L403). | **Confirmado con fuente** para la ausencia de acciones dentro de las tarjetas. La valoración de eficiencia es criterio del auditor. |
+| 7 | Se volvió a inspeccionar la evidencia oficial `mobile2.jpeg`: contiene etiquetas en inglés y español en la misma imagen. | [Evidencia del enlace oficial](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/mobile2.jpeg). | **Confirmado con evidencia del enlace oficial de la aplicación móvil**, para los textos visibles en el dashboard. |
+| 8 | La misma imagen muestra “No hay datos disponibles” dentro de Energy Consumption, sin una explicación o acción visible en esa tarjeta. | [Evidencia del enlace oficial](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/mobile2.jpeg). | **Confirmado con evidencia del enlace oficial de la aplicación móvil**, para la información visible en la tarjeta. La causa de la ausencia de datos no se infiere de la evidencia. |
+| 9 | Se inspeccionó mobile1.jpeg: se muestran Email, Password, Sign In y el enlace de registro, sin una opción visible de recuperación de contraseña. | [Evidencia del enlace oficial](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/mobile1.jpeg). | **Confirmado con evidencia del enlace oficial de la aplicación móvil**, para la ausencia de una opción visible de recuperación en el inicio de sesión mostrado. |
+
+La portada del informe se volvió a consultar para nombres, producto, NRC y docente. Para las aplicaciones web y móvil se contrastaron las evidencias de los enlaces oficiales correspondientes a las secciones 5.2.3 y 5.2.5.
+
+#### DESCRIPCIÓN DE PROBLEMAS
+
+##### PROBLEMA #1: El modal Add Device mostrado en la evidencia oficial conserva textos en inglés con ES seleccionado
+
+**Severidad:** 2 - Problema menor, referido a la pantalla mostrada en la evidencia oficial.
+
+**Heurística violada:** Usabilidad - Consistencia y estándares; relación entre el sistema y el mundo real.
+
+**Problema:** La evidencia oficial `image-9.png` de la sección 5.2.3 muestra el selector de idioma ES y textos del encabezado en español, como “Bienvenido, Mateo” y “Cerrar Sesión”. Sin embargo, el modal mantiene “Add Device”, “Device Type”, “Device Name”, “Assign to Unit”, “Select a unit” y “Cancel” en inglés. La observación se refiere a esa combinación visible de idiomas en una misma interfaz; no se atribuye una prueba de cambio de idioma ni de funcionamiento del formulario.
+
+**Evidencia y dictamen:** **confirmado con evidencia de los enlaces oficiales de IoBuild**, publicada en [image-9.png](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/image-9.png) y enlazada desde la [sección oficial de evidencia web](https://github.com/CcaritaTech-upc/ccarita-tech.report/blob/4f4e0a848513eaf27753cfebb9b74cc67800f83d/README.md#L2361). El hallazgo corresponde a la combinación de textos visible en la evidencia oficial citada.
+
+![Evidencia del enlace oficial de Ccarita Tech: modal Add Device con etiquetas en inglés y selector ES visible.](img/web-add-device-av2.png)
+
+**Recomendación:** aplicar el idioma seleccionado también a las etiquetas, acciones, ayudas y mensajes del modal. Para verificar la subsanación, aportar una captura o ejecución identificada con la versión evaluada donde todos estos textos correspondan al idioma ES.
+
+##### PROBLEMA #2: El pie de página anuncia recursos, ayuda y condiciones cuyos enlaces apuntan a `#`
+
+**Severidad:** 3 - Problema mayor.
+
+**Heurística/Principio violado:** Arquitectura de información - Is it usable? / Is it findable? Usabilidad - Ayuda y documentación.
+
+**Problema:** En las páginas revisadas, los enlaces Documentación, API, Contacto, Centro de Ayuda, Estado del Sistema, Términos de Uso, Política de Privacidad, Cookies y GDPR utilizan `href="#"`. También ocurre con LinkedIn, Twitter, YouTube, Carreras, Blog y Prensa. Aunque se presentan como destinos disponibles, el enlace por sí mismo no conduce al recurso anunciado. Se activó “Términos de Uso” en FAQ y la URL pasó a `faq.html#`, sin abrir condiciones. El usuario que busca ayuda para el acceso web no dispone de una ruta útil a través de esos enlaces. No se afirma que esos recursos no existan fuera de las rutas revisadas.
+
+**Reproducción y evidencia:** abrir el pie de [FAQ](https://ccaritatech-upc.github.io/ccarita-tech.website/faq.html), activar “Términos de Uso” y contrastar los destinos de los enlaces. **Dictamen: confirmado con fuente**, mediante interacción y lectura de los atributos publicados, corroborados por el [HTML de FAQ](https://github.com/CcaritaTech-upc/ccarita-tech.website/blob/4c8362dfccfa180f90686039940fd35d5b10fcfc/faq.html#L369).
+
+![Evidencia obtenida del enlace oficial de FAQ: enlaces de recursos, soporte y condiciones en el pie de página.](img/landing-footer.jpg)
+
+**Recomendación:** conectar cada enlace con el contenido que anuncia. Priorizar contacto, ayuda y estado del servicio para ofrecer una salida cuando la aplicación falle. Si un recurso todavía no está disponible, retirarlo de la navegación o informar claramente su estado. El cierre debe comprobar que cada enlace publicado abre el recurso correspondiente.
+
+##### PROBLEMA #3: Los llamados a contactar, solicitar una demostración e iniciar la aplicación comparten un destino genérico
+
+**Severidad:** 3 - Problema mayor.
+
+**Heurística/Principio violado:** Usabilidad - Consistencia y estándares. Arquitectura de información - Correspondencia entre la etiqueta y el destino anunciado.
+
+**Problema:** En FAQ, “Contactar Soporte” y “Solicitar Demo” apuntan a `https://iobuild-remix.arroz.dev`; “Contactar Equipo” de Nosotros utiliza el mismo destino. No incluyen una ruta o parámetro que diferencie las tareas anunciadas. Este hallazgo identifica la falta de una ruta diferenciada en los enlaces para contacto y demostraciones. La revisión de este punto se limita a sus etiquetas y destinos; no se evalúa aquí el funcionamiento de la aplicación web.
+
+**Reproducción y evidencia:** localizar los llamados al final de FAQ y Nosotros y revisar sus destinos. **Dictamen: confirmado con fuente** para las etiquetas y URLs. Fuentes: [llamados de FAQ](https://github.com/CcaritaTech-upc/ccarita-tech.website/blob/4c8362dfccfa180f90686039940fd35d5b10fcfc/faq.html#L320) y [llamado de Nosotros](https://github.com/CcaritaTech-upc/ccarita-tech.website/blob/4c8362dfccfa180f90686039940fd35d5b10fcfc/about-us.html#L266).
+
+![Evidencia obtenida del enlace oficial de FAQ: Contactar Soporte y Solicitar Demo se presentan como acciones diferentes.](img/landing-footer.jpg)
+
+**Recomendación:** proporcionar destinos diferenciados y verificables para soporte, demostraciones y contacto con el equipo. El canal de ayuda debe permanecer accesible durante una incidencia de la aplicación. Si un botón únicamente abre el producto, ajustar su etiqueta al resultado real. El cierre debe mostrar que cada llamado permite iniciar la tarea que anuncia.
+
+##### PROBLEMA #4: La navegación restaura el contenido en español sin sincronizar el idioma declarado del documento
+
+**Severidad:** 2 - Problema menor.
+
+**Principio violado:** Diseño inclusivo - Proporcionar experiencias comparables; ser consistente.
+
+**Problema:** Después de elegir ES y navegar a FAQ, Nosotros o de regreso a inicio, se observaron textos en español y el selector ES activo, mientras `document.documentElement.lang` devolvía `en`. En el código, `initI18n()` restaura la preferencia y aplica las traducciones, pero la asignación del atributo `lang` está en `switchLanguage()`. El defecto descrito corresponde a la carga de otra página con una preferencia guardada; no se afirma que todo cambio directo del selector falle. Un lector de pantalla que utilice el idioma declarado puede pronunciar el español con reglas del inglés. Ese impacto es una inferencia del marcado; no se ejecutó una prueba auditiva con lector de pantalla.
+
+**Reproducción y evidencia:** elegir ES, abrir FAQ y contrastar el contenido visible con `<html lang="en">`. **Dictamen: confirmado con fuente** mediante inspección del documento publicado y del [inicio de la internacionalización](https://github.com/CcaritaTech-upc/ccarita-tech.website/blob/4c8362dfccfa180f90686039940fd35d5b10fcfc/scripts/script.js#L21). El criterio técnico de idioma se sustenta en [W3C: Language of Page](https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html).
+
+![Evidencia del enlace oficial de FAQ en español con ES activo; el atributo de idioma se comprobó adicionalmente en el DOM.](img/landing-language.jpg)
+
+**Recomendación:** actualizar `document.documentElement.lang` al restaurar la preferencia y al cambiar el idioma. Comprobar inicio, FAQ y Nosotros tanto por navegación como por recarga, verificando la correspondencia entre el texto visible, el selector y el atributo del documento.
+
+##### PROBLEMA #5: El texto alternativo de la imagen de Iker Barturen identifica a otra persona
+
+**Severidad:** 2 - Problema menor.
+
+**Principio violado:** Diseño inclusivo - Proporcionar experiencias comparables.
+
+**Problema:** En Nosotros con español seleccionado, la tarjeta visible muestra “Iker Barturen” y “Frontend Developer”, pero la imagen `assets/img/member-4.png` conserva `alt="Roberto Ccarita, Fullstack Developer"`. La alternativa textual transmite una identidad diferente de la tarjeta. El nombre visible permite contrastar la información, por lo que no bloquea por completo la tarea, pero introduce una inconsistencia para quienes consultan las alternativas de las imágenes. No se ejecutó TalkBack ni se atribuye una conducta concreta a un lector de pantalla.
+
+**Reproducción y evidencia:** abrir Nosotros, localizar la tarjeta de Iker Barturen y comparar su encabezado con el atributo `alt` de su imagen. **Dictamen: confirmado con fuente** mediante la interfaz publicada, el árbol de accesibilidad, el [marcado de la tarjeta](https://github.com/CcaritaTech-upc/ccarita-tech.website/blob/4c8362dfccfa180f90686039940fd35d5b10fcfc/about-us.html#L235) y su [traducción española](https://github.com/CcaritaTech-upc/ccarita-tech.website/blob/4c8362dfccfa180f90686039940fd35d5b10fcfc/assets/translations.json#L162). En inglés, el archivo de traducciones utiliza Roberto Ccarita; en español utiliza Iker Barturen para esa misma tarjeta. No se determina cuál es la identidad correcta del retrato; se acredita que los textos no coinciden.
+
+![Evidencia obtenida del enlace oficial de Nosotros: tarjeta de Iker Barturen, cuyo texto alternativo identifica a Roberto Ccarita.](img/landing-team.jpg)
+
+**Recomendación:** sincronizar nombre, rol y alternativa textual de cada tarjeta, incluidas sus traducciones. Si el retrato es redundante respecto del nombre adyacente y se considera decorativo, emplear una alternativa vacía de forma deliberada. El cierre debe verificar que no se anuncian identidades contradictorias.
+
+##### PROBLEMA #6: Las tarjetas de planes no permiten iniciar una selección desde el contexto de comparación
+
+**Severidad:** 2 - Problema menor.
+
+**Heurística/Principio violado:** Usabilidad - Flexibilidad y eficiencia de uso. Arquitectura de información - Is it usable?
+
+**Problema:** La sección Planes presenta precios mensuales en PEN y características para Starter, Professional y Enterprise, pero sus tarjetas no contienen un enlace o botón para seleccionar un plan o continuar con él. La consulta de `#pricing a` y `#pricing button` devolvió cero controles. El usuario debe buscar un llamado genérico fuera de las tarjetas. Existen “Empezar Ahora” y “Crear Cuenta Ahora”, por lo que no se considera un bloqueo total de la navegación de la landing page. Este hallazgo es independiente de la disponibilidad del destino y no afirma que no exista selección dentro de la aplicación web.
+
+**Reproducción y evidencia:** abrir [Planes](https://ccaritatech-upc.github.io/ccarita-tech.website/index.html#pricing), comparar las tarjetas e identificar las acciones disponibles en ellas. **Dictamen: confirmado con fuente** mediante revisión visual y del [marcado completo de la sección](https://github.com/CcaritaTech-upc/ccarita-tech.website/blob/4c8362dfccfa180f90686039940fd35d5b10fcfc/index.html#L403).
+
+![Evidencia del enlace oficial de la sección Planes; la ausencia de controles se contrastó en toda la sección del DOM.](img/landing-pricing.jpg)
+
+**Recomendación:** incorporar una acción contextual por plan, como “Continuar con Starter”, o explicar claramente que la elección se realiza después del registro. Si se permite iniciar la selección desde la landing page, conservar el plan elegido al continuar. El cierre debe demostrar una ruta comprensible desde la comparación hasta el siguiente paso.
+
+##### PROBLEMA #7: La evidencia oficial del dashboard móvil combina idiomas en una misma pantalla
+
+**Severidad:** 2 - Problema menor, referido a la pantalla mostrada en la evidencia oficial.
+
+**Heurística violada:** Usabilidad - Consistencia y estándares; relación entre el sistema y el mundo real.
+
+**Problema:** La evidencia oficial `mobile2.jpeg` de la sección 5.2.5 muestra “Builder Dashboard”, “Active Projects”, “Device Distribution” y “Energy Consumption (kWh)”, mientras utiliza “No hay datos disponibles”, “unidades”, “ocupación” y “dispositivos” en otros sectores de la misma pantalla. La mezcla exige interpretar dos idiomas para completar una consulta de información. No se clasifican los nombres propios del producto ni de proyectos como errores de traducción.
+
+**Evidencia y dictamen:** **confirmado con evidencia de los enlaces oficiales de IoBuild**, publicada en [mobile2.jpeg](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/mobile2.jpeg). La fuente oficial permite comprobar los textos visibles del dashboard descritos en este hallazgo.
+
+<img src="img/mobile-dashboard-av2.jpeg" width="200">
+
+**Recomendación:** mantener el idioma de la sesión en títulos, tarjetas, estados vacíos y etiquetas del dashboard. Para cerrar este hallazgo sobre el producto actual, aportar una ejecución o captura identificada con la versión del APK donde esa pantalla presente un idioma coherente.
+
+##### PROBLEMA #8: El estado sin datos de consumo de la evidencia oficial móvil no explica su significado ni ofrece un siguiente paso
+
+**Severidad:** 2 - Problema menor, referido a la pantalla mostrada en la evidencia oficial.
+
+**Heurística violada:** Usabilidad - Visibilidad del estado del sistema; ayuda y documentación.
+
+**Problema:** En la misma evidencia oficial, la tarjeta “Energy Consumption (kWh) / Last 30 days” muestra únicamente “No hay datos disponibles”. No distingue entre ausencia de mediciones, dispositivos sin capacidad de medir energía, falta de configuración o un fallo de carga. Tampoco presenta en esa tarjeta una ayuda o acción siguiente. La imagen muestra otras métricas, pero no permite comprobar interacción o navegación. Se asigna severidad 2 a la falta de orientación visible en esa tarjeta. Que existan dispositivos conectados y no haya datos de energía no demuestra, por sí solo, una contradicción ni que los valores sean ficticios.
+
+**Evidencia y dictamen:** **confirmado con evidencia de los enlaces oficiales de IoBuild** para el contenido visible de la tarjeta. La causa de la ausencia de datos y los posibles controles fuera de la interfaz mostrada no se infieren de la evidencia. Fuente: [evidencia oficial del dashboard móvil](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/mobile2.jpeg).
+
+<img src="img/mobile-dashboard-av2.jpeg" width="200">
+
+**Recomendación:** mostrar un estado específico para la causa conocida y una orientación útil, como esperar la primera medición, revisar la vinculación o reintentar una carga fallida. Evitar presentar una causa que el sistema no haya identificado. El cierre requiere evidencia de ese estado en la versión evaluada de la aplicación.
+
+##### PROBLEMA #9: La evidencia oficial del inicio de sesión móvil no muestra una opción para recuperar la contraseña
+
+**Severidad:** 2 - Problema menor, referido a la pantalla mostrada en la evidencia oficial.
+
+**Heurística violada:** Usabilidad - Ayuda y documentación; control y libertad del usuario.
+
+**Problema:** La evidencia oficial `mobile1.jpeg` de la sección 5.2.5 muestra los campos “Email” y “Password”, el botón “Sign In” y el enlace “Don’t have an account? Register”. En el contenido visible no aparece una opción para recuperar la contraseña ni una orientación para quien la haya olvidado. El hallazgo se limita a la ausencia de ese acceso en la imagen; no demuestra que la función sea inexistente en otras pantallas o versiones.
+
+**Evidencia y dictamen:** **confirmado con evidencia de los enlaces oficiales de IoBuild**, publicada en [mobile1.jpeg](https://raw.githubusercontent.com/CcaritaTech-upc/ccarita-tech.report/4f4e0a848513eaf27753cfebb9b74cc67800f83d/assets/mobile1.jpeg) y enlazada desde la [sección oficial de evidencia móvil](https://github.com/CcaritaTech-upc/ccarita-tech.report/blob/4f4e0a848513eaf27753cfebb9b74cc67800f83d/README.md#L2433). El hallazgo corresponde a los elementos visibles del inicio de sesión en la evidencia oficial citada.
+
+<img src="img/mobile-login-av2.jpeg" width="200">
+
+**Recomendación:** ofrecer una opción visible de recuperación de contraseña o indicar un canal de ayuda desde el inicio de sesión. La subsanación debe acreditarse con una captura o ejecución de la versión evaluada que muestre cómo iniciar ese proceso.
+
+#### Resultado de la auditoría
+
+La revisión conserva **cinco hallazgos de la landing page**, **un hallazgo de la aplicación web** y **tres hallazgos de la aplicación móvil**, todos respaldados por las evidencias obtenidas de los enlaces oficiales de IoBuild. La landing page permite consultar beneficios, características, planes y preguntas frecuentes; no corresponde atribuirle ausencia de planes ni falta total de navegación.
+
+Los resultados corresponden a las interfaces y los elementos visibles en las evidencias oficiales citadas, conforme al alcance de cada hallazgo.
+
+#### 6.4.2.4. Resumen de modificaciones para subsanar hallazgos
 
 El equipo auditor **Festora** (producto NextHappen) evaluó la landing page y las evidencias de las aplicaciones web y móvil de IoBuild el 26/11/2026 y reportó **9 hallazgos**. El 27/11/2026 se corrigieron los 6 hallazgos de la landing page y de la aplicación web. Los 3 hallazgos de la aplicación móvil quedan pendientes y no formaron parte de esta subsanación.
 

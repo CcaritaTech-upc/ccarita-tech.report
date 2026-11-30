@@ -6247,4 +6247,29 @@ De este análisis se derivan tres criterios para la comunicación de lanzamiento
 
 Estos criterios coinciden con los aprendizajes de la Matriz de Aprendizajes (sección 8.5.1), pero el análisis del discurso añade una razón de fondo: las dudas de los usuarios no se deben a fallas de la plataforma, sino a que IoBuild todavía no habla con las palabras ni desde los roles con los que sus usuarios entienden su propio día a día.
 
-**Referencia:** Gee, J. P. (2025). *An Introduction to Discourse Analysis: Theory and Method* (5.ª ed.). Routledge.
+# Conclusiones
+## Conclusiones y Recomendaciones
+### Conclusiones
+
+1. **Integridad arquitectónica y desacoplamiento multiplataforma:** La implementación de una arquitectura limpia (*Clean Architecture*) y orientada al dominio (*DDD*) en el backend de **IoBuild**, articulada mediante contratos RESTful estandarizados, permitió sostener de forma simultánea y coherente los tres frentes de presentación del ecosistema: la aplicación web, la aplicación móvil nativa en Android (Kotlin / Jetpack Compose) y la *Landing Page* comercial. Esto garantizó consistencia en la lógica de negocio para los roles de empresa constructora (*Builder*) y propietario (*Owner*).
+2. **Trazabilidad efectiva entre planificación ágil y software desplegado:** La gestión estructurada del *Product Backlog* —diferenciando la línea base funcional (*As-Is*) de las historias de evolución y experimentación (*To-Be*)— permitió auditar con transparencia el grado de cumplimiento real en cada repositorio de la organización `CcaritaTech-upc`, evitando desviaciones entre la documentación técnica del informe y el código efectivamente desplegado.
+3. **Automatización de entregas y cultura DevOps:** La adopción de un flujo colaborativo basado en GitFlow, estándares de *Conventional Commits* y canales de despliegue continuo (GitHub Pages para el sitio web promocional, despliegue cloud para servicios web/API y **Firebase App Distribution** para las compilaciones APK de *IoBuild Mobile*) redujo drásticamente los tiempos de integración, facilitando validaciones tempranas en entornos reales y emulados.
+4. **Aseguramiento de calidad centrado en el comportamiento:** La especificación de criterios de aceptación mediante escenarios **Gherkin** (*Given-When-Then*), sumada a la ejecución de pruebas unitarias, de integración y validaciones *end-to-end* sobre flujos críticos (autenticación con JWT, carga multimedia con Cloudinary, gestión de suscripciones con Stripe e internacionalización en tiempo real inglés/español), aseguró la estabilidad operativa de la línea base entregada.
+5. **Valor práctico del monitoreo IoT en el sector construcción:** La solución propuesta responde a una necesidad concreta de transparencia y control preventivo en obras civiles, centralizando la telemetría estructural y la gestión documental de proyectos, clientes y dispositivos en una plataforma accesible tanto en oficina como en campo.
+
+### Recomendaciones
+
+1. **Ejecución priorizada del *To-Be Product Backlog*:** Se recomienda abordar en los siguientes sprints las historias experimentales y las observaciones derivadas de la auditoría técnica que quedaron registradas como pendientes en la sección 8.3.2 y 6.4.2.4, priorizando aquellas de mayor impacto en la experiencia móvil y en la analítica predictiva de sensores.
+2. **Incorporación de alertas en tiempo real mediante WebSockets / Push Notifications:** Para fortalecer la respuesta ante anomalías estructurales detectadas por los dispositivos IoT, se sugiere complementar el consumo REST actual con notificaciones *push* mediante Firebase Cloud Messaging (FCM) en la aplicación móvil nativa y canales WebSocket en el panel web.
+3. **Ampliación de la cobertura de pruebas automatizadas en CI/CD:** Se recomienda integrar la ejecución automática de pruebas unitarias y análisis estático de código (*linters* y cobertura) directamente dentro de los *workflows* de GitHub Actions antes de aprobar *Pull Requests* hacia la rama `main` en todos los repositorios.
+4. **Validación en campo con hardware IoT físico:** Como siguiente etapa de madurez tecnológica (TRL), se sugiere ejecutar pruebas piloto con microcontroladores y sensores físicos (acelerómetros, galgas extensiométricas y sensores de humedad/temperatura) conectados al entorno de producción para calibrar los umbrales de alerta en condiciones reales de obra.
+
+## Video About-The-Team
+
+### Resumen del Contenido
+
+El video **About-The-Team** documenta el proceso integral de ideación, organización, diseño, desarrollo y validación llevado a cabo por el equipo **CcaritaTech** para la construcción del ecosistema **IoBuild**. A través de registros reales de sesiones de trabajo colaborativo (reuniones de planificación, revisiones de arquitectura, programación y pruebas en emuladores/dispositivos) acompañados de narración en voz en off, se evidencia la evolución del proyecto desde el levantamiento de requerimientos hasta el despliegue continuo de sus componentes.
+
+Asimismo, el video incluye los testimonios individuales ante cámara de cada integrante del equipo, detallando sus responsabilidades específicas, el cumplimiento de los *Student Outcomes* de la carrera de Ingeniería de Software y las competencias técnicas y de trabajo colaborativo adquiridas durante el ciclo académico.
+
+**Enlace:** [https://youtu.be/j2LZte0HGDc](https://youtu.be/j2LZte0HGDc)

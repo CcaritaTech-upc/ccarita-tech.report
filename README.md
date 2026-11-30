@@ -5794,3 +5794,252 @@ Se realizaron cinco entrevistas de validación To-Be (ENT-07 a ENT-11): dos con 
 | Plantillas de escenas | EC-05 | ENT-07, 10, 11 | 4.0 / 5 | Falta una vista previa de lo que cambia cada escena; se piden «llegar a casa», «modo trabajo» y «fin de semana fuera». |
 | Ayuda contextual | EC-04 | Todos | — | Útil en Add Device y en el comparador la primera vez; un constructor la percibió como interrupción y prefiere abrirla a demanda. |
 | Recomendación (NPS) | Q-06, Q-07 | Todos | 8.0 / 10 | Lo más valorado son las alertas de consumo y la centralización; se pide mostrar el consumo en soles y compartir el acceso. |
+
+## 8.4. Experiment Aftermath & Analysis
+
+### 8.4.1. Analysis and Interpretation of Results
+
+Esta sección analiza los resultados obtenidos para cada una de las diez hipótesis de la sección 8.2.1. La evidencia disponible proviene de las cinco entrevistas de validación To-Be (ENT-07 a ENT-11, sección 8.3.4): dos con arquitectos o ingenieros civiles (ENT-08 y ENT-09) y tres con propietarios de departamentos (ENT-07, ENT-10 y ENT-11). Para cada hipótesis se contrasta la retroalimentación cualitativa y las puntuaciones de escala (1 a 5) con el objetivo cuantificable definido en su Experiment Card (sección 8.1.5).
+
+Antes de interpretar los resultados se deben considerar tres limitaciones:
+
+- **Tamaño de muestra.** Con n = 5 (dos o tres participantes por experimento) no es posible realizar la prueba de diferencia de proporciones definida en la sección 8.2.5, que requiere entre 232 y 615 usuarios por grupo. Por lo tanto, **ninguna hipótesis nula (H0) puede rechazarse todavía**. Los resultados indican la dirección de la evidencia y revelan fricciones, pero no confirman ningún efecto.
+- **Intención frente a comportamiento.** Las puntuaciones miden la intención declarada por los participantes (por ejemplo, "qué tan probable es que vincules un dispositivo"), no el comportamiento observado durante 7, 14 o 30 días que miden las métricas principales.
+- **Mecanismo frente a forma de ejecución.** Las entrevistas evaluaron el mecanismo de cada experimento (guiar la vinculación, avisar sobre el consumo, ofrecer plantillas, etc.) sobre la variante descrita en la sección 8.3. Las conclusiones sobre el mecanismo aplican también a la versión *concierge* de las Experiment Cards, en la que el equipo ejecuta a mano ese mismo mecanismo; cuando un hallazgo exige ajustar esa versión, se indica en la interpretación.
+
+En las hipótesis 6 a 10 el guion de entrevista no incluyó un bloque específico, por lo que solo se dispone de evidencia indirecta (respuestas del bloque de cierre y de otros bloques) o de ninguna evidencia, y así se indica en cada caso.
+
+---
+
+#### **Hipótesis 1 (EC-01 / Q-03): Prueba gratuita del plan Professional**
+
+**Resultados obtenidos:** Los dos constructores (ENT-08 y ENT-09) entendieron que la prueba otorga 14 días de acceso al plan Professional, y ambos valoraron que no se les pidieran datos bancarios para activarla. Sin embargo, ninguno tuvo claro qué ocurre al día 15: ENT-08 temía perder la configuración cargada, y ENT-09 no sabía si el servicio se corta de inmediato o si existe un periodo de gracia. ENT-09 añadió que en su empresa no se aprueba ningún cobro sin orden de compra y facturación con RUC. Ante el aviso de "te quedan 3 días", ambos describieron un proceso de aprobación interna: ENT-08 pasaría un resumen a su gerente de operaciones, y ENT-09 pediría una cotización formal con factura. La intención de contratar fue de 4/5 (ENT-08) y 3/5 (ENT-09), con un promedio de 3.5/5.
+
+**Análisis:** La intención declarada es moderadamente favorable y compatible con la dirección de la hipótesis (conversión a pago del 10 % al 18 % en 30 días). No obstante, la evidencia revela dos riesgos para la métrica principal. El primero es la incertidumbre sobre el fin de la prueba, que reduce la confianza en la oferta. El segundo, más importante para el diseño del experimento, es que la decisión de compra en una empresa pasa por aprobaciones internas (gerencia, orden de compra, facturación). Esto puede hacer que una conversión real ocurra después de la ventana de 30 días definida en la métrica M-01 y que el experimento subestime el efecto de la prueba.
+
+**Interpretación:** La prueba gratuita reduce la barrera de entrada y genera interés en evaluar el producto, lo que sugiere una validación preliminar favorable de la creencia. Antes de ejecutar el experimento se recomienda explicar en el correo de la oferta qué pasa al día 15 con el acceso y con los datos cargados, aclarar que no hay cobro automático e indicar cómo se factura con RUC. También se recomienda evaluar si la ventana de conversión de 30 días debe ampliarse para el segmento B2B, o al menos registrar como medida secundaria las solicitudes de cotización formal.
+
+---
+
+#### **Hipótesis 2 (EC-02 / Q-01): Guía de vinculación del primer dispositivo**
+
+**Resultados obtenidos:** Los tres propietarios (ENT-07, ENT-10 y ENT-11) valoraron positivamente recibir la guía justo después del registro. ENT-10 señaló que evita la sensación de "entrar a una pantalla vacía", y ENT-07 indicó que sin ella buscaría un botón para agregar el dispositivo o le escribiría a la constructora para preguntar. Se identificaron tres fricciones: el término "unidad" generó dudas sobre si se refería al departamento o al equipo (ENT-07, y ENT-10 sugirió un ejemplo como "Ej. Dpto 504"); el tipo de dispositivo de la terma no figuraba con ese nombre (ENT-11); y dos participantes no tenían claro dónde retomar el proceso si lo posponían (ENT-07 y ENT-11). La probabilidad declarada de vincular un dispositivo en la primera semana fue de 4/5, 5/5 y 4/5, con un promedio de 4.3/5.
+
+**Análisis:** La evidencia es favorable y consistente con la dirección de la hipótesis (activación del 45 % al 57 % en 7 días). Las respuestas confirman el supuesto del que parte el experimento: sin una guía, el propietario no sabe por dónde empezar y puede recurrir a la constructora. Las dos puntuaciones de 4/5 se condicionaron a tener el equipo a la mano, lo que indica que parte de la no activación puede deberse a factores ajenos a la guía (por ejemplo, que el equipo aún no esté instalado).
+
+**Interpretación:** Guiar la vinculación del primer dispositivo reduce la incertidumbre inicial del propietario, lo que sugiere una validación preliminar favorable, sujeta a confirmación con la tasa de activación real a 7 días. Para la versión *concierge* se recomienda que la guía enviada por correo aclare que "unidad" se refiere al departamento (con un ejemplo), incluya cómo registrar termas e interruptores e indique cómo vincular más tarde desde el panel.
+
+---
+
+#### **Hipótesis 3 (EC-03 / Q-02): Avisos personalizados y retorno semanal**
+
+**Resultados obtenidos:** Los tres propietarios afirmaron que abrirían la plataforma al recibir un aviso, sobre todo los de consumo alto o de dispositivo desconectado, para identificar el equipo y apagarlo a distancia. Ninguno supo qué umbral en kWh configurar: ENT-07 pidió que se le muestre su consumo promedio, ENT-10 pidió definirlo como un presupuesto mensual en soles y ENT-11 pidió un rango sugerido según el número de dormitorios. La tolerancia declarada fue de una alerta al día (ENT-11), una o dos (ENT-07) y dos o tres (ENT-10); por encima de ese límite, los tres las desactivarían. La utilidad percibida fue de 5/5, 5/5 y 4/5, con un promedio de 4.7/5, la más alta de todas las funcionalidades evaluadas.
+
+**Análisis:** La evidencia es la más favorable de todo el conjunto y apoya directamente el mecanismo de la hipótesis: el aviso es un motivo concreto para volver a la plataforma, lo que es compatible con el objetivo de elevar el retorno a 7 días del 40 % al 48 %. Las respuestas también confirman la necesidad del guardrail de desactivación de notificaciones (M-17), ya que los tres participantes fijaron un límite bajo de tolerancia.
+
+**Interpretación:** Los avisos sobre consumo y desconexión se perciben como la funcionalidad de mayor valor, lo que sugiere una validación preliminar favorable de la hipótesis, a la espera de confirmación con la tasa de retorno real. Para la versión *concierge* se recomienda que el formulario permita definir el umbral en soles o elegir un rango sugerido, y que el equipo no envíe más de un aviso diario por propietario.
+
+---
+
+#### **Hipótesis 4 (EC-04 / Q-05): Guía de ayuda y solicitudes de soporte**
+
+**Resultados obtenidos:** Los cinco participantes vieron la guía. Cuatro consideraron que apareció en un buen momento (ENT-07, ENT-08, ENT-10 y ENT-11); ENT-10 y ENT-11 destacaron que llega justo cuando hay que poner el equipo en modo de emparejamiento. ENT-09 sintió que lo interrumpió mientras leía los precios y prefirió abrirla solo si la necesitaba. Sin embargo, solo ENT-07 indicó que, después de verla, no le quedaban dudas. Los otros cuatro escribirían a soporte: ENT-08 por los límites de dispositivos en proyectos de varias torres, ENT-09 por los tiempos de respuesta ante caídas y la capacitación, ENT-10 por la compatibilidad con routers de doble banda y ENT-11 por interruptores empotrados que no entran en modo de vinculación.
+
+**Análisis:** La evidencia es mixta. La guía resuelve las dudas sobre el procedimiento y su momento se percibe como adecuado, pero cuatro de cinco participantes mantuvieron una consulta para soporte. Esas consultas no tratan sobre cómo usar las pantallas, sino sobre casos técnicos particulares (routers, interruptores empotrados) o condiciones comerciales (proyectos de varias torres, SLA, capacitación). Esto pone en duda que una guía de procedimiento sea suficiente para reducir la tasa de solicitudes de soporte del 20 % al 14 %.
+
+**Interpretación:** La hipótesis no muestra una tendencia favorable clara: la guía mejora la comprensión, pero no elimina la necesidad de soporte, porque las dudas que persisten están fuera de su alcance. Se recomienda ampliar el contenido de la guía con una sección de problemas frecuentes de vinculación (bandas Wi-Fi, reinicio de interruptores) y separar las consultas comerciales, que deberían dirigirse a ventas y no contarse como solicitudes de soporte técnico en la métrica M-04.
+
+---
+
+#### **Hipótesis 5 (EC-05 / Q-04): Plantillas de escenas predefinidas**
+
+**Resultados obtenidos:** Los tres propietarios prefirieron partir de plantillas antes que crear sus escenas desde cero. ENT-11 indicó que no tiene tiempo para programar reglas, y ENT-07 y ENT-11 usarían "Salir de casa" a diario. Sin embargo, los tres tuvieron dudas sobre qué cambia exactamente cada escena: ENT-07 no entendió qué hace "Modo ahorro" con el aire acondicionado, ENT-10 pidió una vista previa con los valores que se aplicarán y ENT-11 no sabía si "Modo noche" apagaría también las luces de los dormitorios de sus hijos. Además, solicitaron nuevas plantillas: "Llegar a casa" (ENT-07), "Modo trabajo" (ENT-10) y "Fin de semana fuera" (ENT-11). La probabilidad de usar una escena en el primer mes fue de 4/5 en los tres casos.
+
+**Análisis:** La preferencia unánime por las plantillas es consistente con la creencia del experimento (que partir de escenas ya armadas aumenta su adopción frente a crearlas desde cero) y con el objetivo de elevar la solicitud de escenas del 25 % al 37 %. La falta de claridad sobre el efecto de cada plantilla es un riesgo: si el propietario no sabe qué cambiará, puede no solicitarla, o desvincular dispositivos tras un resultado inesperado (guardrail M-21).
+
+**Interpretación:** Las plantillas reducen el esfuerzo de configuración y generan intención de uso, lo que sugiere una validación preliminar favorable. Para la versión *concierge* se recomienda que el correo describa, para cada plantilla, qué dispositivos y ambientes modifica y con qué valores, y que se evalúe incluir las plantillas solicitadas, en especial "Llegar a casa", que complementa a "Salir de casa".
+
+---
+
+#### **Hipótesis 6 (EC-06 / Q-08): Correo de invitación y recordatorio para propietarios**
+
+**Resultados obtenidos:** Las entrevistas To-Be no incluyeron un bloque sobre el registro por invitación, por lo que no se dispone de evidencia directa. La única evidencia relacionada es previa: el hallazgo P11 de la evaluación heurística (sección 6.3.3), que identificó que la regla de registro por invitación no se explica en ningún momento y que permanece pendiente.
+
+**Análisis:** Sin datos, no es posible pronunciarse sobre la dirección de la hipótesis (registro de propietarios invitados del 55 % al 67 % en 14 días).
+
+**Interpretación:** La hipótesis queda pendiente de evaluación. Dado que el registro por invitación es la puerta de entrada de todo el segmento B2C, se recomienda incluir en la próxima ronda de entrevistas una tarea en la que el propietario reciba el correo de invitación y explique qué haría a continuación.
+
+---
+
+#### **Hipótesis 7 (EC-07 / Q-09): Resumen semanal de consumo energético**
+
+**Resultados obtenidos:** No se evaluó un resumen semanal, pero hubo evidencia indirecta en otros bloques. Al preguntarles qué agregarían, ENT-10 pidió "un gráfico simple que compare mi consumo de esta semana contra la pasada", que es justamente el contenido del resumen. Además, los tres propietarios pidieron ver el consumo en soles en lugar de kWh (ENT-07, ENT-10 y ENT-11), y ENT-07 identificó como su principal problema que "el recibo llega a fin de mes y ya es tarde para hacer algo".
+
+**Análisis:** La evidencia indirecta apoya el supuesto de la hipótesis: los propietarios quieren conocer su consumo antes del recibo y compararlo en el tiempo. No permite, sin embargo, anticipar si esa información cambiará su comportamiento lo suficiente para reducir el consumo en al menos 10 % entre la semana 1 y la semana 4.
+
+**Interpretación:** La hipótesis queda pendiente de evaluación, aunque con una señal favorable sobre el interés en la información. Se recomienda que el resumen semanal de la versión *concierge* exprese el consumo en soles además de kWh.
+
+---
+
+#### **Hipótesis 8 (EC-08 / Q-06, exploratoria): Punto de abandono en el onboarding de propietarios**
+
+**Resultados obtenidos:** Las entrevistas no midieron tasas de paso entre etapas, pero las tres fricciones del onboarding que identificaron los propietarios se concentran en el paso de vinculación del primer dispositivo: el término "unidad", el tipo de dispositivo de la terma y la falta de un acceso claro para retomar la vinculación. En las etapas de registro y creación de perfil no se reportaron dudas.
+
+**Análisis:** La evidencia cualitativa es consistente con la creencia de la Experiment Card, que ubica el mayor abandono entre la creación del perfil y la vinculación del dispositivo. Tres participantes no permiten estimar tasas de paso ni aplicar la prueba chi-cuadrado prevista.
+
+**Interpretación:** Hay una señal preliminar a favor de la creencia, que debe confirmarse con el análisis del embudo sobre los datos del backend y de Google Analytics (≈ 385 propietarios).
+
+---
+
+#### **Hipótesis 9 (EC-09 / Q-10, exploratoria): Punto de abandono en el embudo B2B**
+
+**Resultados obtenidos:** Los dos constructores completaron sin dificultad el paso de la landing page al registro y notaron que el plan Professional quedaba preseleccionado. Sus dudas y objeciones se concentraron en la etapa de contratación: qué ocurre al terminar la prueba, la facturación con RUC, la ausencia de renovación automática y la necesidad de aprobación interna antes de pagar (ENT-08 y ENT-09).
+
+**Análisis:** La evidencia es consistente con la creencia de la Experiment Card, que ubica la mayor pérdida entre la consulta del catálogo de planes y la contratación. Con dos participantes no es posible estimar tasas de paso.
+
+**Interpretación:** Hay una señal preliminar a favor de la creencia. Si el análisis del embudo con datos reales la confirma, la principal barrera de conversión B2B sería administrativa (facturación y aprobación) y no la falta de conocimiento del producto, lo que debería considerarse al interpretar el resultado de la hipótesis 1.
+
+---
+
+#### **Hipótesis 10 (EC-10 / Q-07, exploratoria): Módulos del panel más consultados**
+
+**Resultados obtenidos:** No se midió la frecuencia de uso por módulo. En el bloque de cierre, al preguntar qué fue lo más útil, los cinco participantes mencionaron el control centralizado o las alertas de consumo y desconexión; ninguno mencionó los módulos de temperatura o agua. Los tres propietarios pidieron ver el consumo energético en soles.
+
+**Análisis:** La evidencia indirecta es consistente con la creencia de que los módulos de energía son los más valorados. Sin embargo, el valor percibido en una entrevista no equivale a la frecuencia de consulta que mide la métrica M-23.
+
+**Interpretación:** Hay una señal preliminar a favor de la creencia, que debe confirmarse con los datos de uso por módulo de Google Analytics y Firebase Analytics (≈ 385 propietarios activos).
+
+---
+
+#### **Resumen de resultados**
+
+| Hipótesis | Evidencia disponible | Participantes | Puntuación promedio | Dirección de la evidencia | Estado de H0 |
+|---|---|:---:|:---:|---|---|
+| H1 · Prueba gratuita (EC-01) | Directa | ENT-08, 09 | 3.5 / 5 | Favorable, con riesgos (fin de la prueba y aprobación interna) | No rechazada (pendiente de experimento) |
+| H2 · Guía de vinculación (EC-02) | Directa | ENT-07, 10, 11 | 4.3 / 5 | Favorable | No rechazada (pendiente de experimento) |
+| H3 · Avisos personalizados (EC-03) | Directa | ENT-07, 10, 11 | 4.7 / 5 | Favorable | No rechazada (pendiente de experimento) |
+| H4 · Guía de ayuda (EC-04) | Directa | Los cinco | — | Mixta: 4 de 5 aún escribirían a soporte | No rechazada (pendiente de experimento) |
+| H5 · Plantillas de escenas (EC-05) | Directa | ENT-07, 10, 11 | 4.0 / 5 | Favorable, con riesgo (efecto de cada escena poco claro) | No rechazada (pendiente de experimento) |
+| H6 · Correo de invitación (EC-06) | Ninguna | — | — | Sin evidencia | Pendiente de evaluación |
+| H7 · Resumen semanal (EC-07) | Indirecta | ENT-07, 10, 11 | — | Señal favorable sobre el interés | Pendiente de evaluación |
+| H8 · Abandono en el onboarding (EC-08) | Indirecta | ENT-07, 10, 11 | — | Consistente con la creencia | Pendiente de evaluación |
+| H9 · Abandono en el embudo B2B (EC-09) | Indirecta | ENT-08, 09 | — | Consistente con la creencia | Pendiente de evaluación |
+| H10 · Módulos más consultados (EC-10) | Indirecta | Los cinco | — | Consistente con la creencia | Pendiente de evaluación |
+
+**Probabilidad de recomendación.** Las respuestas a la pregunta de recomendación (0 a 10) fueron 8, 7, 8, 9 y 8, con un promedio de 8.0. Calculado como NPS (porcentaje de promotores con 9 o 10 menos porcentaje de detractores con 0 a 6), el resultado es **+20**: un promotor (ENT-10), cuatro pasivos y ningún detractor. Este valor sirve como referencia inicial para la métrica M-06, aunque con cinco respuestas no es representativo.
+
+#### **Conclusiones generales del análisis**
+
+En esta ronda preliminar de entrevistas, cuatro de las cinco hipótesis evaluadas directamente (H1, H2, H3 y H5) mostraron una tendencia cualitativa favorable y alineada con su Experiment Card; los avisos personalizados (H3) obtuvieron la valoración más alta (4.7/5). La guía de ayuda (H4) mostró una tendencia mixta, porque las dudas que persisten son técnicas o comerciales y quedan fuera de su alcance. De las hipótesis sin bloque propio en la entrevista, H7 a H10 cuentan con señales indirectas consistentes con sus creencias, y H6 no tiene evidencia.
+
+Ninguna hipótesis puede considerarse validada: con cinco participantes no es posible rechazar ninguna hipótesis nula, y las métricas principales (conversión a pago, activación, retorno, solicitudes de soporte, adopción de escenas, registro de invitados y reducción del consumo) solo podrán evaluarse al ejecutar los experimentos con la escala calculada en la sección 8.2.5.
+
+Se identificaron cuatro ajustes que deben incorporarse antes de ejecutar los experimentos:
+
+1. **Fin de la prueba gratuita (H1):** explicar qué ocurre al día 15 con el acceso y los datos, confirmar que no hay cobro automático e indicar la facturación con RUC. También conviene revisar si 30 días bastan para medir la conversión B2B, dados los procesos de aprobación interna.
+2. **Umbral de los avisos (H3):** permitir definirlo en soles o con un rango sugerido, y limitar los avisos a uno por día.
+3. **Alcance de la guía de ayuda (H4):** añadir problemas frecuentes de vinculación y separar las consultas comerciales de las solicitudes de soporte técnico.
+4. **Claridad de las escenas (H5):** describir qué dispositivos, ambientes y valores modifica cada plantilla.
+
+Además, se repite en tres hipótesis (H3, H7 y H10) una misma necesidad no contemplada en el Question Backlog: **expresar el consumo en soles**. Este hallazgo se considera como insumo para la re-priorización del Question Backlog en la sección 8.4.2.
+
+### 8.4.2. Re-scored and Re-prioritized Question Backlog
+
+Con los resultados analizados en la sección 8.4.1, el equipo volvió a puntuar las diez preguntas del Question Backlog (sección 8.1.4) e incorporó las nuevas preguntas que surgieron de las entrevistas de validación. El objetivo es que el siguiente ciclo de experimentación se concentre en las preguntas donde la incertidumbre sigue siendo mayor y donde los hallazgos revelaron riesgos que no se habían previsto.
+
+#### **Metodología de re-priorización**
+
+Para que las puntuaciones nuevas sean comparables con las originales, se mantienen los mismos cuatro criterios (escala de 1 a 5) y la misma fórmula de la sección 8.1.4:
+
+> **Prioridad = (5 − Confianza) + Riesgo + Impacto + Interés.** En caso de empate, se prioriza la pregunta con mayor Riesgo y, si el empate persiste, la de mayor Impacto (este segundo criterio se añade porque el backlog ampliado produjo empates que el Riesgo no resolvía).
+
+Los hallazgos de la sección 8.4.1 modifican las puntuaciones de la siguiente manera:
+
+- **Confianza:** sube cuando la evidencia fue favorable y consistente entre participantes, porque una pregunta de la que ya se tiene una idea de la respuesta necesita menos experimentación. Baja cuando la evidencia fue mixta o contradijo la creencia.
+- **Riesgo:** sube cuando las entrevistas revelaron una consecuencia negativa que no se había previsto (por ejemplo, que la ventana de medición sea demasiado corta o que una escena produzca cambios inesperados).
+- **Impacto:** se mantiene, salvo que un hallazgo cambie el valor de negocio de la pregunta.
+- **Interés:** sube cuando los participantes mencionaron el tema de forma espontánea o con especial énfasis.
+
+En todos los casos, una confianza mayor **no significa que la hipótesis esté validada**: con cinco entrevistas no se rechazó ninguna hipótesis nula, y las preguntas Belief-led siguen requiriendo su experimento.
+
+#### **Re-puntuación de las preguntas originales**
+
+| Pregunta | Orden original | Puntuación original (C · R · I · In = P) | Puntuación nueva (C · R · I · In = P) | Cambio | Justificación del cambio |
+|---|:---:|:---:|:---:|:---:|---|
+| Q-03 — Prueba gratuita y conversión B2B | 1 | 2 · 5 · 5 · 5 = **18** | 3 · 5 · 5 · 5 = **17** | −1 | La intención de contratar fue moderadamente favorable (3.5/5), por lo que la Confianza sube a 3. El Riesgo se mantiene en 5: ambos constructores describieron procesos de aprobación interna que podrían hacer que la conversión ocurra después de los 30 días medidos. Sigue siendo la pregunta de mayor prioridad. |
+| Q-01 — Vinculación del primer dispositivo | 2 | 2 · 5 · 5 · 4 = **17** | 3 · 5 · 5 · 4 = **16** | −1 | Los tres propietarios valoraron la guía (4.3/5) y confirmaron que sin ella no sabrían por dónde empezar, por lo que la Confianza sube a 3. Se mantiene en los primeros puestos porque la activación es el evento del que dependen las demás métricas B2C. |
+| Q-02 — Avisos y retorno semanal | 3 | 2 · 4 · 5 · 4 = **16** | 3 · 4 · 5 · 5 = **16** | = | Fue la funcionalidad mejor valorada (4.7/5) y los tres propietarios dijeron que abrirían la plataforma al recibir un aviso, por lo que la Confianza sube a 3. El Interés sube a 5 porque los cinco participantes mencionaron las alertas como lo más útil. Ambos cambios se compensan. |
+| Q-08 — Invitación y registro de propietarios | 4 | 2 · 4 · 5 · 3 = **15** | 2 · 4 · 5 · 3 = **15** | = | Las entrevistas no incluyeron un bloque sobre el registro por invitación, por lo que no hay evidencia que modifique sus puntuaciones. |
+| Q-09 — Resumen semanal y reducción del consumo | 5 | 3 · 4 · 4 · 3 = **13** | 3 · 4 · 4 · 4 = **14** | +1 | Los tres propietarios pidieron conocer su consumo antes del recibo, y uno pidió comparar su consumo de una semana con la anterior. El Interés sube a 4. La Confianza no cambia, porque el interés en la información no demuestra que cambie el comportamiento de consumo. |
+| Q-06 — Punto de abandono en el onboarding | 6 | 2 · 3 · 4 · 3 = **13** | 3 · 3 · 4 · 3 = **12** | −1 | Las fricciones del onboarding que mencionaron los propietarios se concentraron en el paso de vinculación, lo que coincide con la creencia de la Experiment Card. La Confianza sube a 3. |
+| Q-05 — Guía de ayuda y soporte | 7 | 3 · 3 · 4 · 3 = **12** | 2 · 3 · 4 · 3 = **13** | +1 | Fue el único resultado mixto: cuatro de cinco participantes seguirían escribiendo a soporte después de ver la guía, porque sus dudas eran técnicas o comerciales. La evidencia contradice en parte la creencia, por lo que la Confianza baja a 2. |
+| Q-10 — Punto de abandono en el embudo B2B | 8 | 2 · 3 · 3 · 2 = **11** | 3 · 3 · 3 · 3 = **11** | = | Las objeciones de los constructores se concentraron en la contratación (fin de la prueba, facturación y aprobación interna), lo que coincide con la creencia; la Confianza sube a 3. El Interés también sube a 3, porque su resultado ayudará a interpretar el de Q-03. Ambos cambios se compensan. |
+| Q-04 — Plantillas de escenas | 9 | 3 · 2 · 3 · 4 = **11** | 3 · 3 · 3 · 4 = **12** | +1 | Los tres propietarios prefirieron las plantillas (4.0/5), pero ninguno tuvo claro qué cambiaba exactamente cada escena. El Riesgo sube a 3, porque una escena con efectos inesperados puede llevar a desvincular dispositivos (guardrail M-21). |
+| Q-07 — Módulos del panel más consultados | 10 | 3 · 2 · 3 · 3 = **10** | 4 · 2 · 3 · 3 = **9** | −1 | Los cinco participantes señalaron el control centralizado y las alertas de consumo como lo más útil, y ninguno mencionó los módulos de temperatura o agua. La Confianza sube a 4. |
+
+*C = Confianza, R = Riesgo, I = Impacto, In = Interés, P = Prioridad.*
+
+#### **Nuevas preguntas identificadas**
+
+Las entrevistas revelaron necesidades que el backlog original no contemplaba. Se incorporan como nuevas preguntas, redactadas para poder responderse sin modificar las aplicaciones (en versión *concierge* o con datos ya existentes), igual que las Experiment Cards de la sección 8.1.5:
+
+| ID | Nueva pregunta | Tipo | Origen | C · R · I · In = P | Justificación |
+|---|---|---|---|:---:|---|
+| Q-11 | ¿Permitir que el propietario defina el umbral de los avisos de consumo en soles, o que elija un rango sugerido según el tamaño de su departamento, incrementa el porcentaje de propietarios que configuran su umbral? | Belief-led | ENT-07, ENT-10, ENT-11 (H3, H7 y H10) | 2 · 2 · 4 · 5 = **14** | Ningún propietario supo qué umbral en kWh configurar, y los tres pidieron ver el consumo en soles. Es la necesidad que más se repitió en las entrevistas, por lo que su Interés es 5. Su Riesgo es bajo (2), porque equivocarse solo implica volver a expresar el consumo en kWh. |
+| Q-12 | ¿Explicar en la oferta de prueba gratuita qué ocurre al día 15 con el acceso y con los datos cargados, confirmar que no hay cobro automático e indicar cómo se factura con RUC incrementa el porcentaje de constructores que aceptan la prueba? | Belief-led | ENT-08, ENT-09 (H1) | 3 · 5 · 3 · 3 = **13** | Los dos constructores entendieron la prueba, pero no supieron qué pasaba al terminar, y uno condicionó la compra a la facturación con RUC. Como ambos señalaron las mismas dudas, la Confianza en que aclararlas ayuda es media (3). Su Riesgo es 5 porque, si la desconfianza impide aceptar la prueba, el experimento EC-01 no alcanzaría su muestra. |
+| Q-13 | ¿Cuánto tiempo transcurre entre el fin de la prueba gratuita y el pago efectivo de un constructor, considerando los procesos de aprobación interna de su empresa? | Exploratoria | ENT-08, ENT-09 (H1 y H9) | 1 · 4 · 4 · 3 = **15** | Ambos constructores describieron aprobaciones internas antes de pagar (gerencia, orden de compra, cotización formal). Se desconoce por completo su duración (Confianza 1), y de ella depende que la ventana de 30 días de la métrica M-01 sea válida. |
+| Q-14 | ¿Añadir a la guía de ayuda una sección de problemas frecuentes de vinculación (redes Wi-Fi de doble banda, interruptores que no entran en modo de vinculación) reduce el porcentaje de usuarios que abren una solicitud de soporte técnico frente a la guía de procedimiento sola? | Belief-led | ENT-10, ENT-11 (H4) | 2 · 4 · 3 · 3 = **13** | Las dudas que persistieron después de la guía fueron casos técnicos de vinculación que esta no cubre. La pregunta pone a prueba la explicación del resultado mixto de Q-05. |
+
+Para Q-04 no se crea una pregunta nueva: la falta de claridad sobre el efecto de cada escena se corrige como un ajuste de la Experiment Card EC-05 (describir los dispositivos, ambientes y valores que modifica cada plantilla), como se indicó en la sección 8.4.1.
+
+#### **Question Backlog re-priorizado**
+
+| Nuevo orden | Pregunta | Tipo | C | R | I | In | Prioridad | Orden anterior | Movimiento |
+|:---:|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | Q-03 — Prueba gratuita y conversión B2B | Belief-led | 3 | 5 | 5 | 5 | **17** | 1 | = |
+| 2 | Q-01 — Vinculación del primer dispositivo | Belief-led | 3 | 5 | 5 | 4 | **16** | 2 | = |
+| 3 | Q-02 — Avisos y retorno semanal | Belief-led | 3 | 4 | 5 | 5 | **16** | 3 | = |
+| 4 | Q-08 — Invitación y registro de propietarios | Belief-led | 2 | 4 | 5 | 3 | **15** | 4 | = |
+| 5 | Q-13 — Tiempo entre el fin de la prueba y el pago | Exploratoria | 1 | 4 | 4 | 3 | **15** | Nueva | ▲ Nueva |
+| 6 | Q-09 — Resumen semanal y reducción del consumo | Belief-led | 3 | 4 | 4 | 4 | **14** | 5 | ▼ 1 |
+| 7 | Q-11 — Umbral de avisos en soles | Belief-led | 2 | 2 | 4 | 5 | **14** | Nueva | ▲ Nueva |
+| 8 | Q-12 — Claridad de la oferta de prueba y facturación | Belief-led | 3 | 5 | 3 | 3 | **13** | Nueva | ▲ Nueva |
+| 9 | Q-14 — Problemas frecuentes de vinculación en la guía | Belief-led | 2 | 4 | 3 | 3 | **13** | Nueva | ▲ Nueva |
+| 10 | Q-05 — Guía de ayuda y soporte | Belief-led | 2 | 3 | 4 | 3 | **13** | 7 | ▼ 3 |
+| 11 | Q-06 — Punto de abandono en el onboarding | Exploratoria | 3 | 3 | 4 | 3 | **12** | 6 | ▼ 5 |
+| 12 | Q-04 — Plantillas de escenas | Belief-led | 3 | 3 | 3 | 4 | **12** | 9 | ▼ 3 |
+| 13 | Q-10 — Punto de abandono en el embudo B2B | Exploratoria | 3 | 3 | 3 | 3 | **11** | 8 | ▼ 5 |
+| 14 | Q-07 — Módulos del panel más consultados | Exploratoria | 4 | 2 | 3 | 3 | **9** | 10 | ▼ 4 |
+
+> **Desempates aplicados:** Q-01 y Q-02 suman 16, y Q-01 va primero por mayor Riesgo (5 frente a 4). Q-08 y Q-13 suman 15, empatan en Riesgo (4) y Q-08 va primero por mayor Impacto (5 frente a 4). Q-09 y Q-11 suman 14, y Q-09 va primero por mayor Riesgo (4 frente a 2). Q-12, Q-14 y Q-05 suman 13 y se ordenan por Riesgo (5, 4 y 3). Q-06 y Q-04 suman 12, empatan en Riesgo (3) y Q-06 va primero por mayor Impacto (4 frente a 3).
+
+Algunas preguntas originales bajan de posición aunque su puntuación casi no cambió: las nuevas preguntas, que tienen una puntuación igual o mayor, pasan a ocupar los puestos intermedios del backlog.
+
+#### **Preguntas despriorizadas**
+
+| Pregunta | Razón de la despriorización |
+|---|---|
+| Q-07 — Módulos del panel más consultados | Queda en el último lugar del backlog (9 puntos). Las entrevistas ya ofrecen una señal clara de que los módulos de energía y las alertas son los más valorados, y la pregunta no es urgente para la viabilidad del producto. Se responderá con los datos de uso que Google Analytics y Firebase Analytics ya registran, sin dedicarle un ciclo de experimentación propio. |
+| Q-10 — Punto de abandono en el embudo B2B | Baja del puesto 8 al 13. Las objeciones de los constructores ya ubican la principal barrera en la contratación, y la pregunta más específica sobre esa etapa (Q-13) pasa a tener prioridad. |
+| Q-06 — Punto de abandono en el onboarding | Baja del puesto 6 al 11. Las fricciones observadas ya apuntan al paso de vinculación, que se aborda directamente con Q-01. |
+
+#### **Ideas registradas para el siguiente ciclo**
+
+Algunos participantes propusieron ideas que todavía no justifican una pregunta propia, porque las mencionó una sola persona. Se registran como materia prima (sección 8.1.2) para el siguiente ciclo de experimentación:
+
+- Compartir el acceso a la cuenta con otro integrante del hogar (ENT-11).
+- Generar, al terminar la vinculación de un departamento, una ficha PDF con código QR para entregar al propietario (ENT-08).
+- Exportar reportes mensuales de consumo en Excel para la junta de propietarios y pagar con factura y RUC (ENT-09).
+- Nuevas plantillas de escenas: "Llegar a casa" (ENT-07), "Modo trabajo" (ENT-10) y "Fin de semana fuera" (ENT-11).
+
+#### **Conclusión de la re-priorización**
+
+Las tres preguntas de mayor prioridad (Q-03, Q-01 y Q-02) se mantienen en los primeros puestos y conforman el siguiente ciclo de experimentación, ya que siguen ligadas a la generación de ingresos, la activación y la retención de IoBuild. Su Confianza subió por la evidencia favorable de las entrevistas, pero continúan por encima del resto porque su Riesgo y su Impacto son los más altos del backlog y porque ninguna de sus hipótesis nulas ha sido rechazada todavía.
+
+El cambio más relevante del backlog es la entrada de la nueva pregunta exploratoria Q-13 en el quinto puesto. Su respuesta determina si la ventana de 30 días con la que se mide la conversión B2B es adecuada, por lo que conviene obtenerla en paralelo con el experimento EC-01 y no después. Los resultados mixtos de Q-05 explican además la entrada de Q-14, mientras que las preguntas exploratorias Q-06, Q-07 y Q-10 bajan de prioridad porque las entrevistas ya ofrecieron señales sobre sus respuestas.
+
+## 8.5. Continuous Learning
+### 8.5.1. Shareback Session Artifacts: Learning Workflow
+## 8.6. To-Be Software Platform Pre-launch
+### 8.6.1. About-the–Product Intro Video
+### 8.6.2. Resumen usando Gees FrameWork

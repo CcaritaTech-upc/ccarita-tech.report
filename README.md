@@ -871,7 +871,6 @@ Hace: Prueba aplicaciones o servicios digitales para evaluar su utilidad.
 
 ### 2.4. Ubiquitous Language.
 
-
 | Ubiquitous Term | Definición del Dominio Funcional |
 | -------- | --------- |
 | Client | Empresa constructora o inmobiliaria que contrata la suscripción SaaS para gestionar propiedades y dispositivos. |
@@ -1154,9 +1153,11 @@ En el desarrollo de este proyecto, esta herramienta se empleó para organizar de
 
 El mapa se elaboró bajo un enfoque de diseño centrado en el usuario, apoyado en dinámicas visuales colaborativas que facilitan la alineación entre los objetivos de negocio y el desarrollo técnico de la solución.
 
-"Anexo: Impact Mapping"
+_Anexo: Impact Mapping_
 
 https://drive.google.com/drive/folders/1EJW8bNS65Z4DgjwuNBIIRwbDrMOgehws?usp=sharing
+
+<br>
 
 **Business Goal 1: Alcanzar 600 suscripciones activas al plan inicial en un periodo de 8 meses.**
 
@@ -1362,7 +1363,6 @@ Finalmente, la navegación en IoBuild cumple con principios fundamentales de usa
 
 La sección de Landing Page UI Design busca definir, estructurar y validar la interfaz visual de la página principal de IoBuild, garantizando una experiencia clara, accesible y centrada en los distintos perfiles de usuario interesados en soluciones IoT para la construcción. Para esta fase se diseñaron los primeros wireframes, los cuales permitieron organizar los contenidos clave como la propuesta de valor de la plataforma, los beneficios, características principales, planes de servicio, sección “Sobre Nosotros”, preguntas frecuentes y un footer con enlaces a contacto y redes sociales. Posteriormente, se elaboraron mockups de alta fidelidad aplicando un sistema de diseño minimalista y funcional, priorizando la jerarquía informativa, la coherencia visual y la consistencia entre dispositivos.
 
-
 El sitio web de "lobuild" está construido como un viaje lógico y persuasivo, diseñado para guiar a un potencial cliente desde la primera impresión hasta la conversión final, construyendo valor y confianza en cada paso.
 
 El recorrido comienza en la sección de inicio, que capta la atención de inmediato con un titular audaz: "Revoluciona Tus Proyectos Residenciales". Esta primera sección establece la propuesta de valor central, explicando que la plataforma beneficia tanto a los administradores (con gestión centralizada) como a los futuros propietarios (con control personalizado), posicionándose como una solución integral desde el principio.
@@ -1377,8 +1377,6 @@ Finalmente, el sitio se enfoca en eliminar las últimas barreras para la compra.
 
 
 ### 4.3.1. Landing Page Wireframe
-
-[Link ded Figma]<https://shorturl.at/ZkQuE>
 
 #### 1. Home
 - La interfaz sigue una estructura en Z con un header fijo con logo y menú principal, un hero section con título, subtítulo y un llamado a la acción destacado (“Empezar ahora”). En las secciones intermedias se presentan los beneficios en formato de tarjetas, seguidos de testimonios y planes de precios. El footer reúne enlaces organizados por categorías, accesos a redes sociales y aviso de copyright. El diseño es claro, escaneable y enfocado en la conversión, guiando al usuario de manera natural desde el primer contacto hasta la acción final.<br>
@@ -1931,7 +1929,7 @@ El bounded context de Analytics se especializa en la recopilación, procesamient
 
 El diagrama de base de datos de Identity and Access Management (IAM) modela la estructura para gestionar usuarios, roles y permisos dentro de la plataforma IoBuild. La tabla users almacena la información básica de autenticación (nombre de usuario, email y hash de contraseña). Los roles (roles) definen conjuntos de permisos que pueden ser asignados a usuarios mediante la tabla intermedia user_roles. Los permisos específicos (permissions) detallan qué acciones están permitidas sobre qué recursos, y se vinculan a roles mediante role_permissions. Este diseño permite una gestión flexible y escalable de la seguridad, facilitando la asignación dinámica de permisos según el contexto y las necesidades del negocio.
 
-![Identity and Access Management Database Diagram](assets/chapther-4/database-design/Identity_and_Access_Management_Database_Diagram.jpeg)
+![Identity and Access Management Database Diagram](assets/chapther-4/database-design/Identity_and_Access_Management_Database_Diagram.png  )
 
 **Subscriptions and Payments Management**
 
@@ -2628,7 +2626,7 @@ El backend publica documentos separados para `v1`, `publishing`, `devices`, `iam
 | POST | `/api/v1/webhooks/stripe` | Recibe eventos de Stripe. |
 
 #### Ejemplo de interacción
-
+.
 Solicitud de inicio de sesión:
 
 ```http
@@ -2685,11 +2683,9 @@ La documentación se deriva de los archivos de endpoints del repositorio actual:
 
 <div style="page-break-after: always;"></div>
 
-# **Capítulo VI: Product Verification & Validation**
-
-## **6.1. Testing suites & validation**
-
-### **6.1.1. Core Entities Unit Tests**
+# Capítulo VI: Product Verification & Validation
+## 6.1. Testing suites & validation
+### 6.1.1. Core Entities Unit Tests
 
 Los Core Entities Unit Tests son fundamentales para garantizar la calidad y el correcto funcionamiento de las entidades principales y las reglas de negocio que conforman el dominio de la aplicación. Estas pruebas permiten detectar errores de manera temprana, reducir el riesgo de regresiones ante futuros cambios y facilitar el mantenimiento y evolución del código. De esta forma, contribuyen a construir un sistema más estable, confiable y consistente con las reglas definidas para el negocio.
 
@@ -2705,7 +2701,7 @@ Los Core Entities Unit Tests son fundamentales para garantizar la calidad y el c
 
 <img src="assets/test_3.png" alt="Test 3">
 
-### **6.1.2. Core Integration Tests**
+### 6.1.2. Core Integration Tests
 
 Las Core Integration Tests son esenciales para verificar que los controladores y endpoints de la API funcionen correctamente en conjunto con los demás componentes del sistema, como los servicios de aplicación y las bases de datos. Estas pruebas permiten validar tanto escenarios exitosos como situaciones de error, asegurando que la aplicación gestione adecuadamente comportamientos inesperados y devuelva los códigos de estado HTTP correspondientes. De esta manera, contribuyen a mejorar la experiencia del usuario, facilitar la identificación y corrección de errores y garantizar el desarrollo de un software más confiable, estable y de calidad.
 
@@ -2725,7 +2721,7 @@ Las Core Integration Tests son esenciales para verificar que los controladores y
 
 <img src="assets/test_7.png" alt="Test 7">
 
-### **6.1.3. Core Behavior-Driven Development**
+### 6.1.3. Core Behavior-Driven Development
 
 En esta sección se definen y validan los escenarios de aceptación de las historias de usuario desde la perspectiva del comportamiento esperado del sistema, aplicando la metodología BDD (Behavior-Driven Development) mediante la herramienta Cucumber y la especificación en lenguaje Gherkin (`.feature`).
 
@@ -2741,7 +2737,7 @@ En esta sección se definen y validan los escenarios de aceptación de las histo
 
 <img src="assets/Test_US10.jpeg" alt="Test US10">
 
-### **6.1.4. Core System Tests**
+### 6.1.4. Core System Tests
 
 Las pruebas de sistema (System / End-to-End Tests) permiten validar el flujo integral de la aplicación directamente sobre la interfaz de usuario en el entorno web desplegado, simulando el comportamiento real de los usuarios y verificando que cada historia de usuario se cumpla de inicio a fin. Para la automatización y registro de estas suites se utilizó **Selenium IDE**.
 
@@ -2795,13 +2791,13 @@ Las pruebas de sistema (System / End-to-End Tests) permiten validar el flujo int
 
 <img src="assets/US10.jpeg" alt="Test US10">
 
-## **6.2. Static Testing & Verification**
+## 6.2. Static Testing & Verification
 
 La revisión abarcó la aplicación web IoBuild v2, con un frontend en Vue 3 y un backend en ASP.NET Core. Se ejecutaron controles locales sobre el frontend y se inspeccionaron en el código los flujos de sesión, dispositivos y telemetría. La referencia del análisis es la rama `main`, en el [commit `3c7bcfd`](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/commit/3c7bcfd2bdaec9ac54f1f64f0e9e3d7bf331e5c6).
 
-### **6.2.1. Static Code Analysis**
+### 6.2.1. Static Code Analysis
 
-#### **6.2.1.1. Coding Standards & Code Conventions**
+#### 6.2.1.1. Coding Standards & Code Conventions
 
 Se contrastaron las convenciones de la sección 5.1.3 con el código del repositorio. En los módulos revisados se observan identificadores en inglés y `camelCase` para funciones JavaScript, `PascalCase` para clases y nombres de archivo en `kebab-case` en la mayoría de componentes Vue. Hay excepciones de nomenclatura dentro de un mismo módulo. [Componente `device-control-panel.vue`](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/blob/3c7bcfd2bdaec9ac54f1f64f0e9e3d7bf331e5c6/frontend/src/devices/presentation/components/device-control-panel.vue), [componente `AddCustomDeviceDialog.vue`](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/blob/3c7bcfd2bdaec9ac54f1f64f0e9e3d7bf331e5c6/frontend/src/devices/presentation/components/AddCustomDeviceDialog.vue).
 
@@ -2815,7 +2811,7 @@ Para la verificación se usaron ESLint 9.39.5 y `eslint-plugin-vue` 10.12.0 en u
 | `vue/no-mutating-props` y `vue/no-ref-as-operand` | 3 errores | Revisar el flujo de datos de `DeviceControlPanel` y leer `projectsLoaded.value` en el conteo de proyectos. [Control de dispositivos](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/blob/3c7bcfd2bdaec9ac54f1f64f0e9e3d7bf331e5c6/frontend/src/devices/presentation/components/device-control-panel.vue#L128-L192), [conteo de proyectos](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/blob/3c7bcfd2bdaec9ac54f1f64f0e9e3d7bf331e5c6/frontend/src/projects/application/project.store.js#L23-L28) |
 | `complexity` | 17 advertencias | Priorizar los flujos con más ramificaciones y probar sus casos de error al refactorizarlos. |
 
-#### **6.2.1.2. Code Quality & Code Security**
+#### 6.2.1.2. Code Quality & Code Security
 
 **Calidad.** Las funciones `handleRegister` de propietario y constructor registraron complejidades de **42 y 38**, respectivamente, frente al umbral de **15** usado en la revisión. Ambas concentran validación de campos, registro, inicio de sesión y creación del perfil. La revisión manual también identificó la repetición de validaciones de correo y contraseña en ambos formularios. Se propone reutilizar esas validaciones y conservar por separado las reglas propias de cada rol, como la asignación previa de una unidad al propietario. [Registro de propietario](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/blob/3c7bcfd2bdaec9ac54f1f64f0e9e3d7bf331e5c6/frontend/src/iam/presentation/views/register-owner.vue#L423-L576), [registro de constructor](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/blob/3c7bcfd2bdaec9ac54f1f64f0e9e3d7bf331e5c6/frontend/src/iam/presentation/views/register-builder.vue#L361-L523).
 
@@ -2835,7 +2831,7 @@ El aviso crítico se asoció a `proxy-addr` 2.0.7, dependencia de desarrollo que
 
 Se consultó también la ejecución de CI asociada al commit. GitHub Actions muestra como completados correctamente los trabajos de CodeQL y auditoría de dependencias. El resultado local de npm corresponde a la consulta indicada arriba. El análisis del backend en esta revisión se apoyó en la inspección de código y en el estado de CI. [CodeQL](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/actions/runs/37359763317/job/111931121093), [auditoría de dependencias](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/actions/runs/37359763317/job/111931120953).
 
-### **6.2.2. Reviews**
+### 6.2.2. Reviews
 
 Se realizó una revisión estática del código de los recorridos críticos. Para cada caso se dejó la referencia al código, el efecto esperado del defecto y una comprobación que permite cerrar el hallazgo.
 
@@ -2845,9 +2841,9 @@ Se realizó una revisión estática del código de los recorridos críticos. Par
 | RV-02 · Alta | **Proyecto al editar un dispositivo.** La API verifica acceso al dispositivo antes de editarlo. Luego toma `ProjectId` de la solicitud sin comprobar el acceso al proyecto de destino, lo que puede dejar el dispositivo asociado a un proyecto ajeno. [Autorización](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/blob/3c7bcfd2bdaec9ac54f1f64f0e9e3d7bf331e5c6/backend/src/IoBuild.Api/Devices/Interfaces/REST/DevicesEndpoints.cs#L14-L31), [edición](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/blob/3c7bcfd2bdaec9ac54f1f64f0e9e3d7bf331e5c6/backend/src/IoBuild.Api/Devices/Interfaces/REST/DevicesEndpoints.cs#L118) | Validar en el servidor el acceso al proyecto de destino y la consistencia con la unidad asignada. Probar con dos cuentas constructoras que el dispositivo conserva su proyecto ante una solicitud de reasignación a un proyecto ajeno. | Pendiente |
 | RV-03 · Media | **Recuperación de sesión.** El enrutador convierte el perfil guardado en el navegador con `JSON.parse` sin manejar errores en el control principal. Si el token sigue presente y el perfil guardado está dañado, la navegación puede quedar interrumpida. [Control de navegación](https://github.com/CcaritaTech-upc/ccarita-tech.webapp/blob/3c7bcfd2bdaec9ac54f1f64f0e9e3d7bf331e5c6/frontend/src/router.js#L91-L131) | Reutilizar una lectura segura de la sesión y redirigir al inicio de sesión cuando los datos sean inválidos. Probar la recarga con un token presente y un perfil guardado en un formato inválido. | Pendiente |
 
-## **6.3. Validation Interviews**
+## 6.3. Validation Interviews
 
-### **6.3.1. Diseño de Entrevistas**
+### 6.3.1. Diseño de Entrevistas
 
 Las sesiones buscan comprobar si las personas de cada segmento entienden la propuesta de la página de presentación y pueden realizar tareas de su rol en la aplicación web. Se propone una muestra de **tres arquitectos o ingenieros civiles y tres propietarios de departamentos**, con 15 a 20 minutos por sesión. El entorno de prueba debe tener una cuenta de constructor con suscripción activa y proyectos de ejemplo, y una cuenta de propietario con una unidad asignada, dispositivos simulados y datos de consumo. Para una prueba de registro, se prepara además un correo de prueba con una invitación válida. [Página de presentación](https://ccaritatech-upc.github.io/ccarita-tech.website/).
 
@@ -2864,7 +2860,7 @@ En cada sesión, el moderador solicita permiso para grabar, presenta el objetivo
 
 El cierre recoge tres preguntas comunes. ¿Qué tarea te resultó más fácil? ¿En qué momento dudaste sobre cómo continuar? ¿Qué tendría que quedar más claro para que usaras IoBuild en tu proyecto o departamento?
 
-### **6.3.2. Registro de Entrevistas**
+### 6.3.2. Registro de Entrevistas
 
 #### Segmento 1 · Arquitectos e ingenieros civiles
 
@@ -2894,7 +2890,7 @@ El cierre recoge tres preguntas comunes. ¿Qué tarea te resultó más fácil? �
 
 [Link de entrevista 6](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202215004_upc_edu_pe/IQBb3weTpNEN_WiB6Lu9bEeY9EUAC1vZtWJH5Jy_CvCI9pwNY6BOMtXfdyssSIYj?e=bCdtjk&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
-### **6.3.3. Evaluaciones según heurísticas**
+### 6.3.3. Evaluaciones según heurísticas
 
 Esta sección documenta la evaluación heurística de usabilidad de IoBuild, realizada con las **10 heurísticas de Nielsen** sobre las interfaces implementadas. Su propósito es detectar problemas de usabilidad antes de ejecutar los experimentos del Capítulo VIII, de modo que las diferencias que se midan después se deban a las variantes experimentales y no a fricciones evitables de la interfaz.
 
@@ -3187,13 +3183,13 @@ En el recorrido se detectaron además defectos que no figuraban en la evaluació
 
 <div style="page-break-after: always;"></div>
 
-## **6.4. Auditorías de Experiencia de Usuario**
+## 6.4. Auditorías de Experiencia de Usuario
 
-### **6.4.1. Auditoría realizada**
+### 6.4.1. Auditoría realizada
 
-La presente auditoría de experiencia de usuario (UX), funcionalidad y cumplimiento documental tiene como propósito evaluar de forma objetiva e independiente el producto digital **Nurse Pulse**, desarrollado por el equipo homónimo en el curso *Diseño de Experimentos de Ingeniería de Software* (1ASI0732, NRC 9095, UPC). El alcance comprende el recorrido en vivo de la Landing Page desplegada en GitHub Pages, la aplicación web desplegada en Vercel —en vistas públicas y autenticadas con los roles de Enfermería (`enfermero`) y Médico (`FernandoPro`) contra su backend en Render—, la aplicación móvil en Flutter mediante las evidencias oficiales del informe AV2 y la inspección de su repositorio fuente, así como la verificación del informe AV2 (`upc-pre-202620-1asi0732-9095-hatunsolutions-report-AV2.md`) frente al Enunciado del Trabajo Final (Ciclo 2026-20). Los hallazgos UX se clasifican según las 10 heurísticas de usabilidad de Nielsen, los principios de diseño inclusivo y accesibilidad (a11y) y los criterios de arquitectura de información e internacionalización (`en_US` y `es_419`).
+La presente auditoría de experiencia de usuario (UX), funcionalidad y cumplimiento documental tiene como propósito evaluar de forma objetiva e independiente el producto digital **Nurse Pulse**, desarrollado por el equipo homónimo en el curso *Diseño de Experimentos de Ingeniería de Software* (1ASI0732, NRC 9095, UPC). El alcance comprende el recorrido en vivo de la Landing Page desplegada en GitHub Pages, la aplicación web desplegada en Vercel —en vistas públicas y autenticadas con los roles de Enfermería (`enfermero`) y Médico (`FernandoPro`) contra su backend en Render—, la aplicación móvil en Flutter mediante las evidencias oficiales del informe AV2 y la inspección de su repositorio fuente, así como la verificación del informe AV2, frente al Enunciado del Trabajo Final (Ciclo 2026-20). Los hallazgos UX se clasifican según las 10 heurísticas de usabilidad de Nielsen, los principios de diseño inclusivo y accesibilidad (a11y) y los criterios de arquitectura de información e internacionalización.
 
-#### **6.4.1.1. Información del grupo auditado**
+#### 6.4.1.1. Información del grupo auditado
 
 - **Nombre de la startup:** Nurse Pulse *(nota: en la Landing Page y la aplicación web también figuran de forma inconsistente los nombres HatunSolutions, Care-Labs y BrainSpark).*
 - **Nombre del producto:** Nurse Pulse
@@ -3212,7 +3208,6 @@ La presente auditoría de experiencia de usuario (UX), funcionalidad y cumplimie
 #### **6.4.1.2. Cronograma de auditoría realizada**
 
 - **Fecha:** 26/11/2026
-- **Horario:** `[Completar: hora inicio – hora fin]`
 - **Lugar / Medio:** Sesión remota (Microsoft Teams / Zoom) y revisión sobre entornos desplegados
 - **Participantes del grupo auditor (Ccarita Tech — IoBuild):** Argomedo Camacho, Jhosep Jamil; Ccarita Cruz, Brayan Roberto; Loechle Arias, Mateo Italo; Ordóñez Ricaldi, Axel Randall; Panta Castro, Fabrizio Martín.
 - **Participantes del grupo auditado (Nurse Pulse):** Mansilla Rivero, Carlos Marcelo; Taipe Sangama, Jorge Francisco; Paredes Davila, Jose Adrian; Navarro Flores, Renzo Jesus; Luque Minaya, Renzo Andres.
@@ -3224,7 +3219,7 @@ La presente auditoría de experiencia de usuario (UX), funcionalidad y cumplimie
   5. Revisión funcional y de navegación de la aplicación móvil en Flutter mediante las capturas del informe AV2 (`mobile-sign-in.png`, `mobile-patients.png`, `mobile-vitals.png`), el repositorio `MultiPlatform-App-NursePulse` y el release `app-release.apk` (`v1.0.0+1-40`).
   6. Consolidación de hallazgos por severidad y formulación de recomendaciones accionables.
 
-#### **6.4.1.3. Contenido de auditoría realizada**
+#### 6.4.1.3. Contenido de auditoría realizada
 
 **UX Heuristics & Principles Evaluation – Usability, Inclusive Design, Information Architecture**
 
@@ -3450,7 +3445,7 @@ De manera adicional a la evaluación heurística, se verificó el cumplimiento d
 
 ---
 
-### **6.4.2. Auditoría recibida**
+### 6.4.2. Auditoría recibida
 
 #### **6.4.2.4. Resumen de modificaciones para subsanar hallazgos**
 
@@ -3542,11 +3537,9 @@ Al recorrer el flujo completo se corrigió también la mezcla de idiomas en el r
 
 <div style="page-break-after: always;"></div>
 
-# **Capítulo VII: DevOps Practices**
-
-## **7.1. Continuous Integration**
-
-### **7.1.1. Tools and Practices**
+# Capítulo VII: DevOps Practices
+## 7.1. Continuous Integration
+### 7.1.1. Tools and Practices
 
 IoBuild implementa una estrategia de Integración Continua (CI) estructurada para garantizar que cada contribución al código fuente sea verificada de manera automática y sistemática. El objetivo principal de esta fase es detectar problemas de integración de forma temprana, mantener la integridad de la base de código y asegurar que los nuevos desarrollos cumplan con los estándares de calidad antes de avanzar a la etapa de despliegue.
 
@@ -3569,7 +3562,7 @@ El uso de estas herramientas está sustentado por una serie de prácticas metodo
 
 <br>
 
-### **7.1.2. Build & Test Suite Pipeline Components**
+### 7.1.2. Build & Test Suite Pipeline Components
 
 El pipeline de Integración Continua (CI) del repositorio está estructurado en una serie de _jobs_ (trabajos) y _steps_ (pasos) secuenciales, orquestados principalmente a través de GitHub Actions. Este flujo de trabajo automatizado garantiza que cada incremento de código sea compilado y evaluado rigurosamente antes de considerarse válido para su fusión.
 
@@ -3616,8 +3609,8 @@ A continuación, se detallan los componentes y etapas principales que conforman 
 
 <br><br>
 
-## **7.2. Continuous Delivery**
-### **7.2.1. Tools and Practices**
+## 7.2. Continuous Delivery
+### 7.2.1. Tools and Practices
 
 El proceso de Entrega Continua (CD) abarca los repositorios ccarita-tech.webapp y ccarita-tech.mobileapp, garantizando que los incrementos de código validados en la fase de integración (CI) sean empaquetados y desplegados de manera automática, segura y predecible. Esta estrategia cubre tanto la distribución web como la entrega de versiones de prueba y producción para el ecosistema móvil.
 
@@ -3639,7 +3632,7 @@ Para respaldar el uso de estas herramientas, se aplican las siguientes práctica
 
 <br>
 
-### **7.2.2. Stages Deployment Pipeline Components**
+### 7.2.2. Stages Deployment Pipeline Components
 
 El pipeline de Entrega Continua (CD) para los ecosistemas de la aplicación y móvil está compuesto por una serie de etapas secuenciales diseñadas para transformar el código fuente validado en versiones empaquetadas, distribuidas y monitoreadas de forma automática.
 
@@ -3672,9 +3665,8 @@ A continuación se detallan los componentes principales que conforman estas etap
 
 <br><br>
 
-
-## **7.3. Continuous deployment**
-### **7.3.1. Tools and Practices**
+## 7.3. Continuous deployment
+### 7.3.1. Tools and Practices
 
 El Despliegue Continuo (Continuous Deployment) lleva la automatización un paso más allá de la Entrega Continua, eliminando la intervención manual en el proceso de lanzamiento. En el ecosistema de la aplicación web y aplicación móvil, cualquier cambio que supere exitosamente las pruebas automatizadas (CI) y los criterios de aceptación en entornos previos se despliega directamente en los entornos de producción o se envía a las tiendas de aplicaciones.
 
@@ -3697,7 +3689,7 @@ Las prácticas metodológicas que respaldan este enfoque técnico incluyen:
 
 <br>
 
-### **7.3.2. Production Deployment Pipeline Components**
+### 7.3.2. Production Deployment Pipeline Components
 
 El pipeline de Despliegue Continuo hacia entornos de producción está diseñado para ser altamente resiliente, seguro y completamente auditable. Los componentes que estructuran este flujo definitivo son:
 
@@ -3726,8 +3718,8 @@ El pipeline de Despliegue Continuo hacia entornos de producción está diseñado
 
 <br><br>
 
-## **7.4. Continuous monitoring**
-### **7.4.1. Tools and Practices**
+## 7.4. Continuous monitoring
+### 7.4.1. Tools and Practices
 
 Para asegurar que la aplicación web y móvil mantengan un rendimiento óptimo, alta disponibilidad y una experiencia de usuario fluida en producción, se implementa una estrategia de monitoreo continuo utilizando las siguientes herramientas y prácticas:
 
@@ -3740,7 +3732,7 @@ Para asegurar que la aplicación web y móvil mantengan un rendimiento óptimo, 
 
 <br>
 
-### **7.4.2. Monitoring Pipeline Components**
+### 7.4.2. Monitoring Pipeline Components
 
 El pipeline de monitoreo opera de forma paralela y continua una vez que la aplicación está en producción. Sus componentes se encargan de recopilar, procesar y visualizar el estado del sistema sin impactar el rendimiento del usuario final.
 
@@ -3750,7 +3742,7 @@ El pipeline de monitoreo opera de forma paralela y continua una vez que la aplic
 
 <br>
 
-### **7.4.3. Alerting Pipeline Components**
+### 7.4.3. Alerting Pipeline Components
 
 El componente de alertas es el encargado de evaluar en tiempo real los datos recopilados por el pipeline de monitoreo y determinar si el comportamiento del sistema cruza umbrales críticos que requieran intervención humana.
 
@@ -3760,7 +3752,7 @@ El componente de alertas es el encargado de evaluar en tiempo real los datos rec
 
 <br>
 
-### **7.4.4. Notification Pipeline Components**
+### 7.4.4. Notification Pipeline Components
 
 El pipeline de notificaciones es el último eslabón de la observabilidad. Se encarga de distribuir la información generada por el CI/CD y los sistemas de alertas hacia los canales de comunicación del equipo, garantizando una respuesta oportuna.
 
@@ -3770,13 +3762,12 @@ El pipeline de notificaciones es el último eslabón de la observabilidad. Se en
 
 <div style="page-break-before: always;"></div>
 
-# **Capítulo VIII: Experiment-Driven Development**
+# Capítulo VIII: Experiment-Driven Development
 
 El presente capítulo aplica el enfoque Experiment-Driven Product Development (XDPD) sobre la plataforma IoBuild. Partiendo del estado actual del producto (As-Is), el equipo recopila la materia prima de incertidumbre (suposiciones, brechas de conocimiento, ideas y afirmaciones), la transforma en preguntas listas para experimentar, las prioriza en un Question Backlog y las traduce en Experiment Cards y en hipótesis formales, falsificables y medibles. El objetivo no es asumir que las funcionalidades implementadas aportan valor, sino someter a prueba las hipótesis de valor del negocio definidas en el proceso Lean UX (sección 1.2.2) y generar aprendizaje continuo a partir de la evidencia.
 
-## **8.1. Experiment Planning**
-
-### **8.1.1. As-Is Summary**
+## 8.1. Experiment Planning
+### 8.1.1. As-Is Summary
 
 Al cierre del Sprint 3, IoBuild cuenta con los siguientes entregables en producción:
 
@@ -3792,7 +3783,7 @@ El producto ya materializa la propuesta de valor central de IoBuild: una única 
 
 Actualmente el equipo no dispone de datos de uso recolectados de forma sistemática que confirmen, por ejemplo, que los propietarios logran vincular su primer dispositivo sin asistencia, que regresan a la plataforma de forma recurrente, o que los constructores están dispuestos a pagar una suscripción después de conocer el producto. Además, varias funcionalidades planteadas en los Feature Assumptions —alertas personalizables, escenas o ambientes, pruebas de concepto gratuitas— aún no se han construido. Este resumen constituye el punto de partida del trabajo de experimentación, cuyo foco no es proponer nuevas soluciones por sí mismas, sino formular preguntas que reduzcan la incertidumbre sobre el valor real que IoBuild entrega a sus usuarios y al negocio.
 
-### **8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims**
+### 8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims
 
 A continuación se recopila la materia prima que inspira las preguntas de experimentación. Esta proviene de los Lean UX Assumptions y Hypothesis Statements (sección 1.2.2), del análisis de entrevistas (sección 2.2.3) y de la experiencia del equipo durante la implementación.
 
@@ -3835,7 +3826,7 @@ A continuación se recopila la materia prima que inspira las preguntas de experi
 | C-03 | "La creación de escenas y rutinas personalizadas sin código aumenta la satisfacción del usuario en un 25 % en NPS" (Hypothesis Statement 3). |
 | C-04 | "Una prueba de concepto digital reduce el riesgo percibido y logra que el 25 % de los proyectos piloto se conviertan en contratos" (Hypothesis Statement B2B). |
 
-### **8.1.3. Experiment-Ready Questions**
+### 8.1.3. Experiment-Ready Questions
 
 A partir de la materia prima se redactan preguntas listas para experimentar, distinguiendo entre preguntas impulsadas por creencias (Belief-led), que ponen a prueba una premisa concreta, y preguntas exploratorias, que recopilan conocimiento donde aún no existe una creencia previa.
 
@@ -3865,7 +3856,7 @@ Para descubrir premisas ocultas y asegurar que cada pregunta sea concreta y medi
 | **Why** (¿por qué importa al negocio?) | Sin un dispositivo vinculado el propietario no recibe valor del panel y es probable que abandone. | La conversión B2B es la principal fuente de ingresos esperada (70 % según los Business Assumptions). |
 | **How** (¿cómo lo mediremos?) | Evento `device_linked` registrado en Firebase/Google Analytics y en el bounded context Devices. | Evento `subscription_purchased` registrado en el bounded context Subscriptions, Plans & Payments. |
 
-### **8.1.4. Question Backlog**
+### 8.1.4. Question Backlog
 
 El Question Backlog es una lista priorizada de preguntas, no de funcionalidades. Cada pregunta se evalúa con cuatro criterios en una escala de 1 a 5:
 
@@ -3890,7 +3881,7 @@ El Question Backlog es una lista priorizada de preguntas, no de funcionalidades.
 
 El backlog combina preguntas amplias (*broad*: Q-06 y Q-07), que abren el espacio de conocimiento sobre el comportamiento de los usuarios, con preguntas profundas (*deep*: Q-01, Q-02, Q-03, Q-04 y Q-05), que profundizan en una creencia concreta del negocio. Las tres primeras preguntas se abordan en el siguiente ciclo de experimentación por estar directamente ligadas a la activación, la retención y la generación de ingresos de IoBuild.
 
-### **8.1.5. Experiment Cards**
+### 8.1.5. Experiment Cards
 
 Cada Experiment Card captura la información esencial de un experimento antes de su ejecución. El **lado frontal** registra la Pregunta, el Por qué, la Hipótesis y el Qué (*Simplest Useful Thing*, la versión más simple de la solución que permite responder la pregunta); el **lado posterior** detalla las Medidas, las Condiciones y la Escala. Se elaboró una tarjeta por cada pregunta Belief-led del Question Backlog, siguiendo su orden de prioridad.
 
@@ -3971,9 +3962,8 @@ Para todos los experimentos la escala se calculó para una prueba de diferencia 
 | **Condiciones** | Experimental: propietarios con plantillas de escenas predefinidas. Control: propietarios con creación manual de escenas. Asignación aleatoria 50/50 entre propietarios con al menos dos dispositivos vinculados. |
 | **Escala** | α = 5 %, potencia = 80 %, MDE = +12 pp sobre una línea base estimada de 25 %. Tamaño ≈ 232 propietarios por grupo. |
 
-## **8.2. Experiment Design**
-
-### **8.2.1. Hypotheses**
+## 8.2. Experiment Design
+### 8.2.1. Hypotheses
 
 Para cada pregunta Belief-led se redacta una hipótesis falsificable, testeable y medible. Cada hipótesis alternativa (H1) se acompaña de su Hipótesis Nula (H0), que afirma que el cambio introducido no produce efecto o que cualquier diferencia observada se debe al azar, y de un objetivo cuantificable (valor de línea base → valor meta) que la hace medible. El propósito es poner a prueba la hipótesis con evidencia y decidir si se rechaza H0, no "validarla" como una verdad absoluta. En todos los casos, *p_tratamiento* y *p_control* representan la proporción observada de la métrica principal en cada grupo.
 
@@ -3987,8 +3977,9 @@ Para cada pregunta Belief-led se redacta una hipótesis falsificable, testeable 
 
 Si al finalizar cada experimento el valor p de la prueba resulta menor que α = 0.05, se rechazará la hipótesis nula y se considerará que existe evidencia estadística a favor de H1. En caso contrario, no se rechazará H0 y el resultado se documentará igualmente como aprendizaje, ya que permite descartar o replantear la solución antes de invertir en su desarrollo completo.
 
+<br>
 
-### **8.2.2. Domain Business Metrics**
+### 8.2.2. Domain Business Metrics
 
 Esta sección define las métricas de negocio del dominio de IoBuild que se usarán para evaluar los experimentos. Todas las Experiment Cards (8.1.5) y las medidas de 8.2.3 solo pueden referirse a las métricas aquí definidas: no se admiten métricas ad hoc ni métricas de vanidad. Cada métrica indica su fórmula, la técnica de recolección y la meta, alineada con las hipótesis de 8.2.1 y con las metas del proceso Lean UX (sección 1.2.2). Las líneas base son estimaciones iniciales del equipo y se recalibrarán con los primeros datos reales.
 
@@ -4042,7 +4033,7 @@ Estas métricas no tienen meta ni grupo de control. Su propósito es recopilar c
 | M-22 | Tasa de paso entre etapas del onboarding | (Usuarios que completan la etapa *n+1*) ÷ (Usuarios que completan la etapa *n*) × 100, para las etapas registro → perfil → vinculación → primer uso del panel | Eventos `funnel_step` | Q-06 |
 | M-23 | Frecuencia de uso por módulo | (Vistas del módulo) ÷ (Usuarios activos), por segmento y por semana | Evento `screen_view` (con `module_name`) | Q-07 |
 
-### **8.2.3. Measures**
+### 8.2.3. Measures
 
 Las Medidas son los criterios elegidos para recopilar la evidencia que responde la pregunta de cada experimento. Se seleccionan solo las necesarias y durante el tiempo justo, para mantener un rastreo eficiente y focalizado. Cada experimento tiene una **medida principal** (decide si se rechaza H0), una o más **medidas secundarias** (aportan contexto) y uno o más **guardrails** (protegen otras partes de la experiencia). Las medidas principales y secundarias coinciden con las de las Experiment Cards de 8.1.5, y todas remiten a las métricas definidas en 8.2.2.
 
@@ -4062,7 +4053,7 @@ Las Medidas son los criterios elegidos para recopilar la evidencia que responde 
 - Las medidas secundarias y los guardrails se reportan siempre, aunque la medida principal no muestre diferencia, porque forman parte del aprendizaje.
 - Si un guardrail empeora de forma significativa respecto del control, el experimento se detiene y se documenta el motivo, aun cuando la medida principal mejore.
 
-### **8.2.4. Conditions**
+### 8.2.4. Conditions
 
 Las Condiciones identifican el motivo subyacente de una respuesta. Para las preguntas Belief-led se definen dos estados: la **condición experimental**, que busca evidencia a favor de la hipótesis alternativa (H1), y la **condición de control**, que opera bajo el supuesto de que la hipótesis nula (H0) es correcta. Las condiciones coinciden con las de las Experiment Cards de 8.1.5.
 
@@ -4097,7 +4088,7 @@ Las preguntas Q-06 y Q-07 no tienen condición experimental ni de control, ya qu
 3. **Sin daño al usuario.** Ninguna variante degrada funcionalidades esenciales ni oculta información necesaria. Las notificaciones push se pueden desactivar en cualquier momento (Student Outcome 4).
 4. **Cierre.** Al terminar, el grupo de control puede recibir la variante si H1 no se rechaza, y el resultado se documenta como aprendizaje en cualquier caso.
 
-### **8.2.5. Scale Calculations and Decisions**
+### 8.2.5. Scale Calculations and Decisions
 
 La escala determina cuánta evidencia se necesita para que el resultado de un experimento sea confiable. En IoBuild se define a partir de dos dimensiones:
 
@@ -4157,7 +4148,7 @@ La duración se obtiene dividiendo la muestra total entre el flujo semanal de us
 4. **Las líneas base se recalibran una sola vez**, con los datos de las dos primeras semanas y antes de que inicie la asignación aleatoria. Si la línea base real difiere en más de 5 pp de la estimada, se recalcula el tamaño de muestra con la misma fórmula.
 5. **La asignación es 50/50.** Maximiza el poder estadístico para un tamaño total dado, y ninguna de las variantes de tratamiento implica un riesgo que justifique exponer a menos usuarios.
 
-### **8.2.6. Methods Selection**
+### 8.2.6. Methods Selection
 
 La selección de métodos define **cómo** se responderá cada pregunta. El equipo distingue entre el **objeto de investigación** (la pregunta o la hipótesis que se quiere probar, definida en las secciones 8.1.3 y 8.2.1) y el **método** (la técnica con la que se obtiene la evidencia, por ejemplo una prueba A/B o un análisis de embudo). Una misma pregunta podría responderse con varios métodos; el criterio de elección es el **Simplest Useful Thing**: el método más simple que permite alcanzar la escala calculada en la sección 8.2.5 y cumplir las condiciones definidas para cada experimento, con el menor costo de desarrollo posible.
 
@@ -4215,7 +4206,7 @@ El principio rector es **no causar daño** a ningún participante, sea del grupo
 - **Transparencia y privacidad.** Los términos de uso y la política de privacidad informan que IoBuild realiza mejoras continuas con datos de uso anonimizados. Los eventos se registran con identificadores seudónimos, sin datos personales, y se tratan conforme a la Ley N.° 29733 de Protección de Datos Personales del Perú.
 - **Reversibilidad.** Gracias a los feature flags, cualquier variante puede apagarse en minutos si las métricas de salud (errores en Sentry, tickets de soporte, desinstalaciones) muestran un deterioro.
 
-### **8.2.7. Data Analytics: Goals, KPIs and Metrics Selection**
+### 8.2.7. Data Analytics: Goals, KPIs and Metrics Selection
 
 La preparación analítica asegura que los datos recolectados sirvan para tomar decisiones. Se aplica el principio de **economía en el rastreo de datos**: solo se instrumentan los eventos necesarios para calcular las métricas seleccionadas, y cada métrica debe ser lo bastante sensible para detectar el MDE definido en la sección 8.2.5. Rastrear "todo por si acaso" aumenta el costo de implementación, el ruido en los análisis y la exposición de datos de los usuarios.
 
@@ -4276,7 +4267,7 @@ Las métricas anteriores se eligieron porque cumplen los siguientes criterios:
 Con estos nueve eventos el equipo cubre las preguntas del ciclo de experimentación sin instrumentar interacciones irrelevantes. El detalle de las propiedades de cada evento y su implementación en la aplicación web y móvil se documenta en el Web and Mobile Tracking Plan (sección 8.2.8).
 
 
-### **8.2.8. Web and Mobile Tracking Plan**
+### 8.2.8. Web and Mobile Tracking Plan
 
 El Tracking Plan especifica los eventos que se deben instrumentar para alimentar las métricas de 8.2.2. Conecta las prácticas de monitoreo (sección 7.4) con el análisis de los experimentos. Se instrumenta la aplicación web con **Google Analytics (GA4)**, la aplicación móvil con **Firebase Analytics**, y los eventos de negocio críticos (conversión y vinculación) también se registran en el **backend** para que no dependan del cliente. Se aplica el principio de rastreo eficiente y focalizado: solo se registran los eventos necesarios para las métricas definidas.
 
@@ -4364,7 +4355,7 @@ Al revisar el código y el paquete desplegado de la aplicación web (`ccarita-te
 - **Privacidad.** No se envían datos personales en los parámetros de los eventos. Los experimentos respetan el consentimiento de analítica del usuario, y los datos se usan únicamente para evaluar las hipótesis.
 - **Monitoreo.** Los errores de instrumentación se observan junto con el monitoreo continuo de la sección 7.4 (Sentry y Google Analytics / Firebase Analytics).
 
-## **8.3. Experimentation**
+## 8.3. Experimentation
 
 Esta sección traduce el diseño experimental (sección 8.2) en trabajo concreto para el equipo de desarrollo. Cada elemento To-Be representa la versión **Simplest Useful Thing** de la solución definida en las Experiment Cards (sección 8.1.5): lo mínimo que hay que construir para ejecutar el experimento con la escala calculada, no la funcionalidad final.
 
@@ -4373,7 +4364,7 @@ Todas las historias se implementan detrás de **feature flags** gestionados con 
 - **Se rechaza H0:** la funcionalidad se libera para todos los usuarios y su versión completa se incorpora al Product Backlog.
 - **No se rechaza H0:** la funcionalidad se retira y el aprendizaje se documenta para replantear la solución.
 
-### **8.3.1. To-Be User Stories**
+### 8.3.1. To-Be User Stories
 
 Para agrupar las nuevas historias se agregan cuatro épicas a las definidas en la sección 3.2. Las plantillas de escenas se asocian a la épica existente EP04 (Personalización de espacios inteligentes).
 
@@ -4653,7 +4644,7 @@ Las siguientes historias no responden a un experimento: recogen los hallazgos de
 
 ---
 
-### **8.3.2. To-Be Product Backlog**
+### 8.3.2. To-Be Product Backlog
 
 El To-Be Product Backlog reúne las historias de la sección 8.3.1, ordenadas según las oleadas definidas en la sección 8.2.6. Primero se ubican las historias técnicas de infraestructura de experimentación (TS06 y TS07), sin las cuales ningún experimento puede asignar usuarios ni medir resultados. Luego siguen las historias de cada oleada, respetando el orden del Question Backlog (sección 8.1.4). Al final se agregan las historias derivadas de la auditoría y la evaluación heurística (US21–US25), que forman el Sprint 7 y no interfieren con las oleadas de experimentos.
 
@@ -4702,15 +4693,15 @@ Se usa la misma escala de story points de la sección 3.3 (1/2/3/5/8). Los sprin
 
 ---
 
-### **8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle**
+### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
-#### **8.3.3.1. To-Be Sprint Backlogs**
+#### 8.3.3.1. To-Be Sprint Backlogs
 
-#### **8.3.3.2. Implemented To-Be Landing Page Evidence**
+#### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
-#### **8.3.3.3. Implemented To-Be Frontend-Web Application Evidence**
+#### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
-#### **8.3.3.4. Implemented To-Be Native-Mobile Application Evidence**
+#### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
 Esta sección documenta el estado real de implementación y distribución de la aplicación móvil nativa de **IoBuild** (*IoBuild Mobile*), alojada en el repositorio oficial [CcaritaTech-upc/ccarita-tech.mobileapp](https://github.com/CcaritaTech-upc/ccarita-tech.mobileapp) y distribuida para validación mediante **Firebase App Distribution**.
 
